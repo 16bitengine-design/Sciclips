@@ -215,6 +215,17 @@
       "youtube_buffer_post_id": "6b0e76f9d9c179bf356347de",
       "tiktok_url": "Buffer post 6b0e76fb48bc0a8b6eee6821",
       "schedule_slot": "2026-12-01|0 17 * * *"
+    },
+    {
+      "topic_id": "chem-005",
+      "format": "short",
+      "variant": "explainer",
+      "published_at": "2026-12-02T09:45:32.673Z",
+      "run_kind": "schedule",
+      "youtube_url": "https://www.youtube.com/watch?v=oIYcqcReZpA",
+      "youtube_buffer_post_id": "6b0fe8bb71e01309817f003f",
+      "tiktok_url": "Buffer post 6b0fe8be4a1d59ca577f8c96",
+      "schedule_slot": "2026-12-02|0 12 * * *"
     }
   ]
 }

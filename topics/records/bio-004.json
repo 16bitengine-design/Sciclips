@@ -1,0 +1,510 @@
+{
+  "id": "bio-004",
+  "title": "How does capillary action move water against gravity?",
+  "category": "biology",
+  "subject_area": "Plant Biology and Fluid Mechanics",
+  "difficulty_level": "introductory",
+  "target_audience": [
+    "general public",
+    "primary school",
+    "secondary school"
+  ],
+  "central_question": "How can plants pull water from their roots all the way to their highest leaves without a pump?",
+  "template": "principle",
+  "principle_statement": "Capillary action moves water upward through narrow spaces against the pull of gravity due to the forces of adhesion, cohesion, and surface tension.",
+  "domain_of_validity": "Water moving through narrow tubes, porous materials, and plant tissues where adhesive forces exceed cohesive forces.",
+  "scientific_explanation": {
+    "level_1": "Water is sticky and likes to hold onto itself and other surfaces. When it touches very narrow tubes or porous materials, it climbs upward. Plants use tiny tubes inside their stems to pull water up from the roots.",
+    "level_2": "Capillary action happens because water molecules are attracted to each other through cohesion and are attracted to the walls of a vessel through adhesion. Adhesion pulls the water upward at the edges, and surface tension keeps the water surface intact while it climbs.",
+    "level_3": "The movement of water within the spaces of a porous material is driven by the balance of adhesive forces between water and vessel walls and cohesive forces within the liquid. In a uniform circular tube, the maximum height of the liquid is limited by surface tension and the downward pull of gravity."
+  },
+  "supporting_evidence": [
+    "Dipping a paper towel into water causes the water to climb upward against gravity.",
+    "Placing the bottom of a celery stalk in colored water shows the color moving upward to the top leaves over time."
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Capillary Action and Water",
+      "publisher": "U.S. Geological Survey",
+      "url": "https://www.usgs.gov/special-topics/water-science-school/science/capillary-action-and-water",
+      "date_published": null,
+      "date_updated": null,
+      "date_accessed": "2026-12-04",
+      "kind": "education_resource"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "kind": "established_fact",
+      "text": "Capillary action is defined as the movement of water within the spaces of a porous material due to adhesion, cohesion, and surface tension.",
+      "source_ids": [
+        "s1"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c2",
+      "kind": "established_fact",
+      "text": "Water molecules stick to other substances through adhesion and to each other through cohesion.",
+      "source_ids": [
+        "s1"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c3",
+      "kind": "established_fact",
+      "text": "Smaller diameter tubes have more relative surface area inside, allowing capillary action to pull water up higher than in larger diameter tubes.",
+      "source_ids": [
+        "s1"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c4",
+      "kind": "established_fact",
+      "text": "Plants use narrow tubes called capillaries or xylem to move water upward from the roots.",
+      "source_ids": [
+        "s1"
+      ],
+      "equation_ids": []
+    }
+  ],
+  "equations": [
+    {
+      "id": "e1",
+      "name": "Density of water",
+      "latex": "rho = m / V",
+      "dimension_check": {
+        "lhs": "kg m^-3",
+        "rhs": "kg m^-3"
+      }
+    }
+  ],
+  "assumptions": [
+    "The liquid container or tube is clean and allows wetting.",
+    "Gravity is constant."
+  ],
+  "variables": [
+    {
+      "symbol": "rho",
+      "name": "density",
+      "unit": "kg m^-3"
+    },
+    {
+      "symbol": "m",
+      "name": "mass",
+      "unit": "kg"
+    },
+    {
+      "symbol": "V",
+      "name": "volume",
+      "unit": "m^3"
+    }
+  ],
+  "practical_applications": [
+    "Moving water and dissolved nutrients from plant roots to leaves.",
+    "Using paper towels to clean up liquid spills.",
+    "Ink flowing from a fountain pen reservoir into paper fibers."
+  ],
+  "misconceptions": [
+    {
+      "statement": "Plants use an internal mechanical pump to push water to their highest leaves.",
+      "correction": "Plants use capillary action and forces within the xylem rather than a mechanical pump."
+    },
+    {
+      "statement": "Water climbs up narrow tubes by ignoring gravity completely.",
+      "correction": "Water climbs until the downward pull of gravity balances the forces of adhesion and surface tension."
+    }
+  ],
+  "what_if_scenarios": [
+    {
+      "title": "What if water molecules were not attracted to each other?",
+      "summary": "Water would not hold together as a liquid or climb tubes.",
+      "correct": "Remember that cohesion holds water molecules together.",
+      "overlooked": "Assuming water behaves like a gas without internal forces.",
+      "what_changes": "Cohesive forces between water molecules are removed.",
+      "consequences": "Water would spread out flat and fail to form droplets or climb through narrow tubes.",
+      "why": "Cohesion is required for water molecules to stay close and pull each other along.",
+      "prevention": "Check molecular interactions before predicting fluid movement.",
+      "claim_ids": [
+        "c1",
+        "c2"
+      ]
+    },
+    {
+      "title": "What if plant tubes were extremely wide?",
+      "summary": "Water would not climb high enough to reach top leaves.",
+      "correct": "Smaller diameter tubes have more relative surface area to pull water up higher.",
+      "overlooked": "Assuming tube width does not affect the height of water movement.",
+      "what_changes": "The diameter of the plant xylem is increased significantly.",
+      "consequences": "Capillary action would only pull water up a very small distance, failing to support tall plants.",
+      "why": "Larger diameter tubes have less relative surface area to support upward pulling forces against gravity.",
+      "prevention": "Consider the relationship between tube diameter and surface area.",
+      "claim_ids": [
+        "c3",
+        "c4"
+      ]
+    }
+  ],
+  "safety_considerations": {
+    "risk_level": "low",
+    "hazards": [
+      "Spilling water or food coloring during experiments"
+    ],
+    "safety_equipment": [
+      "Paper towels for cleaning spills",
+      "An apron or old shirt"
+    ],
+    "supervision_required": true
+  },
+  "short_video_potential": {
+    "suitable": true,
+    "angle": "How water climbs up paper towels and plant stems against gravity using adhesion and cohesion."
+  },
+  "long_video_potential": {
+    "suitable": true,
+    "angle": "An in-depth look at capillary action, adhesion, cohesion, and how plants transport water from roots to leaves."
+  },
+  "production_status": "queued",
+  "template_requirements": {
+    "template": "principle",
+    "description": "A scientific principle or law",
+    "schema_version": 1,
+    "required_fields": [
+      "id",
+      "title",
+      "category",
+      "subject_area",
+      "difficulty_level",
+      "target_audience",
+      "central_question",
+      "template",
+      "scientific_explanation",
+      "supporting_evidence",
+      "sources",
+      "claims",
+      "equations",
+      "assumptions",
+      "variables",
+      "practical_applications",
+      "misconceptions",
+      "what_if_scenarios",
+      "safety_considerations",
+      "short_video_potential",
+      "long_video_potential",
+      "production_status",
+      "principle_statement",
+      "domain_of_validity"
+    ]
+  },
+  "scene_plan": {
+    "views": {
+      "intro": {
+        "elements": [
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 80,
+            "w": 160,
+            "h": 40,
+            "color": "muted",
+            "alpha": 0.3
+          },
+          {
+            "type": "rect",
+            "x": 60,
+            "y": 70,
+            "w": 40,
+            "h": 30,
+            "color": "blue",
+            "alpha": 0.7,
+            "appear": 0.1
+          },
+          {
+            "type": "rect",
+            "x": 75,
+            "y": 50,
+            "w": 10,
+            "h": 40,
+            "color": "panel2",
+            "alpha": 0.8,
+            "appear": 0.2
+          },
+          {
+            "type": "ellipse",
+            "x": 80,
+            "y": 85,
+            "w": 8,
+            "h": 8,
+            "color": "blue",
+            "dy": -35,
+            "from": 0.3,
+            "to": 0.8
+          },
+          {
+            "type": "arrow",
+            "x": 90,
+            "y": 65,
+            "x2": 90,
+            "y2": 45,
+            "color": "accent",
+            "appear": 0.4
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 15,
+            "text": "Plant Root to Leaf",
+            "size": 8
+          }
+        ]
+      },
+      "demo": {
+        "elements": [
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 85,
+            "w": 160,
+            "h": 30,
+            "color": "muted",
+            "alpha": 0.4
+          },
+          {
+            "type": "rect",
+            "x": 72,
+            "y": 60,
+            "w": 6,
+            "h": 50,
+            "color": "panel2",
+            "alpha": 0.9
+          },
+          {
+            "type": "rect",
+            "x": 82,
+            "y": 60,
+            "w": 6,
+            "h": 50,
+            "color": "panel2",
+            "alpha": 0.9
+          },
+          {
+            "type": "rect",
+            "x": 77,
+            "y": 85,
+            "w": 16,
+            "h": 20,
+            "color": "blue",
+            "alpha": 0.8
+          },
+          {
+            "type": "rect",
+            "x": 77,
+            "y": 75,
+            "w": 10,
+            "h": 15,
+            "color": "blue",
+            "alpha": 0.8,
+            "dy": -30,
+            "from": 0.2,
+            "to": 0.7
+          },
+          {
+            "type": "arrow",
+            "x": 95,
+            "y": 70,
+            "x2": 95,
+            "y2": 50,
+            "color": "good",
+            "appear": 0.3
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 15,
+            "text": "Climbing Up Narrow Tube",
+            "size": 8
+          }
+        ]
+      },
+      "problem": {
+        "elements": [
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 85,
+            "w": 160,
+            "h": 30,
+            "color": "muted",
+            "alpha": 0.4
+          },
+          {
+            "type": "rect",
+            "x": 60,
+            "y": 45,
+            "w": 40,
+            "h": 50,
+            "color": "panel2",
+            "alpha": 0.8
+          },
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 80,
+            "w": 36,
+            "h": 15,
+            "color": "blue",
+            "alpha": 0.8
+          },
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 76,
+            "w": 28,
+            "h": 6,
+            "color": "blue",
+            "alpha": 0.8,
+            "dy": -5,
+            "from": 0.2,
+            "to": 0.6
+          },
+          {
+            "type": "arrow",
+            "x": 95,
+            "y": 75,
+            "x2": 95,
+            "y2": 70,
+            "color": "bad",
+            "appear": 0.4
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 15,
+            "text": "Wide Tube Fails to Climb",
+            "size": 8
+          }
+        ]
+      },
+      "result": {
+        "elements": [
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 85,
+            "w": 160,
+            "h": 30,
+            "color": "muted",
+            "alpha": 0.4
+          },
+          {
+            "type": "rect",
+            "x": 76,
+            "y": 40,
+            "w": 8,
+            "h": 60,
+            "color": "panel2",
+            "alpha": 0.9
+          },
+          {
+            "type": "rect",
+            "x": 76,
+            "y": 80,
+            "w": 6,
+            "h": 20,
+            "color": "blue",
+            "alpha": 0.9
+          },
+          {
+            "type": "rect",
+            "x": 76,
+            "y": 45,
+            "w": 6,
+            "h": 40,
+            "color": "blue",
+            "alpha": 0.9,
+            "dy": -35,
+            "from": 0.1,
+            "to": 0.8
+          },
+          {
+            "type": "ellipse",
+            "x": 76,
+            "y": 43,
+            "w": 8,
+            "h": 4,
+            "color": "good",
+            "appear": 0.5
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 15,
+            "text": "Water Reaches Higher",
+            "size": 8
+          }
+        ]
+      },
+      "explain": {
+        "elements": [
+          {
+            "type": "rect",
+            "x": 76,
+            "y": 50,
+            "w": 8,
+            "h": 50,
+            "color": "panel2",
+            "alpha": 0.8
+          },
+          {
+            "type": "rect",
+            "x": 76,
+            "y": 50,
+            "w": 6,
+            "h": 35,
+            "color": "blue",
+            "alpha": 0.8,
+            "appear": 0.1
+          },
+          {
+            "type": "arrow",
+            "x": 68,
+            "y": 45,
+            "x2": 74,
+            "y2": 45,
+            "color": "accent",
+            "appear": 0.3
+          },
+          {
+            "type": "arrow",
+            "x": 84,
+            "y": 45,
+            "x2": 78,
+            "y2": 45,
+            "color": "accent",
+            "appear": 0.3
+          },
+          {
+            "type": "arrow",
+            "x": 76,
+            "y": 70,
+            "x2": 76,
+            "y2": 55,
+            "color": "good",
+            "appear": 0.5
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 15,
+            "text": "Adhesion & Cohesion",
+            "size": 8
+          }
+        ]
+      }
+    }
+  }
+}

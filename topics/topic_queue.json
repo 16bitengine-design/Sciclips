@@ -168,6 +168,13 @@
       "category": "physics",
       "template": "principle",
       "status": "published"
+    },
+    {
+      "id": "bio-004",
+      "title": "How does capillary action move water against gravity?",
+      "category": "biology",
+      "template": "principle",
+      "status": "queued"
     }
   ]
 }

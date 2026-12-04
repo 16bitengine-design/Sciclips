@@ -248,6 +248,17 @@
       "youtube_buffer_post_id": "6b1177b3856820aba05d6be0",
       "tiktok_url": "Buffer post 6b117836b513ce2087236537",
       "schedule_slot": "2026-12-03|0 12 * * *"
+    },
+    {
+      "topic_id": "bio-004",
+      "format": "short",
+      "variant": "explainer",
+      "published_at": "2026-12-04T20:04:52.430Z",
+      "run_kind": "schedule",
+      "youtube_url": "https://www.youtube.com/watch?v=ckopojVVrug",
+      "youtube_buffer_post_id": "6b131ce0e6d8f4e4b9a5f0f5",
+      "tiktok_url": "Buffer post 6b131ce51925655da3be6f34",
+      "schedule_slot": "2026-12-04|0 12 * * *"
     }
   ]
 }

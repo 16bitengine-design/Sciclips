@@ -1,0 +1,55 @@
+name: Build Video - Auto
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install system deps - ffmpeg + offline voice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak espeak-ng libespeak1
+
+      - name: Install Python deps
+        run: |
+          pip install -r requirements.txt
+
+      - name: 1. Generate realistic assets
+        run: python scripts/generate_assets.py
+
+      - name: 2. Render video - realistic visuals
+        run: python scripts/render_mp4.py
+
+      - name: 3. Generate narration - OFFLINE, no API
+        run: python scripts/generate_narration_offline.py
+
+      - name: 4. Generate music - OFFLINE, no download, copyright-free
+        run: python scripts/generate_music_offline.py
+
+      - name: 5. Mix narration + music + video
+        run: python scripts/mux_audio_music.py
+
+      - name: List outputs
+        run: ls -lh *.mp4 *.wav assets/
+
+      - name: Upload final video
+        uses: actions/upload-artifact@v4
+        with:
+          name: fertilization-final
+          path: |
+            fertilization_final.mp4
+            narration.wav
+            assets/music.wav
+          retention-days: 30

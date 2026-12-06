@@ -3,6 +3,7 @@ import os
 import cv2
 import numpy as np
 import math
+import random
 
 base = os.path.join(os.path.dirname(__file__), "..")
 sys.path.insert(0, base)
@@ -12,260 +13,202 @@ W = 720
 H = 1280
 FPS = 30
 VIDEO_DURATION = 90
-SEO_TITLE = "One Sperm Wins Against 300 Million | How Life Begins"
+TITLE = "Pregnancy Process Day 1 to 14"
+SEO_TITLE = "Pregnancy Process Day 1 to 14 | How Life Begins"
 
-# FIXED TIMELINE - no duplicate labels, no long waiting
-SCENES = [
-    (0, 7, "START", "If you drop 1 sperm in water, it swims.", "1 SPERM"),
-    (7, 14, "THE RACE", "But here there are 300 MILLION.", "300 MILLION!"),
-    (14, 24, "FALLOPIAN TUBE", "They must swim up a long tube.", "THE RACE"),
-    (24, 33, "MOST DIE", "Most get lost. Most run out of energy.", "MOST DIE!"),
-    (33, 41, "THE EGG", "At the end waits ONE egg.", "THE EGG"),
-    (41, 51, "COLLISION!", "One sperm hits it. It breaks through.", "COLLISION!"),
-    (51, 60, "LOCKED!", "The egg LOCKS. No one else can enter.", "LOCKED!"),
-    (60, 74, "CELL DIVISION", "1 cell becomes 2. 2 become 4. 4 become 8.", "DIVIDING!"),
-    (74, 90, "BABY", "9 months later... a baby.", "A BABY!"),
+# Word-by-word narration - like viral video, one word at a time
+WORDS = [
+    (0, "Pregnancy"), (1, "starts"), (2, "from"), (3, "the"), (4, "first"),
+    (5, "day"), (6, "of"), (7, "a"), (8, "woman's"), (9, "last"),
+    (10, "menstrual"), (11, "period."), (13, "During"), (14, "the"),
+    (15, "first"), (16, "14"), (17, "days,"), (18, "the"), (19, "body"),
+    (20, "is"), (21, "preparing"), (22, "for"), (23, "pregnancy."),
+    (25, "In"), (26, "the"), (27, "first"), (28, "few"), (29, "days,"),
+    (30, "the"), (31, "uterus"), (32, "sheds"), (33, "its"), (34, "old"),
+    (35, "lining."), (37, "After"), (38, "the"), (39, "period"), (40, "ends,"),
+    (41, "the"), (42, "body"), (43, "makes"), (44, "hormones"), (45, "that"),
+    (46, "help"), (47, "a"), (48, "new"), (49, "egg"), (50, "grow."),
+    (52, "Around"), (53, "day"), (54, "14,"), (55, "ovulation"), (56, "happens."),
+    (58, "One"), (59, "egg"), (60, "is"), (61, "released."), (63, "The"),
+    (64, "egg"), (65, "moves"), (66, "into"), (67, "the"), (68, "fallopian"),
+    (69, "tube."), (71, "If"), (72, "a"), (73, "sperm"), (74, "meets"), (75, "the"),
+    (76, "egg,"), (77, "fertilization"), (78, "can"), (79, "happen."), (81, "The"),
+    (82, "egg"), (83, "becomes"), (84, "a"), (85, "zygote."), (87, "It"),
+    (88, "divides"), (89, "and"), (90, "moves"), (91, "to"), (92, "the"),
+    (93, "uterus."),
 ]
 
-def get_scene(t):
-    for s in SCENES:
-        if s[0] <= t < s[1]:
-            return s
-    return SCENES[-1]
+def get_word(t):
+    # One word at a time, 1 second per word
+    for start, w in WORDS:
+        if start <= t < start + 1.0:
+            return w
+    return ""
 
-def bg_gradient(img, c1, c2):
+def warm_bg(img):
+    # Warm flesh background - red/orange like viral video, not purple
     for y in range(H):
         r = y / H
-        b = int(c1[0] + (c2[0] - c1[0]) * r)
-        g = int(c1[1] + (c2[1] - c1[1]) * r)
-        rr = int(c1[2] + (c2[2] - c1[2]) * r)
+        b = int(40 + r * 30)
+        g = int(30 + r * 40)
+        rr = int(120 + r * 60)
         img[y, :] = (b, g, rr)
+    # Add grain / texture
+    noise = np.random.randint(-8, 8, (H, W, 3), dtype=np.int16)
+    img = np.clip(img.astype(np.int16) + noise * 0.3, 0, 255).astype(np.uint8)
     return img
 
-def draw_label(img, text, y, color=(255, 255, 0)):
-    # FIX: Always yellow, always centered, one label only
-    (tw, th), _ = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, 1.1, 5)
-    x = (W - tw) // 2
-    cv2.putText(img, text, (x + 4, y + 4), cv2.FONT_HERSHEY_SIMPLEX, 1.1, (0, 0, 0), 7)
-    cv2.putText(img, text, (x, y), cv2.FONT_HERSHEY_SIMPLEX, 1.1, color, 5)
-    return y
+def draw_realistic_egg(img, x, y, radius, t):
+    # Realistic egg - speckled, glowing rim, like viral video
+    # Outer glow
+    overlay = img.copy()
+    cv2.circle(overlay, (x, y), radius + 25, (255, 200, 180), -1)
+    cv2.addWeighted(overlay, 0.35, img, 0.65, 0, img)
+    # Main egg - dark speckled
+    cv2.circle(img, (x, y), radius, (90, 80, 85), -1)
+    # Speckles
+    np.random.seed(123)
+    for i in range(400):
+        ang = random.random() * 2 * math.pi
+        dist = random.random() * radius * 0.9
+        gx = int(x + math.cos(ang) * dist)
+        gy = int(y + math.sin(ang) * dist)
+        shade = random.randint(60, 130)
+        cv2.circle(img, (gx, gy), 2, (shade, shade - 10, shade - 15), -1)
+    # Glowing rim
+    cv2.circle(img, (x, y), radius, (255, 230, 210), 6)
+    cv2.circle(img, (x, y), radius - 6, (255, 200, 180), 2)
+    # Highlight
+    cv2.ellipse(img, (x - radius // 2, y - radius // 2), (radius // 3, radius // 5), -30, 0, 360, (255, 240, 230), -1)
 
-def draw_caption(img, text):
-    # FIX: One caption line, never truncated, never overlapping
-    (tw, th), _ = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, 0.7, 2)
-    if tw > W - 80:
-        # Split into 2 lines cleanly
-        words = text.split(" ")
-        mid = len(words) // 2
-        l1 = " ".join(words[:mid])
-        l2 = " ".join(words[mid:])
-        for i, line in enumerate([l1, l2]):
-            (tw2, th2), _ = cv2.getTextSize(line, cv2.FONT_HERSHEY_SIMPLEX, 0.7, 2)
-            x2 = (W - tw2) // 2
-            y2 = H - 210 + i * 38
-            cv2.rectangle(img, (x2 - 14, y2 - th2 - 10), (x2 + tw2 + 14, y2 + 10), (0, 0, 0), -1)
-            cv2.putText(img, line, (x2, y2), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2)
-    else:
-        x = (W - tw) // 2
-        y = H - 180
-        cv2.rectangle(img, (x - 14, y - th - 10), (x + tw + 14, y + 10), (0, 0, 0), -1)
-        cv2.putText(img, text, (x, y), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2)
-
-def draw_timestamp(img, text):
-    (tw, th), _ = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, 0.6, 2)
-    cv2.rectangle(img, (15, 15), (15 + tw + 30, 15 + th + 25), (0, 0, 0), -1)
-    cv2.rectangle(img, (15, 15), (15 + tw + 30, 15 + th + 25), (255, 200, 100), 2)
-    cv2.putText(img, text, (30, 15 + th + 12), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
-
-def draw_sperm_big(img, x, y, t, idx=0, scale=1.0):
-    # FIX: Bigger, clearer, always facing right
-    tail_len = int(35 * scale)
+def draw_realistic_sperm(img, x, y, t, idx):
+    # Silver shiny sperm, 3D like viral video
+    # Tail - thick, wavy, grey-white
     pts = []
-    for i in range(28):
-        tx = int(x - i * 5 * scale)
-        ty = int(y + math.sin(t * 12 + idx + i * 0.4) * 7 * scale)
+    for i in range(30):
+        tx = int(x - i * 6)
+        ty = int(y + math.sin(t * 8 + idx + i * 0.3) * (5 + i * 0.4))
         pts.append((tx, ty))
     pts = np.array(pts, dtype=np.int32)
-    cv2.polylines(img, [pts], False, (255, 255, 255), int(4 * scale))
-    # Head - white oval, bigger
-    cv2.ellipse(img, (x + int(22 * scale), y), (int(20 * scale), int(12 * scale)), 0, 0, 360, (255, 255, 255), -1)
-    cv2.ellipse(img, (x + int(30 * scale), y), (int(9 * scale), int(7 * scale)), 0, 0, 360, (180, 220, 255), -1)
+    cv2.polylines(img, [pts], False, (180, 180, 185), 5)
+    cv2.polylines(img, [pts], False, (230, 230, 235), 2)
+    # Head - silver oval with highlight
+    cv2.ellipse(img, (x + 18, y), (24, 14), 0, 0, 360, (160, 160, 170), -1)
+    cv2.ellipse(img, (x + 22, y), (20, 11), 0, 0, 360, (200, 200, 210), -1)
+    cv2.ellipse(img, (x + 28, y - 4), (8, 5), -20, 0, 360, (255, 255, 255), -1)
+    cv2.circle(img, (x + 10, y - 2), 2, (40, 40, 40), -1)
 
-def draw_egg_good(img, x, y, t):
-    # FIX: Pink gradient egg, not flat purple, with nucleus
-    cv2.circle(img, (x, y), 175, (190, 130, 180), -1)
-    cv2.circle(img, (x, y), 165, (225, 170, 200), -1)
-    cv2.circle(img, (x, y), 150, (245, 190, 215), -1)
-    cv2.ellipse(img, (x - 55, y - 70), (40, 22), -30, 0, 360, (255, 240, 250), -1)
-    cv2.circle(img, (x, y), 48, (255, 235, 245), -1)
-    cv2.circle(img, (x, y), 30, (230, 160, 195), -1)
-    cv2.circle(img, (x, y), 175, (255, 255, 255), 3)
+def draw_bottom_loop(img, t):
+    # Bottom 35% - ALWAYS sperm touching egg, loop never stops
+    # Like viral video bottom panel
+    y0 = int(H * 0.65)
+    # Dark red background for bottom
+    cv2.rectangle(img, (0, y0), (W, H), (60, 20, 40), -1)
+    # Egg on right in bottom panel
+    egg_x = 480
+    egg_y = y0 + 140
+    draw_realistic_egg(img, egg_x, egg_y, 110, t)
+    # Sperm touching egg, wiggling
+    sperm_x = 360 + int(math.sin(t * 3) * 8)
+    sperm_y = egg_y
+    draw_realistic_sperm(img, sperm_x, sperm_y, t, 0)
+    # Glow where they touch
+    cv2.circle(img, (400, egg_y), 25, (255, 220, 180), -1)
+    cv2.circle(img, (400, egg_y), 15, (255, 255, 255), -1)
 
-def draw_tube_thick(img, t):
-    # FIX: Thick tube walls, clearly a tube
-    for x in range(0, W, 10):
-        wave = int(math.sin(x * 0.01 + t * 2) * 8)
-        cv2.circle(img, (x, 300 + wave), 55, (170, 95, 130), -1)
-        cv2.circle(img, (x, 300 + wave + 15), 35, (200, 130, 160), -1)
-        cv2.circle(img, (x, 970 + wave), 55, (170, 95, 130), -1)
-        cv2.circle(img, (x, 970 + wave - 15), 35, (200, 130, 160), -1)
+def draw_top_scene(img, t):
+    # Top 65% - Story changes by timeline
+    y0 = 0
+    y1 = int(H * 0.65)
+    # Clip to top area by drawing only there
+    if t < 25:
+        # Day 1-5: Uterus shedding / ovary
+        # Big ovary shape
+        cx, cy = 360, 380
+        cv2.ellipse(img, (cx, cy), (220, 160), 0, 0, 360, (180, 90, 80), -1)
+        cv2.ellipse(img, (cx, cy), (200, 140), 0, 0, 360, (200, 110, 95), -1)
+        # Egg growing inside
+        prog = t / 25
+        r = int(20 + prog * 50)
+        cv2.circle(img, (cx, cy), r, (255, 180, 150), -1)
+        cv2.circle(img, (cx, cy), r // 2, (255, 220, 200), -1)
+        cv2.putText(img, "DAY 1-5", (260, 620), cv2.FONT_HERSHEY_SIMPLEX, 0.9, (255, 255, 255), 3)
+        cv2.putText(img, "Body preparing...", (220, 660), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 220, 200), 2)
+    elif t < 52:
+        # Day 10-14: Egg in ovary, follicle
+        cx, cy = 360, 380
+        cv2.circle(img, (cx, cy), 180, (255, 190, 160), -1)
+        cv2.circle(img, (cx, cy), 160, (255, 210, 185), -1)
+        # Bumpy follicle texture
+        for i in range(30):
+            ang = i * 0.21
+            gx = int(cx + math.cos(ang) * 150)
+            gy = int(cy + math.sin(ang) * 150)
+            cv2.circle(img, (gx, gy), 18, (255, 170, 140), -1)
+        cv2.circle(img, (cx, cy), 70, (255, 150, 120), -1)
+        cv2.putText(img, "DAY 10-14", (260, 620), cv2.FONT_HERSHEY_SIMPLEX, 0.9, (255, 255, 255), 3)
+        cv2.putText(img, "Egg growing in ovary", (200, 660), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 220, 200), 2)
+    elif t < 68:
+        # Day 14: Ovulation - egg released, moving to tube
+        cx = int(200 + (t - 52) * 10)
+        cy = 380
+        draw_realistic_egg(img, cx, cy, 90, t)
+        # Tube - red tunnel
+        cv2.rectangle(img, (0, 500), (W, 580), (160, 80, 70), -1)
+        cv2.putText(img, "DAY 14 - OVULATION", (180, 620), cv2.FONT_HERSHEY_SIMPLEX, 0.9, (255, 255, 255), 3)
+        cv2.putText(img, "Egg released!", (250, 660), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 220, 200), 2)
+    elif t < 82:
+        # Fertilization - sperm swarm
+        for i in range(12):
+            x = 80 + (i % 4) * 160
+            y = 250 + (i // 4) * 120
+            draw_realistic_sperm(img, x, y, t, i)
+        cv2.putText(img, "DAY 14 - SPERM ARRIVE", (160, 620), cv2.FONT_HERSHEY_SIMPLEX, 0.9, (255, 255, 255), 3)
+    else:
+        # Division - zygote dividing, orange balls like viral video
+        cx, cy = 360, 380
+        cv2.circle(img, (cx, cy), 170, (200, 180, 190), -1)
+        cv2.circle(img, (cx, cy), 150, (230, 200, 210), -1)
+        # Orange cell cluster
+        for i in range(12):
+            ang = i * 0.52
+            gx = int(cx + math.cos(ang) * 70)
+            gy = int(cy + math.sin(ang) * 70)
+            cv2.circle(img, (gx, gy), 32, (255, 170, 120), -1)
+            cv2.circle(img, (gx, gy), 25, (255, 190, 150), -1)
+        cv2.putText(img, "ZYGOTE DIVIDING", (200, 620), cv2.FONT_HERSHEY_SIMPLEX, 0.9, (255, 255, 255), 3)
+        cv2.putText(img, "Moving to uterus...", (210, 660), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 220, 200), 2)
 
 def draw_frame(t, progress):
-    start, end, timestamp, caption, label = get_scene(t)
-    idx = SCENES.index((start, end, timestamp, caption, label))
     img = np.zeros((H, W, 3), dtype=np.uint8)
-    # Warm background with depth
-    img = bg_gradient(img, (70, 30, 80), (45, 20, 60))
-    # SCENE 0: 1 sperm swimming LEFT to RIGHT
-    if idx == 0:
-        prog = (t - 0) / 7
-        x = int(80 + prog * 560)
-        y = 650 + int(math.sin(t * 3) * 20)
-        draw_sperm_big(img, x, y, t, 0, scale=1.6)
-        # Water waves
-        for i in range(5):
-            cv2.ellipse(img, (100 + i * 130, 950), (60, 12), 0, 0, 360, (100, 60, 110), 2)
-        draw_label(img, "1 SPERM", 320)
-    # SCENE 1: 300M all swimming right, no cut-off
-    elif idx == 1:
-        for i in range(18):
-            # Grid, fully inside screen, no cut-off
-            x = 80 + (i % 3) * 220
-            y = 380 + (i // 3) * 110
-            # Move right slightly
-            x = x + int(math.sin(t * 2 + i) * 10)
-            draw_sperm_big(img, x, y, t, i, scale=1.1)
-        draw_label(img, "300 MILLION!", 250)
-    # SCENE 2: Tube - thick walls, sperms inside
-    elif idx == 2:
-        draw_tube_thick(img, t)
-        for i in range(6):
-            prog = (t - 14) / 10
-            x = int(60 + prog * 600 + i * 15)
-            x = 60 + ((x - 60) % 600)
-            y = 480 + i * 85
-            draw_sperm_big(img, x, y, t, i, scale=1.2)
-        cv2.putText(img, "START ->", (20, 650), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 0), 2)
-        cv2.putText(img, "-> EGG", (W - 120, 650), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 100, 200), 2)
-        draw_label(img, "THE RACE", 220)
-    # SCENE 3: MOST DIE - RED X, grey dead sperms falling
-    elif idx == 3:
-        draw_tube_thick(img, t)
-        # 2 alive
-        for i in range(2):
-            draw_sperm_big(img, 120 + i * 120, 500 + i * 150, t, i, scale=1.2)
-        # 4 dead - RED X big, grey
-        for i in range(4):
-            x = 360 + (i % 2) * 140
-            y = 480 + (i // 2) * 160
-            cv2.putText(img, "X", (x, y), cv2.FONT_HERSHEY_SIMPLEX, 1.4, (255, 0, 0), 5)
-            cv2.putText(img, "TIRED", (x - 10, y + 35), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 2)
-        draw_label(img, "MOST DIE!", 220, color=(255, 50, 50))
-    # SCENE 4: Egg - good egg
-    elif idx == 4:
-        draw_egg_good(img, 360, 650, t)
-        draw_label(img, "THE EGG", 300)
-    # SCENE 5: Collision - NO cyan circle, yellow flash only
-    elif idx == 5:
-        draw_egg_good(img, 480, 650, t)
-        prog = (t - 41) / 10
-        sx = int(50 + prog * 280)
-        sy = 650
-        # Stop at egg wall
-        if sx > 320:
-            sx = 320
-        draw_sperm_big(img, sx, sy, t, 0, scale=1.3)
-        if prog > 0.85:
-            # FIX: Small yellow flash on wall, not big cyan circle
-            cv2.circle(img, (330, 650), 35, (255, 255, 0), -1)
-            cv2.circle(img, (330, 650), 55, (255, 255, 255), 3)
-            draw_label(img, "COLLISION!", 300, color=(255, 255, 0))
-        else:
-            draw_label(img, "ONE HITS IT!", 300)
-    # SCENE 6: Locked - BIG lock on egg wall, RED X for others
-    elif idx == 6:
-        draw_egg_good(img, 360, 650, t)
-        # FIX: Big lock on top of egg, not tiny inside
-        cv2.circle(img, (360, 480), 55, (255, 220, 0), -1)
-        cv2.rectangle(img, (325, 480), (395, 540), (255, 220, 0), -1)
-        cv2.circle(img, (360, 500), 18, (80, 40, 70), -1)
-        cv2.rectangle(img, (352, 500), (368, 525), (80, 40, 70), -1)
-        # Other sperms - RED X big
-        for i in range(3):
-            x = 80 + i * 50
-            y = 280 + i * 60
-            cv2.putText(img, "X", (x, y), cv2.FONT_HERSHEY_SIMPLEX, 1.2, (255, 0, 0), 4)
-        draw_label(img, "LOCKED!", 300, color=(255, 255, 0))
-        cv2.putText(img, "No one else can enter", (190, 1080), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
-    # SCENE 7: Division - FIX grammar, clean split
-    elif idx == 7:
-        draw_egg_good(img, 360, 650, t)
-        stage = int((t - 60) / 3.5)
-        if stage < 1:
-            count = 1
-            pos = [(0, 0)]
-            label_txt = "1 CELL!"
-        elif stage < 2:
-            count = 2
-            pos = [(-42, 0), (42, 0)]
-            label_txt = "2 CELLS!"
-        elif stage < 3:
-            count = 4
-            pos = [(-42, -42), (42, -42), (-42, 42), (42, 42)]
-            label_txt = "4 CELLS!"
-        else:
-            count = 8
-            pos = [(-55, -55), (0, -55), (55, -55), (-55, 0), (55, 0), (-55, 55), (0, 55), (55, 55)]
-            label_txt = "8 CELLS!"
-        for (ox, oy) in pos:
-            r = 42 if count <= 2 else 30 if count == 4 else 22
-            cv2.circle(img, (360 + ox, 650 + oy), r, (255, 240, 250), -1)
-            cv2.circle(img, (360 + ox, 650 + oy), r, (220, 170, 200), 2)
-            cv2.circle(img, (360 + ox, 650 + oy), r // 2, (255, 210, 230), -1)
-        draw_label(img, label_txt, 300, color=(255, 255, 0))
-    # SCENE 8: Baby - bigger, CTA only last 3s
-    elif idx == 8:
-        prog = (t - 74) / 16
-        cx, cy = 360, 650
-        cv2.circle(img, (cx, cy), 260, (200, 140, 170), -1)
-        cv2.circle(img, (cx, cy), 240, (230, 170, 200), -1)
-        if prog < 0.3:
-            cv2.circle(img, (cx, cy), 35, (255, 200, 220), -1)
-            cv2.circle(img, (cx, cy), 20, (180, 100, 150), -1)
-            draw_label(img, "WEEK 4", 300)
-            cv2.putText(img, "Tiny as a seed", (220, 1080), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
-        elif prog < 0.6:
-            cv2.ellipse(img, (cx, cy), (55, 85), 0, 0, 360, (255, 210, 230), -1)
-            cv2.circle(img, (cx, cy - 65), 38, (255, 220, 235), -1)
-            cv2.circle(img, (cx - 12, cy - 70), 5, (50, 50, 50), -1)
-            cv2.circle(img, (cx + 12, cy - 70), 5, (50, 50, 50), -1)
-            draw_label(img, "WEEK 12", 300)
-            cv2.putText(img, "Fingers + toes", (230, 1080), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
-        elif prog < 0.85:
-            cv2.ellipse(img, (cx, cy), (85, 125), 20, 0, 360, (255, 210, 230), -1)
-            cv2.circle(img, (cx - 20, cy - 95), 52, (255, 220, 235), -1)
-            cv2.circle(img, (cx - 35, cy - 100), 6, (50, 50, 50), -1)
-            cv2.circle(img, (cx - 5, cy - 100), 6, (50, 50, 50), -1)
-            draw_label(img, "WEEK 24", 300)
-            cv2.putText(img, "Can hear you", (240, 1080), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
-        else:
-            # FIX: Full baby - head + body
-            cv2.ellipse(img, (cx, cy + 60), (95, 110), 0, 0, 360, (255, 220, 210), -1)
-            cv2.circle(img, (cx, cy - 70), 85, (255, 230, 220), -1)
-            cv2.ellipse(img, (cx - 32, cy - 70), (16, 7), 0, 180, 360, (50, 50, 50), 3)
-            cv2.ellipse(img, (cx + 32, cy - 70), (16, 7), 0, 180, 360, (50, 50, 50), 3)
-            cv2.ellipse(img, (cx, cy - 30), (28, 16), 0, 0, 180, (200, 100, 120), 4)
-            draw_label(img, "WEEK 40 - BABY!", 300, color=(255, 255, 0))
-            cv2.putText(img, "From 1 cell to a baby!", (190, 1080), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
-        # FIX: CTA only last 3 seconds, not at 82s
-        if progress > 0.96:
-            cv2.putText(img, "FOLLOW FOR MORE!", (140, H - 280), cv2.FONT_HERSHEY_SIMPLEX, 1.0, (255, 255, 0), 4)
-    draw_timestamp(img, timestamp)
-    draw_caption(img, caption)
-    bar_y = H - 90
-    cv2.rectangle(img, (40, bar_y), (W - 40, bar_y + 10), (60, 50, 70), -1)
-    fill = int((W - 80) * progress)
-    cv2.rectangle(img, (40, bar_y), (40 + fill, bar_y + 10), (180, 120, 220), -1)
+    img = warm_bg(img)
+    # Title - ALWAYS on top like viral video
+    cv2.rectangle(img, (0, 0), (W, 70), (0, 0, 0), -1)
+    (tw, th), _ = cv2.getTextSize(TITLE, cv2.FONT_HERSHEY_SIMPLEX, 0.75, 2)
+    x = (W - tw) // 2
+    cv2.putText(img, TITLE, (x, 45), cv2.FONT_HERSHEY_SIMPLEX, 0.75, (255, 255, 255), 2)
+    # Top scene
+    draw_top_scene(img, t)
+    # Divider line
+    cv2.line(img, (0, int(H * 0.65)), (W, int(H * 0.65)), (255, 255, 255), 3)
+    # Bottom loop - always sperm + egg
+    draw_bottom_loop(img, t)
+    # Word-by-word caption - ONE word, big, center, like viral video
+    word = get_word(t)
+    if word != "":
+        (tw2, th2), _ = cv2.getTextSize(word.upper(), cv2.FONT_HERSHEY_SIMPLEX, 1.2, 4)
+        x2 = (W - tw2) // 2
+        y2 = int(H * 0.65) - 50
+        cv2.putText(img, word.upper(), (x2 + 4, y2 + 4), cv2.FONT_HERSHEY_SIMPLEX, 1.2, (0, 0, 0), 6)
+        cv2.putText(img, word.upper(), (x2, y2), cv2.FONT_HERSHEY_SIMPLEX, 1.2, (255, 255, 255), 4)
+    # Progress bar
+    bar_y = H - 20
+    cv2.rectangle(img, (0, bar_y), (W, H), (0, 0, 0), -1)
+    fill = int(W * progress)
+    cv2.rectangle(img, (0, bar_y), (fill, H), (255, 100, 80), -1)
+    # CTA only last 3s
+    if progress > 0.96:
+        cv2.putText(img, "FOLLOW FOR DAY 15-28", (140, H - 80), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 255, 0), 3)
     return img
 
 def render_mp4(title, out="output.mp4", duration=VIDEO_DURATION):
@@ -275,7 +218,7 @@ def render_mp4(title, out="output.mp4", duration=VIDEO_DURATION):
         duration = 180
     topic = {'title': title, 'description': ""}
     sim = get_simulation_for_topic(topic)
-    print("SEO Title:", SEO_TITLE)
+    print("Style: Viral Split-Screen - like @viral.calls5")
     print("Duration:", duration, "seconds")
     writer = cv2.VideoWriter(out, cv2.VideoWriter_fourcc(*'mp4v'), FPS, (W, H))
     total = int(duration * FPS)
@@ -285,12 +228,12 @@ def render_mp4(title, out="output.mp4", duration=VIDEO_DURATION):
         img = draw_frame(t, progress)
         writer.write(img)
         if i % 500 == 0:
-            print(f"Frame {i}/{total} - {int(t)}s - {get_scene(t)[2]}")
+            print(f"Frame {i}/{total} - {int(t)}s - word: {get_word(t)}")
     writer.release()
     print("Saved:", out)
     return out
 
 if __name__ == "__main__":
-    render_mp4("How does fertilization take place?", "fertilization_fixed_v2_90s.mp4", VIDEO_DURATION)
-    print("FIXED V2 MP4 OK")
+    render_mp4("Pregnancy Process Day 1 to 14", "pregnancy_day1_14_90s.mp4", VIDEO_DURATION)
+    print("VIRAL STYLE MP4 OK")
     print("SEO Title:", SEO_TITLE)

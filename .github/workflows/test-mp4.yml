@@ -13,8 +13,9 @@ jobs:
           python-version: '3.11'
       - run: pip install opencv-python-headless numpy
       - run: python scripts/render_mp4.py
+      - run: python scripts/check_quality.py
       - run: ls -lh *.mp4
       - uses: actions/upload-artifact@v4
         with:
-          name: fertilization-90s-video
+          name: fertilization-90s-video-for-review
           path: "*.mp4"

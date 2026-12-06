@@ -42,7 +42,7 @@ jobs:
         run: python scripts/mux_audio_music.py
 
       - name: List outputs
-        run: ls -lh *.mp4 *.wav assets/
+        run: ls -lh *.mp4 assets/ || true; ls -lh *.wav || echo "no wav in root"
 
       - name: Upload final video
         uses: actions/upload-artifact@v4

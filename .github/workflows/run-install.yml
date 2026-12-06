@@ -1,22 +1,20 @@
 name: run-install
 on:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   run:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Show files
-        run: |
-          ls -R
-          cat install_sim.py
       - name: Run installer
         run: python install_sim.py
-      - name: Show result
-        run: ls -R simulation/ || echo "NO simulation folder"
       - name: Commit
         run: |
           git config user.name "SciClips Bot"

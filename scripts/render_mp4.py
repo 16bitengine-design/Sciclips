@@ -7,11 +7,12 @@ W, H, FPS = 720, 1280, 30
 DURATION = 90
 TITLE = "How Fertilization Works"
 
-YELLOW = (0, 255, 255)
-RED = (0, 60, 255)
+# Realistic palette - soft warm white, muted gold, deep red for X
+CREAM = (235, 235, 230)
+GOLD = (60, 180, 220)
+DARK_RED = (40, 40, 180)
 WHITE = (255, 255, 255)
 BLACK = (0, 0, 0)
-PROGRESS_COLOR = (0, 150, 255)
 
 PHRASES = [
     (0, 7, "One egg is waiting."),
@@ -38,12 +39,15 @@ def load_assets():
     zygote = cv2.imread("assets/zygote.png", cv2.IMREAD_UNCHANGED)
     return bg, egg, sperm, zygote
 
-def overlay_png(base_img, png_img, x, y, scale=1.0):
+def overlay_png(base_img, png_img, x, y, scale=1.0, angle=0):
     if png_img is None:
         return base_img
     h, w = png_img.shape[:2]
     nw, nh = int(w * scale), int(h * scale)
     resized = cv2.resize(png_img, (nw, nh), interpolation=cv2.INTER_AREA)
+    if angle != 0:
+        M = cv2.getRotationMatrix2D((nw//2, nh//2), angle, 1.0)
+        resized = cv2.warpAffine(resized, M, (nw, nh), borderValue=(0,0,0,0))
     x1, y1 = int(x - nw // 2), int(y - nh // 2)
     x2, y2 = x1 + nw, y1 + nh
     if x1 < 0 or y1 < 0 or x2 > base_img.shape[1] or y2 > base_img.shape[0]:
@@ -58,87 +62,93 @@ def overlay_png(base_img, png_img, x, y, scale=1.0):
 
 def draw_frame(t, progress, bg, egg, sperm, zygote):
     img = bg.copy()
-    cv2.rectangle(img, (0, 0), (W, 60), BLACK, -1)
+    # Soft top bar, not harsh black
+    cv2.rectangle(img, (0, 0), (W, 60), (35, 25, 30), -1)
     (tw, th), _ = cv2.getTextSize(TITLE, cv2.FONT_HERSHEY_SIMPLEX, 0.7, 2)
-    cv2.putText(img, TITLE, ((W - tw) // 2, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.7, WHITE, 2)
+    cv2.putText(img, TITLE, ((W - tw) // 2, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.7, CREAM, 2)
 
     if t < 7:
-        pulse = 1.0 + math.sin(t * 2) * 0.02
-        overlay_png(img, egg, 360, 620, scale=1.0 * pulse)
-        cv2.putText(img, "1 EGG", (300, 250), cv2.FONT_HERSHEY_SIMPLEX, 1.1, YELLOW, 4)
+        pulse = 1.0 + math.sin(t * 1.5) * 0.015
+        overlay_png(img, egg, 360, 640, scale=0.95 * pulse)
+        cv2.putText(img, "1 EGG", (300, 230), cv2.FONT_HERSHEY_SIMPLEX, 1.0, CREAM, 3)
     elif t < 14:
-        for i in range(12):
-            x = 100 + (i % 3) * 220
-            y = 380 + (i // 3) * 120
-            overlay_png(img, sperm, x, y, scale=0.7)
-        cv2.putText(img, "300 MILLION", (200, 250), cv2.FONT_HERSHEY_SIMPLEX, 1.1, YELLOW, 4)
+        # Sperm swimming, varied angles, tail wiggle
+        for i in range(10):
+            x = 90 + (i % 3) * 230 + int(math.sin(t*3 + i)*15)
+            y = 380 + (i // 3) * 130 + int(math.cos(t*2 + i)*10)
+            ang = -8 + math.sin(t*2 + i)*6
+            overlay_png(img, sperm, x, y, scale=0.55, angle=ang)
+        cv2.putText(img, "300 MILLION", (195, 230), cv2.FONT_HERSHEY_SIMPLEX, 1.0, CREAM, 3)
     elif t < 24:
         prog = (t - 14) / 10
         for i in range(6):
-            x = int(80 + prog * 550)
-            y = 480 + i * 65
-            overlay_png(img, sperm, x, y, scale=0.8)
-        cv2.putText(img, "THE LONG TUBE", (190, 250), cv2.FONT_HERSHEY_SIMPLEX, 1.0, YELLOW, 4)
+            x = int(70 + prog * 560)
+            y = 470 + i * 70 + int(math.sin(t*3 + i)*8)
+            overlay_png(img, sperm, x, y, scale=0.6, angle=math.sin(t*3+i)*5)
+        cv2.putText(img, "THE LONG TUBE", (185, 230), cv2.FONT_HERSHEY_SIMPLEX, 1.0, CREAM, 3)
     elif t < 33:
         for i in range(2):
-            overlay_png(img, sperm, 180 + i * 150, 500, scale=0.8)
+            overlay_png(img, sperm, 170 + i*160, 500, scale=0.6, angle=0)
         for i in range(4):
-            x = 400 + (i % 2) * 120
-            y = 480 + (i // 2) * 140
-            cv2.putText(img, "X", (x, y), cv2.FONT_HERSHEY_SIMPLEX, 1.3, RED, 4)
-        cv2.putText(img, "MOST DON'T MAKE IT", (130, 250), cv2.FONT_HERSHEY_SIMPLEX, 1.0, RED, 4)
+            x = 410 + (i % 2) * 110
+            y = 470 + (i // 2) * 130
+            # Faded sperm + X - realistic loss
+            overlay_png(img, sperm, x, y, scale=0.45, angle=35)
+            cv2.putText(img, "X", (x+20, y+10), cv2.FONT_HERSHEY_SIMPLEX, 1.1, DARK_RED, 3)
+        cv2.putText(img, "MOST DON'T MAKE IT", (130, 230), cv2.FONT_HERSHEY_SIMPLEX, 0.95, CREAM, 3)
     elif t < 43:
-        overlay_png(img, egg, 480, 620, scale=0.9)
+        overlay_png(img, egg, 480, 640, scale=0.85)
         prog = (t - 33) / 10
-        sx = int(50 + prog * 280)
-        if sx > 340:
-            sx = 340
-        overlay_png(img, sperm, sx, 620, scale=0.9)
-        if prog > 0.8:
-            cv2.circle(img, (350, 620), 30, YELLOW, -1)
-        cv2.putText(img, "ONE BREAKS THROUGH", (110, 250), cv2.FONT_HERSHEY_SIMPLEX, 1.0, YELLOW, 4)
+        sx = int(60 + prog * 270)
+        if sx > 330:
+            sx = 330
+        # Sperm approaches head-first, slight angle
+        overlay_png(img, sperm, sx, 640, scale=0.6, angle=0)
+        if prog > 0.85:
+            # Penetration glow - soft, not cartoon yellow circle
+            cv2.circle(img, (360, 640), 45, (180, 200, 230), -1)
+            cv2.circle(img, (360, 640), 30, (210, 220, 240), -1)
+        cv2.putText(img, "ONE BREAKS THROUGH", (105, 230), cv2.FONT_HERSHEY_SIMPLEX, 0.95, CREAM, 3)
     elif t < 52:
-        overlay_png(img, egg, 360, 620, scale=1.0)
-        cv2.rectangle(img, (320, 560), (400, 620), YELLOW, -1)
-        cv2.circle(img, (360, 555), 28, YELLOW, 5)
-        cv2.circle(img, (360, 590), 12, (60, 40, 80), -1)
-        cv2.putText(img, "LOCKED!", (260, 250), cv2.FONT_HERSHEY_SIMPLEX, 1.1, YELLOW, 4)
+        overlay_png(img, egg, 360, 640, scale=0.95)
+        # Zona hardening - subtle ring, not yellow block
+        cv2.circle(img, (360, 640), 285, (230, 225, 230), 4)
+        cv2.putText(img, "LOCKED!", (270, 230), cv2.FONT_HERSHEY_SIMPLEX, 1.0, CREAM, 3)
     elif t < 66:
-        overlay_png(img, zygote, 360, 620, scale=1.0)
+        overlay_png(img, zygote, 360, 640, scale=0.95)
         stage = int((t - 52) / 4.5)
-        if stage < 1:
-            lab = "1 CELL"
-        elif stage < 2:
-            lab = "2 CELLS"
-        else:
-            lab = "DIVIDING"
-        cv2.putText(img, lab, (270, 250), cv2.FONT_HERSHEY_SIMPLEX, 1.1, YELLOW, 4)
+        lab = "1 CELL" if stage < 1 else "2 CELLS" if stage < 2 else "DIVIDING"
+        cv2.putText(img, lab, (270, 230), cv2.FONT_HERSHEY_SIMPLEX, 1.0, CREAM, 3)
     elif t < 76:
-        cv2.ellipse(img, (550, 620), (140, 110), 0, 0, 360, (180, 130, 210), -1)
-        cx = int(100 + (t - 66) * 45)
-        overlay_png(img, zygote, cx, 620, scale=0.6)
-        cv2.putText(img, "TRAVELLING...", (200, 250), cv2.FONT_HERSHEY_SIMPLEX, 1.0, YELLOW, 4)
+        # Uterus - soft pink shape behind
+        cv2.ellipse(img, (550, 640), (150, 120), 0, 0, 360, (135, 85, 115), -1)
+        cv2.ellipse(img, (550, 640), (130, 100), 0, 0, 360, (150, 100, 130), -1)
+        cx = int(110 + (t - 66) * 42)
+        overlay_png(img, zygote, cx, 640, scale=0.55)
+        cv2.putText(img, "TRAVELLING...", (200, 230), cv2.FONT_HERSHEY_SIMPLEX, 1.0, CREAM, 3)
     else:
-        overlay_png(img, egg, 360, 620, scale=1.0)
-        cv2.circle(img, (360, 620), 60, (220, 255, 255), -1)
-        cv2.putText(img, "NEW LIFE BEGUN", (160, 250), cv2.FONT_HERSHEY_SIMPLEX, 1.0, YELLOW, 4)
+        overlay_png(img, egg, 360, 640, scale=0.95)
+        cv2.circle(img, (360, 640), 60, (220, 225, 235), -1)
+        cv2.circle(img, (360, 640), 40, (240, 240, 245), -1)
+        cv2.putText(img, "NEW LIFE BEGUN", (155, 230), cv2.FONT_HERSHEY_SIMPLEX, 1.0, CREAM, 3)
 
     phrase = get_phrase(t)
     (tw2, th2), _ = cv2.getTextSize(phrase, cv2.FONT_HERSHEY_SIMPLEX, 0.7, 2)
     x2 = (W - tw2) // 2
     y2 = H - 180
-    cv2.rectangle(img, (x2 - 14, y2 - th2 - 10), (x2 + tw2 + 14, y2 + 10), BLACK, -1)
+    # Softer caption bar - dark translucent look
+    cv2.rectangle(img, (x2 - 14, y2 - th2 - 10), (x2 + tw2 + 14, y2 + 10), (35, 25, 30), -1)
     cv2.putText(img, phrase, (x2, y2), cv2.FONT_HERSHEY_SIMPLEX, 0.7, WHITE, 2)
     bar_y = H - 40
-    cv2.rectangle(img, (0, bar_y), (W, H), BLACK, -1)
-    cv2.rectangle(img, (0, bar_y), (int(W * progress), H), PROGRESS_COLOR, -1)
+    cv2.rectangle(img, (0, bar_y), (W, H), (35, 25, 30), -1)
+    cv2.rectangle(img, (0, bar_y), (int(W * progress), H), (70, 170, 210), -1)
     if progress > 0.96:
-        cv2.putText(img, "FOLLOW FOR MORE", (200, H - 100), cv2.FONT_HERSHEY_SIMPLEX, 0.9, YELLOW, 3)
+        cv2.putText(img, "FOLLOW FOR MORE", (195, H - 100), cv2.FONT_HERSHEY_SIMPLEX, 0.9, GOLD, 3)
     return img
 
 def render_mp4(title, out="output.mp4", duration=DURATION):
     bg, egg, sperm, zygote = load_assets()
-    print("Assets loaded from assets/ - all in repo")
+    print("Realistic assets loaded")
     writer = cv2.VideoWriter(out, cv2.VideoWriter_fourcc(*"mp4v"), FPS, (W, H))
     total = int(duration * FPS)
     for i in range(total):
@@ -154,4 +164,4 @@ def render_mp4(title, out="output.mp4", duration=DURATION):
 
 if __name__ == "__main__":
     render_mp4("How Fertilization Works", "fertilization_repo_only_90s.mp4", DURATION)
-    print("REPO-ONLY MP4 OK")
+    print("REALISTIC MP4 OK")

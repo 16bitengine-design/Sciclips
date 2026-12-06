@@ -13,11 +13,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install opencv-python-headless numpy google-api-python-client google-auth requests
+      - run: pip install opencv-python-headless numpy requests
       - run: python scripts/render_mp4.py
       - run: ls -lh *.mp4
-      - name: Auto Upload to YouTube + TikTok
+      - name: Auto Post via Buffer to YouTube + TikTok
         env:
-          YOUTUBE_CREDENTIALS: ${{ secrets.YOUTUBE_CREDENTIALS }}
-          TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+          BUFFER_ACCESS_TOKEN: ${{ secrets.BUFFER_ACCESS_TOKEN }}
         run: python scripts/auto_upload.py

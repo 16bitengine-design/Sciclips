@@ -1,0 +1,18 @@
+name: run-install
+on:
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python install_sim.py
+      - run: |
+          git config user.name "SciClips Bot"
+          git config user.email "bot@sciclips.com"
+          git add simulation/
+          git commit -m "Add simulation files" || echo "nothing to commit"
+          git push

@@ -12,10 +12,11 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install opencv-python-headless numpy
+      - run: python scripts/generate_assets.py
       - run: python scripts/render_mp4.py
       - run: python scripts/check_quality.py
-      - run: ls -lh *.mp4
+      - run: ls -lh *.mp4 assets/
       - uses: actions/upload-artifact@v4
         with:
-          name: fertilization-original-for-review
+          name: fertilization-repo-only-for-review
           path: "*.mp4"

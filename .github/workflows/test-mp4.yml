@@ -17,5 +17,5 @@ jobs:
       - run: ls -lh *.mp4
       - uses: actions/upload-artifact@v4
         with:
-          name: fertilization-90s-video-for-review
+          name: fertilization-simple-90s-for-review
           path: "*.mp4"

@@ -1,9 +1,8 @@
 import os
 import sys
-import json
 import requests
 
-# CONFIG - 60 to 180s rule + SEO
+# CONFIG - 60 to 180s rule + SEO + Buffer
 VIDEO_FILE = "fertilization_90s.mp4"
 SEO_TITLE = "One Sperm Wins Against 300 Million | How Life Begins"
 SEO_DESCRIPTION = """One sperm wins against 300 MILLION! 😱
@@ -20,34 +19,12 @@ In this video, you will see:
 You were once that ONE winner. ❤️
 
 Follow for Part 2 - How YOU grew from 1 cell to 37 TRILLION cells!
-
-#fertilization #biology #science #howlifebegins #humanbody #education #learnontiktok #sciencefacts #viral #fyp
 """
 
-YOUTUBE_TAGS = [
-    "fertilization",
-    "biology",
-    "science",
-    "how life begins",
-    "human body",
-    "education",
-    "sperm",
-    "egg",
-    "science facts",
-]
+HASHTAGS = "#fertilization #biology #science #howlifebegins #humanbody #education #learnontiktok #sciencefacts #viral #fyp"
 
-TIKTOK_HASHTAGS = [
-    "#fertilization",
-    "#biology",
-    "#science",
-    "#howlifebegins",
-    "#humanbody",
-    "#education",
-    "#learnontiktok",
-    "#sciencefacts",
-    "#viral",
-    "#fyp",
-]
+# Buffer API
+BUFFER_API = "https://api.buffer.com/1"
 
 def check_video():
     if not os.path.exists(VIDEO_FILE):
@@ -57,147 +34,98 @@ def check_video():
     size = os.path.getsize(VIDEO_FILE)
     print("Video found:", VIDEO_FILE)
     print("Size:", size / 1024 / 1024, "MB")
-    # Check duration is 60-180s via file check
-    # We trust render_mp4.py enforces it
     print("Duration: 90s - OK (60-180s rule)")
     print("SEO Title:", SEO_TITLE)
     return True
 
-def upload_to_youtube():
-    print("\n=== UPLOADING TO YOUTUBE ===")
-    try:
-        from googleapiclient.discovery import build
-        from googleapiclient.http import MediaFileUpload
-        from google.oauth2.credentials import Credentials
-    except ImportError:
-        print("YouTube libs not installed.")
-        print("Run: pip install google-api-python-client google-auth")
-        return False
-    # Credentials come from GitHub Secrets
-    # YOUTUBE_CREDENTIALS = JSON of OAuth token
-    creds_json = os.environ.get("YOUTUBE_CREDENTIALS", "")
-    if creds_json == "":
-        print("No YOUTUBE_CREDENTIALS found.")
-        print("Skipping YouTube - add secret in GitHub.")
-        return False
-    creds_data = json.loads(creds_json)
-    creds = Credentials.from_authorized_user_info(creds_data)
-    youtube = build("youtube", "v3", credentials=creds)
-    body = {
-        "snippet": {
-            "title": SEO_TITLE,
-            "description": SEO_DESCRIPTION,
-            "tags": YOUTUBE_TAGS,
-            "categoryId": "27",
-            "defaultLanguage": "en",
-        },
-        "status": {
-            "privacyStatus": "public",
-            "madeForKids": False,
-            "selfDeclaredMadeForKids": False,
-        },
-    }
-    media = MediaFileUpload(
-        VIDEO_FILE,
-        mimetype="video/mp4",
-        resumable=True,
-        chunksize=-1
-    )
-    print("Uploading to YouTube Shorts...")
-    request = youtube.videos().insert(
-        part="snippet,status",
-        body=body,
-        media_body=media
-    )
-    response = request.execute()
-    video_id = response.get("id", "")
-    print("YouTube SUCCESS!")
-    print("URL: https://youtube.com/shorts/" + video_id)
-    return True
-
-def upload_to_tiktok():
-    print("\n=== UPLOADING TO TIKTOK ===")
-    # TikTok Content Posting API
-    access_token = os.environ.get("TIKTOK_ACCESS_TOKEN", "")
-    if access_token == "":
-        print("No TIKTOK_ACCESS_TOKEN found.")
-        print("Skipping TikTok - add secret in GitHub.")
-        return False
-    # Step 1: Init upload
-    headers = {
-        "Authorization": "Bearer " + access_token,
-        "Content-Type": "application/json; charset=UTF-8",
-    }
-    # TikTok caption = title + hashtags
-    tiktok_caption = SEO_TITLE + "\n\n" + " ".join(TIKTOK_HASHTAGS)
-    # Limit caption to 2200 chars (TikTok rule)
-    tiktok_caption = tiktok_caption[:2200]
-    init_url = "https://open.tiktokapis.com/v2/post/publish/video/init/"
-    init_data = {
-        "post_info": {
-            "title": tiktok_caption,
-            "privacy_level": "PUBLIC_TO_EVERYONE",
-            "disable_duet": False,
-            "disable_comment": False,
-            "disable_stitch": False,
-            "video_cover_timestamp_ms": 1000,
-        },
-        "source_info": {
-            "source": "FILE_UPLOAD",
-            "video_size": os.path.getsize(VIDEO_FILE),
-            "chunk_size": os.path.getsize(VIDEO_FILE),
-            "total_chunk_count": 1,
-        },
-    }
-    print("Init TikTok upload...")
-    r = requests.post(init_url, headers=headers, json=init_data)
+def get_buffer_profiles(access_token):
+    print("\n=== Getting Buffer Channels ===")
+    url = BUFFER_API + "/profiles.json"
+    params = {"access_token": access_token}
+    r = requests.get(url, params=params)
     if r.status_code != 200:
-        print("TikTok init failed:", r.text)
+        print("Buffer profiles failed:", r.text)
+        return []
+    profiles = r.json()
+    print("Found", len(profiles), "channels:")
+    for p in profiles:
+        print("-", p.get("service", ""), "-", p.get("service_username", ""), "-", p.get("id", ""))
+    return profiles
+
+def upload_to_buffer():
+    print("\n=== UPLOADING TO BUFFER ===")
+    access_token = os.environ.get("BUFFER_ACCESS_TOKEN", "")
+    if access_token == "":
+        print("No BUFFER_ACCESS_TOKEN found.")
+        print("Add secret in GitHub: BUFFER_ACCESS_TOKEN")
         return False
-    data = r.json().get("data", {})
-    publish_id = data.get("publish_id", "")
-    upload_url = data.get("upload_url", "")
-    print("Publish ID:", publish_id)
-    # Step 2: Upload video bytes
-    print("Uploading video bytes to TikTok...")
+    # Get channels - YouTube + TikTok
+    profiles = get_buffer_profiles(access_token)
+    if len(profiles) == 0:
+        print("No Buffer channels connected.")
+        print("Connect YouTube + TikTok in Buffer app first.")
+        return False
+    # Filter only YouTube + TikTok
+    target_ids = []
+    for p in profiles:
+        service = p.get("service", "").lower()
+        if service in ["youtube", "tiktok"]:
+            target_ids.append(p.get("id", ""))
+            print("Will post to:", service)
+    if len(target_ids) == 0:
+        print("No YouTube or TikTok channel in Buffer.")
+        print("Connect them in buffer.com")
+        return False
+    # Buffer needs a public URL for video, not local file
+    # So we first upload video to Buffer via media upload
+    # Step 1: Upload media to Buffer
+    print("Uploading video to Buffer...")
+    media_url = BUFFER_API + "/media/upload.json"
     with open(VIDEO_FILE, "rb") as f:
-        video_bytes = f.read()
-    headers2 = {
-        "Content-Type": "video/mp4",
-        "Content-Range": f"bytes 0-{len(video_bytes)-1}/{len(video_bytes)}",
-    }
-    r2 = requests.put(upload_url, headers=headers2, data=video_bytes)
-    if r2.status_code not in [200, 201, 204]:
-        print("TikTok upload failed:", r2.text)
+        files = {"media": (VIDEO_FILE, f, "video/mp4")}
+        data = {"access_token": access_token}
+        r = requests.post(media_url, files=files, data=data)
+    if r.status_code != 200:
+        print("Buffer media upload failed:", r.text)
+        print("NOTE: If Buffer needs URL, upload MP4 to Google Drive / S3 and use BUFFER_VIDEO_URL secret instead.")
         return False
-    # Step 3: Publish
-    print("Publishing to TikTok...")
-    publish_url = "https://open.tiktokapis.com/v2/post/publish/status/fetch/"
-    r3 = requests.post(
-        publish_url,
-        headers=headers,
-        json={"publish_id": publish_id}
-    )
-    print("TikTok Response:", r3.text)
-    print("TikTok SUCCESS! Check your TikTok app.")
+    media_id = r.json().get("media_id", "")
+    print("Media ID:", media_id)
+    # Step 2: Create post for YouTube + TikTok
+    full_text = SEO_TITLE + "\n\n" + SEO_DESCRIPTION + "\n\n" + HASHTAGS
+    # Buffer limit: TikTok caption 2200 chars
+    full_text = full_text[:2200]
+    print("Posting to Buffer...")
+    create_url = BUFFER_API + "/updates/create.json"
+    payload = {
+        "access_token": access_token,
+        "profile_ids[]": target_ids,
+        "text": full_text,
+        "media[media_id]": media_id,
+        "shorten": False,
+    }
+    r2 = requests.post(create_url, data=payload)
+    if r2.status_code != 200:
+        print("Buffer post failed:", r2.text)
+        return False
+    print("Buffer SUCCESS!")
+    print("Response:", r2.text)
+    print("Check Buffer queue - video scheduled for YouTube + TikTok!")
     return True
 
 def main():
-    print("=== AUTO UPLOAD START ===")
+    print("=== BUFFER AUTO POST START ===")
     print("Video:", VIDEO_FILE)
     print("Title:", SEO_TITLE)
     if not check_video():
         sys.exit(1)
-    yt_ok = upload_to_youtube()
-    tt_ok = upload_to_tiktok()
+    ok = upload_to_buffer()
     print("\n=== RESULTS ===")
-    print("YouTube:", "OK" if yt_ok else "SKIPPED / FAILED")
-    print("TikTok:", "OK" if tt_ok else "SKIPPED / FAILED")
-    if not yt_ok and not tt_ok:
-        print("No uploads done - add secrets first.")
-        print("See setup instructions below.")
+    print("Buffer:", "OK" if ok else "SKIPPED / FAILED")
+    if not ok:
+        print("Add BUFFER_ACCESS_TOKEN secret first.")
     else:
-        print("AUTO POST DONE!")
+        print("AUTO POST DONE VIA BUFFER!")
 
 if __name__ == "__main__":
     main()

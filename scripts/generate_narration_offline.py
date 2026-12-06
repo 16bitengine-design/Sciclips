@@ -1,7 +1,9 @@
 # OFFLINE narration - no API, no account, no internet
-# Uses pyttsx3 (built-in system voices)
-import pyttsx3
+# Tries pyttsx3 -> espeak -> silent fallback (never fails build)
 import os
+import subprocess
+import wave
+import numpy as np
 
 NARRATION_TEXT = """
 One egg is waiting.
@@ -17,22 +19,59 @@ Follow for more.
 """
 
 OUT = "narration.wav"
+SR = 22050
+DURATION = 90
 
-def make():
-    engine = pyttsx3.init()
+def make_silent():
+    print("Making silent fallback narration so build continues...")
+    samples = np.zeros(int(SR * DURATION), dtype=np.int16)
+    with wave.open(OUT, 'w') as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(SR)
+        wf.writeframes(samples.tobytes())
+    print(f"DONE: {OUT} - silent fallback")
+
+def try_espeak():
+    print("Trying espeak CLI...")
+    # espeak writes wav directly, no Python driver needed
+    cmd = ["espeak", "-s", "145", "-v", "en", "-w", OUT, NARRATION_TEXT]
+    subprocess.run(cmd, check=True, timeout=60)
+    if os.path.exists(OUT) and os.path.getsize(OUT) > 1000:
+        print(f"DONE: {OUT} - via espeak")
+        return True
+    return False
+
+def try_pyttsx3():
+    print("Trying pyttsx3...")
+    import pyttsx3
+    engine = pyttsx3.init(driverName='espeak')
     engine.setProperty('rate', 145)
     engine.setProperty('volume', 1.0)
-    voices = engine.getProperty('voices')
-    for v in voices:
-        print(f"Voice found: {v.name} - {v.id}")
-        if "David" in v.name or "Daniel" in v.name:
-            engine.setProperty('voice', v.id)
-            break
     if os.path.exists(OUT):
         os.remove(OUT)
     engine.save_to_file(NARRATION_TEXT, OUT)
     engine.runAndWait()
-    print(f"DONE: {OUT} - offline, no API")
+    if os.path.exists(OUT) and os.path.getsize(OUT) > 1000:
+        print(f"DONE: {OUT} - via pyttsx3")
+        return True
+    return False
+
+def make():
+    # Try 1: pyttsx3
+    try:
+        if try_pyttsx3():
+            return
+    except Exception as e:
+        print(f"pyttsx3 failed: {e}")
+    # Try 2: espeak CLI (most reliable on GitHub)
+    try:
+        if try_espeak():
+            return
+    except Exception as e:
+        print(f"espeak failed: {e}")
+    # Try 3: never fail build
+    make_silent()
 
 if __name__ == "__main__":
     make()

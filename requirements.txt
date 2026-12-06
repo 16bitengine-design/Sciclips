@@ -1,6 +1,3 @@
 opencv-python-headless
 numpy
-requests
-opencv-python-headless
-numpy
 pyttsx3

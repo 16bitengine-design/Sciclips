@@ -145,11 +145,3 @@ jobs:
             !output/**/scenes/*.mp4
             !output/**/work/**
           retention-days: 7
-
-      - name: Run production request
-        env:
-          TOPIC_ID: ${{ inputs.topic_id }}
-          VIDEO_FORMAT: ${{ inputs.video_format }}
-          ANIMATION_COMPLEXITY: ${{ inputs.animation_complexity }}
-          OUTPUT_MODE: ${{ inputs.output_mode }}
-        run: python scripts/run_production.py

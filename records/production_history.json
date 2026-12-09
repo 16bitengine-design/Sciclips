@@ -259,6 +259,16 @@
       "youtube_buffer_post_id": "6b131ce0e6d8f4e4b9a5f0f5",
       "tiktok_url": "Buffer post 6b131ce51925655da3be6f34",
       "schedule_slot": "2026-12-04|0 12 * * *"
+    },
+    {
+      "topic_id": "astro-005",
+      "format": "short",
+      "variant": "explainer",
+      "published_at": "2026-12-09T19:19:25.177Z",
+      "run_kind": "manual",
+      "youtube_url": "https://www.youtube.com/watch?v=Fjos1OJFK74",
+      "youtube_buffer_post_id": "6b19a9bb9659054a5cf23843",
+      "tiktok_url": "Buffer post 6b19a9be82ced2611d10c924"
     }
   ]
 }

@@ -175,6 +175,34 @@
       "category": "biology",
       "template": "principle",
       "status": "published"
+    },
+    {
+      "id": "astro-005",
+      "title": "Why do we always see the same side of the Moon?",
+      "category": "astronomy",
+      "template": "principle",
+      "status": "published"
+    },
+    {
+      "id": "earth-005",
+      "title": "Why do we have seasons?",
+      "category": "earth-science",
+      "template": "principle",
+      "status": "queued"
+    },
+    {
+      "id": "earth-006",
+      "title": "What causes the tides?",
+      "category": "earth-science",
+      "template": "principle",
+      "status": "queued"
+    },
+    {
+      "id": "physics-009",
+      "title": "How does a rainbow form?",
+      "category": "physics",
+      "template": "principle",
+      "status": "queued"
     }
   ]
 }

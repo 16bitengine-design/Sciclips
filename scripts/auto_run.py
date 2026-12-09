@@ -42,13 +42,6 @@ def _default_producer(root, topic_id, fmt, out_dir, quality, narration):
 
 def _default_publisher(root, env, cfg):
     """(publisher, accounts). Buffer with GitHub Release media hosting is the default."""
-    if cfg.get("publisher", "buffer") == "zernio":
-        from publishing.zernio import Zernio
-        client = Zernio(env.get("ZERNIO_API_KEY"))
-        accounts = {"youtube": env.get("ZERNIO_YOUTUBE_ACCOUNT_ID"), "tiktok": env.get("ZERNIO_TIKTOK_ACCOUNT_ID")}
-        if not (accounts["youtube"] or accounts["tiktok"]):
-            accounts = client.find_accounts()
-        return client, accounts
     from publishing.buffer_github import Buffer, BufferPublisher, GithubReleaseMedia
     buffer = Buffer(env.get("BUFFER_API_KEY"))
     accounts = {"youtube": env.get("BUFFER_YOUTUBE_CHANNEL_ID") or None, "tiktok": env.get("BUFFER_TIKTOK_CHANNEL_ID") or None}

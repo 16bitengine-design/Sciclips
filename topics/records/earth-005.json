@@ -1,0 +1,680 @@
+{
+  "id": "earth-005",
+  "title": "Why do we have seasons?",
+  "category": "earth-science",
+  "subject_area": "Earth and the Sun",
+  "difficulty_level": "introductory",
+  "target_audience": [
+    "general public",
+    "primary school",
+    "secondary school"
+  ],
+  "central_question": "Why is it warm in summer and cold in winter?",
+  "template": "principle",
+  "principle_statement": "Earth has seasons because its axis is tilted: as Earth travels around the Sun the axis keeps pointing the same way, so each half of the planet takes turns leaning toward the Sun and getting its rays more directly.",
+  "domain_of_validity": "Earth's seasons over one orbit around the Sun; the same idea works for any planet with a tilted axis.",
+  "scientific_explanation": {
+    "level_1": "Earth is tilted, like a spinning top that leans a little to one side. As Earth goes around the Sun, the tilt always points the same way. So for part of the year the top half leans toward the Sun, and it is summer there. Later the bottom half leans toward the Sun, and it is winter in the top half.",
+    "level_2": "Earth's axis is tilted by about 23.5 degrees and it keeps pointing the same way during the whole trip around the Sun. When a region leans toward the Sun, the Sun's rays hit it more directly and the days are longer, so it has summer. Six months later the same region leans away, and it has winter. The two halves of Earth always have opposite seasons.",
+    "level_3": "Seasons come from the tilt of the axis, not from the distance to the Sun. Sunlight that hits the ground straight on is concentrated, while sunlight that hits at a slant is spread over a bigger area, so each patch of ground gets less energy. Earth is actually closest to the Sun in January, when it is winter in the Northern Hemisphere."
+  },
+  "supporting_evidence": [
+    "The Northern Hemisphere has summer in June and winter in December.",
+    "Earth is closest to the Sun in January and farthest in July, the opposite of what a distance explanation would predict."
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Why does Earth have Seasons?",
+      "publisher": "NOAA National Environmental Satellite, Data, and Information Service",
+      "url": "https://www.nesdis.noaa.gov/about/k-12-education/understanding-our-planet/why-does-earth-have-seasons",
+      "date_published": null,
+      "date_updated": null,
+      "date_accessed": "2026-12-09",
+      "kind": "agency_web_page"
+    },
+    {
+      "id": "s2",
+      "title": "What Causes the Seasons?",
+      "publisher": "NASA Space Place",
+      "url": "https://spaceplace.nasa.gov/seasons/en/",
+      "date_published": null,
+      "date_updated": null,
+      "date_accessed": "2026-12-09",
+      "kind": "agency_web_page"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "kind": "established_fact",
+      "text": "Earth has seasons because its axis is tilted, and the axis always points in the same direction as Earth travels around the Sun.",
+      "source_ids": [
+        "s1",
+        "s2"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c2",
+      "kind": "established_fact",
+      "text": "Because of the tilt, different parts of Earth get the Sun's direct rays at different times of the year, and a region has summer when the Sun's rays hit it more directly than at any other time.",
+      "source_ids": [
+        "s1",
+        "s2"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c3",
+      "kind": "established_fact",
+      "text": "Earth's axis is tilted by about 23.5 degrees.",
+      "source_ids": [
+        "s1",
+        "s2"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c4",
+      "kind": "established_fact",
+      "text": "Earth's distance from the Sun is not the cause of the seasons: the Northern Hemisphere has winter when Earth is closest to the Sun and summer when it is farthest away.",
+      "source_ids": [
+        "s1"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c5",
+      "kind": "established_fact",
+      "text": "When the North Pole is tilted toward the Sun it is summer in the north, and when the South Pole is tilted toward the Sun it is winter in the north, so the two halves have opposite seasons.",
+      "source_ids": [
+        "s1"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c6",
+      "kind": "mathematical_model",
+      "text": "Sunlight that hits the ground at a slant gives each patch of ground less power than sunlight that hits it straight on.",
+      "source_ids": [],
+      "equation_ids": [
+        "e1"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "e1",
+      "name": "Sunlight on the ground",
+      "latex": "E = S * cos(a)",
+      "dimension_check": {
+        "lhs": "W m^-2",
+        "rhs": "W m^-2"
+      }
+    }
+  ],
+  "variables": [
+    {
+      "symbol": "E",
+      "name": "power of sunlight on each square metre of ground",
+      "unit": "W m^-2"
+    },
+    {
+      "symbol": "S",
+      "name": "power of sunlight on a surface facing the Sun",
+      "unit": "W m^-2"
+    },
+    {
+      "symbol": "a",
+      "name": "angle between the Sun's rays and straight overhead",
+      "unit": "degrees"
+    }
+  ],
+  "assumptions": [
+    "Earth's tilt stays pointed in the same direction during one orbit.",
+    "The explanation is about the whole year, not about the weather on one day.",
+    "The slanted-ray model ignores clouds and the atmosphere."
+  ],
+  "practical_applications": [
+    "Knowing why days are long in summer and short in winter.",
+    "Understanding why the Southern Hemisphere has summer in December.",
+    "Planning when to plant, travel or expect snow."
+  ],
+  "misconceptions": [
+    {
+      "statement": "It is summer because Earth is closer to the Sun.",
+      "correction": "Earth is actually closest to the Sun in January, when it is winter in the Northern Hemisphere. The tilt of the axis causes the seasons, not the distance."
+    },
+    {
+      "statement": "It is summer or winter everywhere at the same time.",
+      "correction": "The two halves of Earth have opposite seasons. When the Northern Hemisphere leans toward the Sun in June, the Southern Hemisphere leans away."
+    }
+  ],
+  "what_if_scenarios": [
+    {
+      "title": "What if Earth's axis were not tilted?",
+      "summary": "Tilt-driven seasons would not happen.",
+      "correct": "Expect each region to get the Sun's rays at about the same angle all year.",
+      "overlooked": "Assuming summer and winter would still come around.",
+      "what_changes": "Earth's axis stands upright instead of leaning.",
+      "consequences": "No half of Earth would take turns leaning toward the Sun, so the big yearly swing between summer and winter would disappear.",
+      "why": "The tilt is the reason that the angle of the Sun's rays changes through the year.",
+      "prevention": "Think of the tilt, not the distance, when you picture the seasons.",
+      "claim_ids": [
+        "c1",
+        "c2"
+      ]
+    },
+    {
+      "title": "What if you travelled south in December?",
+      "summary": "You would find summer there.",
+      "correct": "Expect warm weather in the Southern Hemisphere in December.",
+      "overlooked": "Assuming it is winter everywhere in December.",
+      "what_changes": "You move from the Northern to the Southern Hemisphere.",
+      "consequences": "In December the South Pole is tilted toward the Sun, so the Sun's rays hit the south more directly and it is summer there.",
+      "why": "The two halves of Earth have opposite seasons.",
+      "prevention": "Pack for the season of the place you visit, not your home.",
+      "claim_ids": [
+        "c2",
+        "c5"
+      ]
+    }
+  ],
+  "safety_considerations": {
+    "risk_level": "low",
+    "hazards": [
+      "Looking straight at the Sun"
+    ],
+    "safety_equipment": [
+      "Never look directly at the Sun",
+      "A lamp and a ball are a safe way to model the seasons"
+    ],
+    "supervision_required": true
+  },
+  "short_video_potential": {
+    "suitable": true,
+    "angle": "Earth is tilted, so each half takes turns leaning toward the Sun."
+  },
+  "long_video_potential": {
+    "suitable": true,
+    "angle": "The tilt of Earth's axis, how it changes the angle of the Sun's rays, and why distance is not the cause."
+  },
+  "production_status": "queued",
+  "scene_plan": {
+    "views": {
+      "intro": {
+        "elements": [
+          {
+            "type": "ellipse",
+            "x": 28,
+            "y": 50,
+            "w": 26,
+            "h": 26,
+            "color": "warn",
+            "bob": 0.6
+          },
+          {
+            "type": "arrow",
+            "x": 44,
+            "y": 40,
+            "x2": 84,
+            "y2": 44,
+            "color": "warn",
+            "appear": 0.2
+          },
+          {
+            "type": "arrow",
+            "x": 44,
+            "y": 50,
+            "x2": 84,
+            "y2": 50,
+            "color": "warn",
+            "appear": 0.3
+          },
+          {
+            "type": "arrow",
+            "x": 44,
+            "y": 60,
+            "x2": 84,
+            "y2": 56,
+            "color": "warn",
+            "appear": 0.4
+          },
+          {
+            "type": "ellipse",
+            "x": 112,
+            "y": 50,
+            "w": 22,
+            "h": 22,
+            "color": "blue",
+            "bob": 1.0
+          },
+          {
+            "type": "line",
+            "x": 106,
+            "y": 68,
+            "x2": 118,
+            "y2": 32,
+            "color": "text"
+          },
+          {
+            "type": "text",
+            "x": 120,
+            "y": 26,
+            "text": "N",
+            "size": 5,
+            "color": "text"
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 12,
+            "text": "Why do we have seasons?",
+            "size": 6,
+            "color": "text",
+            "appear": 0.3
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 92,
+            "text": "Warm summer, cold winter",
+            "size": 5.5,
+            "color": "text",
+            "appear": 0.6
+          }
+        ]
+      },
+      "demo": {
+        "elements": [
+          {
+            "type": "ellipse",
+            "x": 80,
+            "y": 50,
+            "w": 110,
+            "h": 70,
+            "color": "panel2",
+            "alpha": 0.3
+          },
+          {
+            "type": "ellipse",
+            "x": 80,
+            "y": 50,
+            "w": 18,
+            "h": 18,
+            "color": "warn",
+            "bob": 0.5
+          },
+          {
+            "type": "ellipse",
+            "x": 26,
+            "y": 50,
+            "w": 14,
+            "h": 14,
+            "color": "blue",
+            "bob": 1.0
+          },
+          {
+            "type": "line",
+            "x": 21,
+            "y": 62,
+            "x2": 31,
+            "y2": 38,
+            "color": "text"
+          },
+          {
+            "type": "ellipse",
+            "x": 134,
+            "y": 50,
+            "w": 14,
+            "h": 14,
+            "color": "blue",
+            "bob": 1.0
+          },
+          {
+            "type": "line",
+            "x": 129,
+            "y": 62,
+            "x2": 139,
+            "y2": 38,
+            "color": "text"
+          },
+          {
+            "type": "arrow",
+            "x": 68,
+            "y": 50,
+            "x2": 44,
+            "y2": 50,
+            "color": "warn",
+            "appear": 0.3
+          },
+          {
+            "type": "arrow",
+            "x": 92,
+            "y": 50,
+            "x2": 116,
+            "y2": 50,
+            "color": "warn",
+            "appear": 0.3
+          },
+          {
+            "type": "text",
+            "x": 26,
+            "y": 82,
+            "text": "June",
+            "size": 5.5,
+            "color": "text",
+            "appear": 0.4
+          },
+          {
+            "type": "text",
+            "x": 134,
+            "y": 82,
+            "text": "December",
+            "size": 5.5,
+            "color": "text",
+            "appear": 0.5
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 96,
+            "text": "Axis points the same way",
+            "size": 5,
+            "color": "text",
+            "appear": 0.7
+          }
+        ]
+      },
+      "problem": {
+        "elements": [
+          {
+            "type": "ellipse",
+            "x": 20,
+            "y": 50,
+            "w": 20,
+            "h": 20,
+            "color": "warn",
+            "bob": 0.5
+          },
+          {
+            "type": "ellipse",
+            "x": 62,
+            "y": 50,
+            "w": 14,
+            "h": 14,
+            "color": "blue",
+            "bob": 1.0
+          },
+          {
+            "type": "ellipse",
+            "x": 130,
+            "y": 50,
+            "w": 14,
+            "h": 14,
+            "color": "blue",
+            "bob": 1.0
+          },
+          {
+            "type": "line",
+            "x": 30,
+            "y": 70,
+            "x2": 62,
+            "y2": 70,
+            "color": "muted"
+          },
+          {
+            "type": "line",
+            "x": 30,
+            "y": 78,
+            "x2": 130,
+            "y2": 78,
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 62,
+            "y": 34,
+            "text": "January: close",
+            "size": 5,
+            "color": "text",
+            "appear": 0.3
+          },
+          {
+            "type": "text",
+            "x": 130,
+            "y": 34,
+            "text": "July: far",
+            "size": 5,
+            "color": "text",
+            "appear": 0.4
+          },
+          {
+            "type": "text",
+            "x": 62,
+            "y": 88,
+            "text": "Winter in the north",
+            "size": 5,
+            "color": "text",
+            "appear": 0.5
+          },
+          {
+            "type": "text",
+            "x": 130,
+            "y": 88,
+            "text": "Summer in the north",
+            "size": 5,
+            "color": "text",
+            "appear": 0.6
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 12,
+            "text": "Distance is not why",
+            "size": 6,
+            "color": "bad",
+            "appear": 0.7
+          }
+        ]
+      },
+      "result": {
+        "elements": [
+          {
+            "type": "ellipse",
+            "x": 18,
+            "y": 50,
+            "w": 22,
+            "h": 22,
+            "color": "warn",
+            "bob": 0.5
+          },
+          {
+            "type": "ellipse",
+            "x": 104,
+            "y": 52,
+            "w": 48,
+            "h": 48,
+            "color": "blue",
+            "alpha": 0.5,
+            "bob": 0.6
+          },
+          {
+            "type": "arrow",
+            "x": 32,
+            "y": 36,
+            "x2": 74,
+            "y2": 38,
+            "color": "warn",
+            "appear": 0.2
+          },
+          {
+            "type": "arrow",
+            "x": 32,
+            "y": 50,
+            "x2": 66,
+            "y2": 50,
+            "color": "warn",
+            "appear": 0.3
+          },
+          {
+            "type": "arrow",
+            "x": 32,
+            "y": 64,
+            "x2": 74,
+            "y2": 66,
+            "color": "warn",
+            "appear": 0.4
+          },
+          {
+            "type": "line",
+            "x": 92,
+            "y": 82,
+            "x2": 116,
+            "y2": 22,
+            "color": "text"
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 10,
+            "text": "North leans to the Sun",
+            "size": 5.5,
+            "color": "text",
+            "appear": 0.5
+          },
+          {
+            "type": "text",
+            "x": 120,
+            "y": 94,
+            "text": "More direct rays: summer",
+            "size": 5,
+            "color": "text",
+            "appear": 0.7
+          }
+        ]
+      },
+      "explain": {
+        "elements": [
+          {
+            "type": "rect",
+            "x": 40,
+            "y": 62,
+            "w": 40,
+            "h": 3,
+            "color": "muted"
+          },
+          {
+            "type": "rect",
+            "x": 120,
+            "y": 62,
+            "w": 40,
+            "h": 3,
+            "color": "muted"
+          },
+          {
+            "type": "arrow",
+            "x": 30,
+            "y": 12,
+            "x2": 30,
+            "y2": 56,
+            "color": "warn",
+            "appear": 0.1
+          },
+          {
+            "type": "arrow",
+            "x": 40,
+            "y": 12,
+            "x2": 40,
+            "y2": 56,
+            "color": "warn",
+            "appear": 0.2
+          },
+          {
+            "type": "arrow",
+            "x": 50,
+            "y": 12,
+            "x2": 50,
+            "y2": 56,
+            "color": "warn",
+            "appear": 0.3
+          },
+          {
+            "type": "rect",
+            "x": 40,
+            "y": 60,
+            "w": 22,
+            "h": 3,
+            "color": "warn",
+            "appear": 0.5
+          },
+          {
+            "type": "arrow",
+            "x": 100,
+            "y": 12,
+            "x2": 114,
+            "y2": 56,
+            "color": "warn",
+            "appear": 0.1
+          },
+          {
+            "type": "arrow",
+            "x": 110,
+            "y": 12,
+            "x2": 124,
+            "y2": 56,
+            "color": "warn",
+            "appear": 0.2
+          },
+          {
+            "type": "arrow",
+            "x": 120,
+            "y": 12,
+            "x2": 134,
+            "y2": 56,
+            "color": "warn",
+            "appear": 0.3
+          },
+          {
+            "type": "rect",
+            "x": 124,
+            "y": 60,
+            "w": 44,
+            "h": 3,
+            "color": "warn",
+            "alpha": 0.6,
+            "appear": 0.6
+          },
+          {
+            "type": "text",
+            "x": 40,
+            "y": 76,
+            "text": "Straight: concentrated",
+            "size": 5,
+            "color": "text",
+            "appear": 0.5
+          },
+          {
+            "type": "text",
+            "x": 124,
+            "y": 76,
+            "text": "Slanted: spread out",
+            "size": 5,
+            "color": "text",
+            "appear": 0.6
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 94,
+            "text": "Same light, more ground",
+            "size": 5.5,
+            "color": "text",
+            "appear": 0.8
+          }
+        ]
+      }
+    }
+  }
+}

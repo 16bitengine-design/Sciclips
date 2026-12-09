@@ -1,0 +1,625 @@
+{
+  "id": "earth-006",
+  "title": "What causes the tides?",
+  "category": "earth-science",
+  "subject_area": "Oceans, the Moon and the Sun",
+  "difficulty_level": "introductory",
+  "target_audience": [
+    "general public",
+    "primary school",
+    "secondary school"
+  ],
+  "central_question": "Why does the sea rise and fall twice a day?",
+  "template": "principle",
+  "principle_statement": "Tides are caused by the gravitational pull of the Moon and the Sun on Earth's oceans: the water bulges on the side facing the Moon and on the far side, and the coast rises and falls as Earth turns through those bulges.",
+  "domain_of_validity": "Ocean tides on Earth; the size and timing of tides at a given coast also depend on the shape of the coast and the sea floor.",
+  "scientific_explanation": {
+    "level_1": "The Moon pulls on the sea with gravity. The water bulges up on the side of Earth facing the Moon, and also on the opposite side. Earth turns around once a day, so the coast moves through the bulges. When the coast is in a bulge the water is high, and when it is not the water is low.",
+    "level_2": "Tides are caused by the pull of gravity of the Moon and the Sun on Earth's oceans. The ocean bulges on the side facing the Moon and on the far side, and these bulges are the high tides. As Earth rotates, coasts pass through the bulges, so the sea rises and falls. When the Sun, Earth and Moon line up, the pulls add together and the tides are bigger. About a week later they pull at right angles and the tides are smaller.",
+    "level_3": "The Sun pulls on Earth much harder than the Moon does, but the Moon is so much closer that its tidal effect is more than twice the Sun's. The tidal effect of a body gets weaker with the cube of its distance, which is why nearby objects matter most. Twice a month the Sun and Moon line up and give spring tides. A week later they are at right angles and partly cancel, giving neap tides."
+  },
+  "supporting_evidence": [
+    "High and low tides arrive twice a day at many coasts.",
+    "Spring tides happen at new Moon and full Moon, when the Sun, Moon and Earth line up."
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "What are tides?",
+      "publisher": "NOAA National Ocean Service",
+      "url": "https://oceanservice.noaa.gov/facts/tides.html",
+      "date_published": null,
+      "date_updated": null,
+      "date_accessed": "2026-12-09",
+      "kind": "agency_web_page"
+    },
+    {
+      "id": "s2",
+      "title": "Tides",
+      "publisher": "NASA Science",
+      "url": "https://science.nasa.gov/moon/tides/",
+      "date_published": null,
+      "date_updated": null,
+      "date_accessed": "2026-12-09",
+      "kind": "agency_web_page"
+    },
+    {
+      "id": "s3",
+      "title": "Tides",
+      "publisher": "NOAA JetStream",
+      "url": "https://noaa.gov/jetstream/ocean/tides",
+      "date_published": null,
+      "date_updated": null,
+      "date_accessed": "2026-12-09",
+      "kind": "agency_web_page"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "kind": "established_fact",
+      "text": "Tides are caused by the gravitational pull of the Moon and the Sun on Earth's oceans.",
+      "source_ids": [
+        "s1",
+        "s2"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c2",
+      "kind": "established_fact",
+      "text": "The Moon's gravity makes the ocean bulge out on the side of Earth closest to the Moon and on the side farthest from the Moon, and these bulges are the high tides.",
+      "source_ids": [
+        "s2"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c3",
+      "kind": "established_fact",
+      "text": "Tides rise and fall as Earth's landmasses rotate through the tidal bulges.",
+      "source_ids": [
+        "s2"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c4",
+      "kind": "established_fact",
+      "text": "When the Earth, Sun and Moon line up, their pulls combine to make spring tides, and about a week later, when the Sun and Moon are at right angles, their pulls partly cancel and make moderate neap tides.",
+      "source_ids": [
+        "s2"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c5",
+      "kind": "established_fact",
+      "text": "The Sun's gravitational pull on Earth is much stronger than the Moon's, but because the Moon is much closer, the Moon's tidal pull is more than twice the Sun's.",
+      "source_ids": [
+        "s3"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c6",
+      "kind": "mathematical_model",
+      "text": "The tidal pull of a body falls with the cube of its distance, so a nearby body such as the Moon has a large tidal effect.",
+      "source_ids": [],
+      "equation_ids": [
+        "e1"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "e1",
+      "name": "Tidal acceleration across Earth",
+      "latex": "a = 2 * G * M * r / d^3",
+      "dimension_check": {
+        "lhs": "m s^-2",
+        "rhs": "m^3 kg^-1 s^-2 kg m m^-3"
+      }
+    }
+  ],
+  "variables": [
+    {
+      "symbol": "a",
+      "name": "tidal acceleration of the ocean",
+      "unit": "m s^-2"
+    },
+    {
+      "symbol": "G",
+      "name": "gravitational constant",
+      "unit": "m^3 kg^-1 s^-2"
+    },
+    {
+      "symbol": "M",
+      "name": "mass of the Moon or Sun",
+      "unit": "kg"
+    },
+    {
+      "symbol": "r",
+      "name": "radius of Earth",
+      "unit": "m"
+    },
+    {
+      "symbol": "d",
+      "name": "distance to the Moon or Sun",
+      "unit": "m"
+    }
+  ],
+  "assumptions": [
+    "The tide-raising body is far away compared with the size of Earth.",
+    "Real coasts and sea floors change the size and timing of local tides.",
+    "The model gives a rough size of the tidal pull, not the exact height of the water."
+  ],
+  "practical_applications": [
+    "Fishing, sailing and crossing tidal flats safely.",
+    "Planning when to visit beaches and rock pools.",
+    "Predicting coastal flooding at very high tides."
+  ],
+  "misconceptions": [
+    {
+      "statement": "The Moon only pulls the water on the side facing it, so there is just one high tide.",
+      "correction": "The ocean bulges on the side facing the Moon and on the far side, so there are two high tides each day at many coasts."
+    },
+    {
+      "statement": "The Sun is far bigger than the Moon, so it must cause bigger tides.",
+      "correction": "The Sun's pull is stronger, but the Moon is so much closer that its tidal effect is more than twice the Sun's."
+    }
+  ],
+  "what_if_scenarios": [
+    {
+      "title": "What if the Sun, Earth and Moon line up?",
+      "summary": "The tides get bigger.",
+      "correct": "Expect higher high tides and lower low tides.",
+      "overlooked": "Assuming tides are the same size all month.",
+      "what_changes": "The Sun and the Moon pull in the same direction, at new Moon or full Moon.",
+      "consequences": "Their pulls add together, making spring tides with exceptionally high and low water.",
+      "why": "Two pulls in the same direction make a bigger bulge.",
+      "prevention": "Check a tide table before going out on a coast.",
+      "claim_ids": [
+        "c4"
+      ]
+    },
+    {
+      "title": "What if the Sun and Moon pull at right angles?",
+      "summary": "The tides get smaller.",
+      "correct": "Expect moderate tides, called neap tides.",
+      "overlooked": "Assuming the Sun's pull always adds to the Moon's.",
+      "what_changes": "About a week after new or full Moon, the Sun and Moon sit at right angles.",
+      "consequences": "The Sun's pull partly cancels the Moon's, so high tides are lower and low tides are higher.",
+      "why": "Pulls in different directions partly cancel each other.",
+      "prevention": "Remember that tides follow the Moon's monthly cycle.",
+      "claim_ids": [
+        "c4",
+        "c5"
+      ]
+    }
+  ],
+  "safety_considerations": {
+    "risk_level": "low",
+    "hazards": [
+      "Strong tidal currents",
+      "Rising water cutting off beaches and rocks"
+    ],
+    "safety_equipment": [
+      "Check tide times before going to a coast",
+      "Stay with a responsible adult near the sea"
+    ],
+    "supervision_required": true
+  },
+  "short_video_potential": {
+    "suitable": true,
+    "angle": "The Moon's gravity makes the sea bulge, and Earth spins through them."
+  },
+  "long_video_potential": {
+    "suitable": true,
+    "angle": "Gravity, the two tidal bulges, spring and neap tides, and why the Moon matters more than the Sun."
+  },
+  "production_status": "queued",
+  "scene_plan": {
+    "views": {
+      "intro": {
+        "elements": [
+          {
+            "type": "ellipse",
+            "x": 80,
+            "y": 50,
+            "w": 54,
+            "h": 40,
+            "color": "accent",
+            "alpha": 0.35,
+            "bob": 0.6
+          },
+          {
+            "type": "ellipse",
+            "x": 80,
+            "y": 50,
+            "w": 34,
+            "h": 34,
+            "color": "blue"
+          },
+          {
+            "type": "ellipse",
+            "x": 146,
+            "y": 50,
+            "w": 14,
+            "h": 14,
+            "color": "muted",
+            "bob": 1.0
+          },
+          {
+            "type": "arrow",
+            "x": 134,
+            "y": 50,
+            "x2": 108,
+            "y2": 50,
+            "color": "warn",
+            "appear": 0.3
+          },
+          {
+            "type": "text",
+            "x": 146,
+            "y": 66,
+            "text": "Moon",
+            "size": 5,
+            "color": "text",
+            "appear": 0.4
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 12,
+            "text": "What causes the tides?",
+            "size": 6,
+            "color": "text",
+            "appear": 0.3
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 92,
+            "text": "The sea rises and falls",
+            "size": 5.5,
+            "color": "text",
+            "appear": 0.6
+          },
+          {
+            "type": "ellipse",
+            "x": 80,
+            "y": 28,
+            "w": 4,
+            "h": 4,
+            "color": "text",
+            "bob": 1.2
+          }
+        ]
+      },
+      "demo": {
+        "elements": [
+          {
+            "type": "ellipse",
+            "x": 80,
+            "y": 50,
+            "w": 62,
+            "h": 36,
+            "color": "accent",
+            "alpha": 0.4
+          },
+          {
+            "type": "ellipse",
+            "x": 80,
+            "y": 50,
+            "w": 30,
+            "h": 30,
+            "color": "blue"
+          },
+          {
+            "type": "ellipse",
+            "x": 148,
+            "y": 50,
+            "w": 12,
+            "h": 12,
+            "color": "muted",
+            "bob": 1.0
+          },
+          {
+            "type": "arrow",
+            "x": 136,
+            "y": 50,
+            "x2": 114,
+            "y2": 50,
+            "color": "warn",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 116,
+            "y": 28,
+            "text": "High tide",
+            "size": 5,
+            "color": "text",
+            "appear": 0.4
+          },
+          {
+            "type": "text",
+            "x": 44,
+            "y": 28,
+            "text": "High tide",
+            "size": 5,
+            "color": "text",
+            "appear": 0.5
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 16,
+            "text": "Low tide",
+            "size": 5,
+            "color": "text",
+            "appear": 0.6
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 88,
+            "text": "Low tide",
+            "size": 5,
+            "color": "text",
+            "appear": 0.6
+          },
+          {
+            "type": "text",
+            "x": 148,
+            "y": 66,
+            "text": "Moon",
+            "size": 5,
+            "color": "text",
+            "appear": 0.3
+          }
+        ]
+      },
+      "problem": {
+        "elements": [
+          {
+            "type": "ellipse",
+            "x": 80,
+            "y": 50,
+            "w": 62,
+            "h": 36,
+            "color": "accent",
+            "alpha": 0.4
+          },
+          {
+            "type": "ellipse",
+            "x": 80,
+            "y": 50,
+            "w": 30,
+            "h": 30,
+            "color": "blue"
+          },
+          {
+            "type": "ellipse",
+            "x": 148,
+            "y": 50,
+            "w": 12,
+            "h": 12,
+            "color": "muted",
+            "bob": 1.0
+          },
+          {
+            "type": "arrow",
+            "x": 136,
+            "y": 50,
+            "x2": 114,
+            "y2": 50,
+            "color": "warn",
+            "appear": 0.2
+          },
+          {
+            "type": "arrow",
+            "x": 20,
+            "y": 70,
+            "x2": 44,
+            "y2": 54,
+            "color": "good",
+            "appear": 0.5
+          },
+          {
+            "type": "text",
+            "x": 28,
+            "y": 84,
+            "text": "Far side too",
+            "size": 5,
+            "color": "good",
+            "appear": 0.6
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 10,
+            "text": "Not just the near side",
+            "size": 6,
+            "color": "bad",
+            "appear": 0.4
+          },
+          {
+            "type": "text",
+            "x": 148,
+            "y": 66,
+            "text": "Moon",
+            "size": 5,
+            "color": "text"
+          }
+        ]
+      },
+      "result": {
+        "elements": [
+          {
+            "type": "ellipse",
+            "x": 15,
+            "y": 25,
+            "w": 14,
+            "h": 14,
+            "color": "warn",
+            "bob": 0.5
+          },
+          {
+            "type": "ellipse",
+            "x": 60,
+            "y": 25,
+            "w": 10,
+            "h": 10,
+            "color": "blue"
+          },
+          {
+            "type": "ellipse",
+            "x": 84,
+            "y": 25,
+            "w": 6,
+            "h": 6,
+            "color": "muted",
+            "bob": 1.0
+          },
+          {
+            "type": "line",
+            "x": 22,
+            "y": 25,
+            "x2": 54,
+            "y2": 25,
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 128,
+            "y": 25,
+            "text": "Spring: big tides",
+            "size": 5,
+            "color": "text",
+            "appear": 0.4
+          },
+          {
+            "type": "ellipse",
+            "x": 15,
+            "y": 72,
+            "w": 14,
+            "h": 14,
+            "color": "warn",
+            "bob": 0.5
+          },
+          {
+            "type": "ellipse",
+            "x": 60,
+            "y": 72,
+            "w": 10,
+            "h": 10,
+            "color": "blue"
+          },
+          {
+            "type": "ellipse",
+            "x": 60,
+            "y": 52,
+            "w": 6,
+            "h": 6,
+            "color": "muted",
+            "bob": 1.0
+          },
+          {
+            "type": "line",
+            "x": 22,
+            "y": 72,
+            "x2": 54,
+            "y2": 72,
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 128,
+            "y": 72,
+            "text": "Neap: small tides",
+            "size": 5,
+            "color": "text",
+            "appear": 0.6
+          }
+        ]
+      },
+      "explain": {
+        "elements": [
+          {
+            "type": "ellipse",
+            "x": 80,
+            "y": 50,
+            "w": 62,
+            "h": 36,
+            "color": "accent",
+            "alpha": 0.4
+          },
+          {
+            "type": "ellipse",
+            "x": 80,
+            "y": 50,
+            "w": 30,
+            "h": 30,
+            "color": "blue"
+          },
+          {
+            "type": "ellipse",
+            "x": 148,
+            "y": 50,
+            "w": 12,
+            "h": 12,
+            "color": "muted",
+            "bob": 1.0
+          },
+          {
+            "type": "ellipse",
+            "x": 80,
+            "y": 30,
+            "w": 4,
+            "h": 4,
+            "color": "bad",
+            "dx": 28,
+            "dy": 18
+          },
+          {
+            "type": "arrow",
+            "x": 136,
+            "y": 50,
+            "x2": 114,
+            "y2": 50,
+            "color": "warn",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 10,
+            "text": "Earth spins through them",
+            "size": 5.5,
+            "color": "text",
+            "appear": 0.3
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 94,
+            "text": "Water rises, then falls",
+            "size": 5.5,
+            "color": "text",
+            "appear": 0.7
+          },
+          {
+            "type": "text",
+            "x": 148,
+            "y": 66,
+            "text": "Moon",
+            "size": 5,
+            "color": "text"
+          }
+        ]
+      }
+    }
+  }
+}

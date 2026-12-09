@@ -1,0 +1,572 @@
+{
+  "id": "astro-005",
+  "title": "Why do we always see the same side of the Moon?",
+  "category": "astronomy",
+  "subject_area": "the Earth and the Moon",
+  "difficulty_level": "introductory",
+  "target_audience": [
+    "general public",
+    "primary school",
+    "secondary school"
+  ],
+  "central_question": "Why does the Moon always show us the same face?",
+  "template": "principle",
+  "principle_statement": "We always see the same side of the Moon because it spins once on its axis in exactly the time it takes to orbit Earth, a match called tidal locking.",
+  "domain_of_validity": "The Moon as seen from Earth; many other moons in the Solar System are locked to their planets in a similar way.",
+  "scientific_explanation": {
+    "level_1": "The Moon does spin, but it spins very slowly. It turns around exactly once in the time it takes to go around Earth once. Because the two match, the same side of the Moon always points at us. The side we never see is called the far side.",
+    "level_2": "The Moon rotates at the same rate as it orbits Earth, which is called synchronous rotation, a special case of tidal locking. Because of this, the near side of the Moon is always in view from Earth, and the far side was only seen when spacecraft flew around the Moon. The Moon appears to rock a little from side to side, called libration, so over time we can see a little more than half of its surface.",
+    "level_3": "Tidal locking happens through gravity and the same kind of forces that cause ocean tides. Over a very long time Earth's pull slowed the Moon's spin until its rotation period matched its orbital period. The Moon's spin and its orbit stay in step, so one side keeps facing Earth. Because the Moon's orbit is not a perfect circle, it speeds up and slows down along its path, which makes it appear to rock slightly and lets us see a bit beyond its east and west edges."
+  },
+  "supporting_evidence": [
+    "The same craters and dark patches can be seen on the Moon every night.",
+    "Spacecraft have photographed the Moon's far side, which cannot be seen from Earth."
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Tidal Locking",
+      "publisher": "NASA Science",
+      "url": "https://science.nasa.gov/moon/tidal-locking/",
+      "date_published": null,
+      "date_updated": null,
+      "date_accessed": "2026-12-09",
+      "kind": "agency_web_page"
+    },
+    {
+      "id": "s2",
+      "title": "The Moon's Rotation",
+      "publisher": "NASA Science",
+      "url": "https://science.nasa.gov/resource/the-moons-rotation",
+      "date_published": null,
+      "date_updated": null,
+      "date_accessed": "2026-12-09",
+      "kind": "agency_web_page"
+    },
+    {
+      "id": "s3",
+      "title": "What's Lunar Libration?",
+      "publisher": "NASA Goddard Space Flight Center",
+      "url": "https://science.gsfc.nasa.gov/attic/eclipse2017.gsfc.nasa.gov/what's-lunar-libration.html",
+      "date_published": null,
+      "date_updated": null,
+      "date_accessed": "2026-12-09",
+      "kind": "agency_web_page"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "kind": "established_fact",
+      "text": "The Moon keeps the same face toward Earth because it rotates at the same rate as its orbital motion, a special case of tidal locking called synchronous rotation.",
+      "source_ids": [
+        "s2"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c2",
+      "kind": "established_fact",
+      "text": "The Moon's near side is always in view from Earth because of tidal locking, and satellites have revealed the Moon's hidden side.",
+      "source_ids": [
+        "s1"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c3",
+      "kind": "established_fact",
+      "text": "The Moon does rotate, so the idea that it does not rotate is a myth.",
+      "source_ids": [
+        "s2"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c4",
+      "kind": "established_fact",
+      "text": "The Moon appears to rock slightly from side to side, so we can see a little beyond its east and west edges.",
+      "source_ids": [
+        "s3"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c5",
+      "kind": "mathematical_model",
+      "text": "The time the Moon takes to turn once on its axis equals the time it takes to orbit Earth once.",
+      "source_ids": [],
+      "equation_ids": [
+        "e1"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "e1",
+      "name": "Spin matches orbit",
+      "latex": "T_spin = T_orbit",
+      "dimension_check": {
+        "lhs": "s",
+        "rhs": "s"
+      }
+    }
+  ],
+  "variables": [
+    {
+      "symbol": "T_spin",
+      "name": "time for the Moon to turn once on its axis",
+      "unit": "s"
+    },
+    {
+      "symbol": "T_orbit",
+      "name": "time for the Moon to orbit Earth once",
+      "unit": "s"
+    }
+  ],
+  "assumptions": [
+    "The Moon's spin period and orbit period are equal on average.",
+    "The explanation is for the Moon as seen from Earth.",
+    "Small rocking motions change what we see only slightly."
+  ],
+  "practical_applications": [
+    "Understanding why the Moon always looks the same from Earth.",
+    "Knowing why spacecraft are needed to see the far side.",
+    "Understanding why some moons always face their planets."
+  ],
+  "misconceptions": [
+    {
+      "statement": "The Moon does not spin.",
+      "correction": "The Moon does spin. It turns once on its axis in the same time it takes to orbit Earth, so the same side always faces us."
+    },
+    {
+      "statement": "We can only ever see exactly half of the Moon.",
+      "correction": "The Moon appears to rock a little from side to side, so over time we can see a little more than half of its surface."
+    }
+  ],
+  "what_if_scenarios": [
+    {
+      "title": "What if the Moon spun faster or slower?",
+      "summary": "We would see other sides of the Moon.",
+      "correct": "Expect different parts of the Moon to face us over time.",
+      "overlooked": "Assuming the Moon would still show the same face.",
+      "what_changes": "The Moon's spin no longer matches its orbit.",
+      "consequences": "Different parts of the Moon would turn toward Earth in turn, so we would see more of its surface.",
+      "why": "The same face shows only because the spin and orbit match.",
+      "prevention": "Remember that a match between spin and orbit is what keeps one side facing us.",
+      "claim_ids": [
+        "c1",
+        "c5"
+      ]
+    },
+    {
+      "title": "What if you stood on the Moon's far side?",
+      "summary": "You would never see Earth.",
+      "correct": "Expect the sky to show stars and the Sun but not Earth.",
+      "overlooked": "Assuming Earth would be visible from everywhere on the Moon.",
+      "what_changes": "You stand on the side that always faces away from Earth.",
+      "consequences": "Earth stays hidden behind the Moon because the same side always faces it.",
+      "why": "The near side always faces Earth and the far side never does.",
+      "prevention": "Remember that the far side is not always dark, it is just always hidden from Earth.",
+      "claim_ids": [
+        "c1",
+        "c2"
+      ]
+    }
+  ],
+  "safety_considerations": {
+    "risk_level": "low",
+    "hazards": [
+      "Looking straight at the Sun"
+    ],
+    "safety_equipment": [
+      "Never look at the Sun through a telescope or binoculars",
+      "Observe the Moon with an adult"
+    ],
+    "supervision_required": true
+  },
+  "short_video_potential": {
+    "suitable": true,
+    "angle": "The Moon spins once per orbit, so one side always faces Earth."
+  },
+  "long_video_potential": {
+    "suitable": true,
+    "angle": "Tidal locking, the near and far side, and why we can see a little more than half of the Moon."
+  },
+  "production_status": "queued",
+  "scene_plan": {
+    "views": {
+      "intro": {
+        "elements": [
+          {
+            "type": "ellipse",
+            "x": 40,
+            "y": 50,
+            "w": 28,
+            "h": 28,
+            "color": "blue"
+          },
+          {
+            "type": "ellipse",
+            "x": 118,
+            "y": 50,
+            "w": 14,
+            "h": 14,
+            "color": "muted",
+            "bob": 1.0
+          },
+          {
+            "type": "ellipse",
+            "x": 121,
+            "y": 47,
+            "w": 3,
+            "h": 3,
+            "color": "panel2"
+          },
+          {
+            "type": "ellipse",
+            "x": 80,
+            "y": 50,
+            "w": 90,
+            "h": 60,
+            "color": "panel2",
+            "alpha": 0.2
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 12,
+            "text": "One side only?",
+            "size": 6,
+            "color": "text",
+            "appear": 0.3
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 92,
+            "text": "Same face every night",
+            "size": 5.5,
+            "color": "text",
+            "appear": 0.6
+          },
+          {
+            "type": "text",
+            "x": 118,
+            "y": 66,
+            "text": "Moon",
+            "size": 5,
+            "color": "text",
+            "appear": 0.4
+          },
+          {
+            "type": "text",
+            "x": 40,
+            "y": 70,
+            "text": "Earth",
+            "size": 5,
+            "color": "text"
+          }
+        ]
+      },
+      "demo": {
+        "elements": [
+          {
+            "type": "ellipse",
+            "x": 80,
+            "y": 50,
+            "w": 22,
+            "h": 22,
+            "color": "blue"
+          },
+          {
+            "type": "ellipse",
+            "x": 80,
+            "y": 18,
+            "w": 12,
+            "h": 12,
+            "color": "muted",
+            "appear": 0.1
+          },
+          {
+            "type": "ellipse",
+            "x": 80,
+            "y": 24,
+            "w": 3,
+            "h": 3,
+            "color": "bad",
+            "appear": 0.1
+          },
+          {
+            "type": "ellipse",
+            "x": 118,
+            "y": 50,
+            "w": 12,
+            "h": 12,
+            "color": "muted",
+            "appear": 0.3
+          },
+          {
+            "type": "ellipse",
+            "x": 112,
+            "y": 50,
+            "w": 3,
+            "h": 3,
+            "color": "bad",
+            "appear": 0.3
+          },
+          {
+            "type": "ellipse",
+            "x": 80,
+            "y": 82,
+            "w": 12,
+            "h": 12,
+            "color": "muted",
+            "appear": 0.5
+          },
+          {
+            "type": "ellipse",
+            "x": 80,
+            "y": 76,
+            "w": 3,
+            "h": 3,
+            "color": "bad",
+            "appear": 0.5
+          },
+          {
+            "type": "ellipse",
+            "x": 42,
+            "y": 50,
+            "w": 12,
+            "h": 12,
+            "color": "muted",
+            "appear": 0.7
+          },
+          {
+            "type": "ellipse",
+            "x": 48,
+            "y": 50,
+            "w": 3,
+            "h": 3,
+            "color": "bad",
+            "appear": 0.7
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 98,
+            "text": "Same side faces Earth",
+            "size": 5,
+            "color": "text",
+            "appear": 0.8
+          }
+        ]
+      },
+      "problem": {
+        "elements": [
+          {
+            "type": "ellipse",
+            "x": 80,
+            "y": 50,
+            "w": 36,
+            "h": 36,
+            "color": "muted",
+            "bob": 0.5
+          },
+          {
+            "type": "ellipse",
+            "x": 70,
+            "y": 44,
+            "w": 4,
+            "h": 4,
+            "color": "panel2"
+          },
+          {
+            "type": "ellipse",
+            "x": 90,
+            "y": 58,
+            "w": 5,
+            "h": 5,
+            "color": "panel2"
+          },
+          {
+            "type": "arrow",
+            "x": 44,
+            "y": 22,
+            "x2": 116,
+            "y2": 22,
+            "color": "bad",
+            "appear": 0.3
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 10,
+            "text": "Does the Moon spin?",
+            "size": 6,
+            "color": "text",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 84,
+            "text": "Yes, once per orbit",
+            "size": 5.5,
+            "color": "good",
+            "appear": 0.6
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 96,
+            "text": "It is not a myth",
+            "size": 5,
+            "color": "text",
+            "appear": 0.8
+          },
+          {
+            "type": "ellipse",
+            "x": 106,
+            "y": 50,
+            "w": 3,
+            "h": 3,
+            "color": "bad",
+            "appear": 0.5
+          }
+        ]
+      },
+      "result": {
+        "elements": [
+          {
+            "type": "ellipse",
+            "x": 30,
+            "y": 50,
+            "w": 24,
+            "h": 24,
+            "color": "blue"
+          },
+          {
+            "type": "ellipse",
+            "x": 100,
+            "y": 50,
+            "w": 36,
+            "h": 36,
+            "color": "muted",
+            "bob": 0.5
+          },
+          {
+            "type": "ellipse",
+            "x": 90,
+            "y": 50,
+            "w": 14,
+            "h": 30,
+            "color": "good",
+            "alpha": 0.4
+          },
+          {
+            "type": "arrow",
+            "x": 46,
+            "y": 50,
+            "x2": 76,
+            "y2": 50,
+            "color": "warn",
+            "appear": 0.3
+          },
+          {
+            "type": "text",
+            "x": 86,
+            "y": 90,
+            "text": "Near side",
+            "size": 5,
+            "color": "text",
+            "appear": 0.4
+          },
+          {
+            "type": "text",
+            "x": 120,
+            "y": 90,
+            "text": "Far side",
+            "size": 5,
+            "color": "text",
+            "appear": 0.6
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 10,
+            "text": "We only see one face",
+            "size": 5.5,
+            "color": "text",
+            "appear": 0.2
+          }
+        ]
+      },
+      "explain": {
+        "elements": [
+          {
+            "type": "ellipse",
+            "x": 24,
+            "y": 50,
+            "w": 26,
+            "h": 26,
+            "color": "blue"
+          },
+          {
+            "type": "ellipse",
+            "x": 112,
+            "y": 50,
+            "w": 40,
+            "h": 30,
+            "color": "muted",
+            "bob": 0.5
+          },
+          {
+            "type": "arrow",
+            "x": 44,
+            "y": 50,
+            "x2": 86,
+            "y2": 50,
+            "color": "warn",
+            "appear": 0.3
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 12,
+            "text": "Gravity slowed the spin",
+            "size": 5.5,
+            "color": "text",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 92,
+            "text": "Spin now matches orbit",
+            "size": 5.5,
+            "color": "text",
+            "appear": 0.7
+          },
+          {
+            "type": "text",
+            "x": 112,
+            "y": 74,
+            "text": "Moon",
+            "size": 5,
+            "color": "text"
+          },
+          {
+            "type": "ellipse",
+            "x": 100,
+            "y": 50,
+            "w": 3,
+            "h": 3,
+            "color": "bad",
+            "appear": 0.5
+          }
+        ]
+      }
+    }
+  }
+}

@@ -269,6 +269,17 @@
       "youtube_url": "https://www.youtube.com/watch?v=Fjos1OJFK74",
       "youtube_buffer_post_id": "6b19a9bb9659054a5cf23843",
       "tiktok_url": "Buffer post 6b19a9be82ced2611d10c924"
+    },
+    {
+      "topic_id": "earth-005",
+      "format": "short",
+      "variant": "explainer",
+      "published_at": "2026-12-10T01:57:36.996Z",
+      "run_kind": "schedule",
+      "youtube_url": "https://www.youtube.com/watch?v=UQM-8bSWem8",
+      "youtube_buffer_post_id": "6b1a070e6abdeab52f563faa",
+      "tiktok_url": "Buffer post 6b1a0712786aa41049d19ba3",
+      "schedule_slot": "2026-12-10|0 12 * * *"
     }
   ]
 }

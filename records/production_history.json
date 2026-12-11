@@ -291,6 +291,17 @@
       "youtube_buffer_post_id": "6b1a47beea9a707d394a5a26",
       "tiktok_url": "Buffer post 6b1a47c1263843d08b45dbd8",
       "schedule_slot": "2026-12-10|0 17 * * *"
+    },
+    {
+      "topic_id": "physics-009",
+      "format": "short",
+      "variant": "explainer",
+      "published_at": "2026-12-11T05:02:03.487Z",
+      "run_kind": "schedule",
+      "youtube_url": "https://www.youtube.com/watch?v=AxknFBi5GhA",
+      "youtube_buffer_post_id": "6b1b83c9f8a960ad80eb0caa",
+      "tiktok_url": "Buffer post 6b1b83cdd26164b7b9e89e18",
+      "schedule_slot": "2026-12-11|0 12 * * *"
     }
   ]
 }

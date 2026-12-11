@@ -203,6 +203,20 @@
       "category": "physics",
       "template": "principle",
       "status": "published"
+    },
+    {
+      "id": "bio-005",
+      "title": "How do roots pull minerals up from the soil?",
+      "category": "biology",
+      "template": "principle",
+      "status": "published"
+    },
+    {
+      "id": "physics-010",
+      "title": "Why does water climb up a thin tube?",
+      "category": "physics",
+      "template": "principle",
+      "status": "queued"
     }
   ]
 }

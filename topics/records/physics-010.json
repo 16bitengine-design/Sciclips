@@ -1,0 +1,817 @@
+{
+  "id": "physics-010",
+  "title": "Why does water climb up a thin tube?",
+  "category": "physics",
+  "subject_area": "water and the forces that act on it",
+  "difficulty_level": "introductory",
+  "target_audience": [
+    "general public",
+    "primary school",
+    "secondary school"
+  ],
+  "central_question": "How can water climb up a thin tube without anything pushing it?",
+  "template": "principle",
+  "principle_statement": "Water climbs a thin tube because it sticks to the wall and to itself: the wall pulls the edge of the water up, the rest of the water follows, and the climb stops when the weight of the water pulls down as hard as the wall pulls up.",
+  "domain_of_validity": "Water in very thin tubes and tiny gaps, such as glass tubes, paper towels and the narrow tubes inside plants.",
+  "scientific_explanation": {
+    "level_1": "Water is sticky. It sticks to glass, and it sticks to other water. In a very thin tube, the glass wall pulls on the water at the edge and drags it up a little, and the water behind it follows along. The water keeps climbing until its own weight pulls down as hard as the wall pulls up.",
+    "level_2": "Two kinds of stickiness are at work. Water sticking to the wall is called adhesion, and water sticking to other water is called cohesion. When the wall's pull is stronger than water's pull on itself, the water creeps up the wall and the rest comes with it. The thinner the tube, the higher the water climbs.",
+    "level_3": "In a thin tube there is a lot of wall for each bit of water, so the wall's pull can lift a tall column of water before the weight balances it. In a wide tube there is much less wall for the same amount of water, so the water climbs only a little. This is why a paper towel soaks up a spill, and why water can move up through the tiny tubes in a plant."
+  },
+  "supporting_evidence": [
+    "Water rises higher in a thin glass tube than in a wide one.",
+    "A paper towel soaks up spilled water by itself."
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Capillary Action and Water",
+      "publisher": "USGS Water Science School",
+      "url": "https://www.usgs.gov/water-science-school/science/capillary-action-and-water",
+      "date_published": null,
+      "date_updated": null,
+      "date_accessed": "2026-12-10",
+      "kind": "agency_web_page"
+    },
+    {
+      "id": "s2",
+      "title": "Adhesion and Cohesion of Water",
+      "publisher": "USGS Water Science School",
+      "url": "https://www.usgs.gov/media/images/adhesion-and-cohesion-water",
+      "date_published": null,
+      "date_updated": null,
+      "date_accessed": "2026-12-10",
+      "kind": "agency_web_page"
+    },
+    {
+      "id": "s3",
+      "title": "Plant Uptake",
+      "publisher": "USGS Water Science School",
+      "url": "https://water.usgs.gov/edu/gallery/watercyclekids/plant-uptake.html",
+      "date_published": null,
+      "date_updated": null,
+      "date_accessed": "2026-12-10",
+      "kind": "agency_web_page"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "kind": "established_fact",
+      "text": "Capillary action occurs when the water's attraction to the walls is stronger than the attraction between the water molecules.",
+      "source_ids": [
+        "s1"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c2",
+      "kind": "established_fact",
+      "text": "Cohesion means that water is attracted to water, and adhesion means that water is attracted to other substances.",
+      "source_ids": [
+        "s2"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c3",
+      "kind": "established_fact",
+      "text": "With the help of adhesion and cohesion, water can work its way up from the roots to the branches and leaves of a plant.",
+      "source_ids": [
+        "s1"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c4",
+      "kind": "established_fact",
+      "text": "The roots, stems and branches of plants contain tiny tubes, and water with dissolved nutrients climbs up them by capillary action.",
+      "source_ids": [
+        "s3"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c5",
+      "kind": "mathematical_model",
+      "text": "In a narrow tube, water rises higher the thinner the tube is, until the pull of gravity balances the pull up the walls.",
+      "source_ids": [],
+      "equation_ids": [
+        "e1"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "e1",
+      "name": "How high water climbs",
+      "latex": "height = 2 * surface tension * cos(angle) / (density * gravity * radius)",
+      "dimension_check": {
+        "lhs": "m",
+        "rhs": "N m^-1 kg^-1 m^3 m^-1 s^2 m^-1"
+      }
+    }
+  ],
+  "variables": [
+    {
+      "symbol": "height",
+      "name": "height the water climbs",
+      "unit": "m"
+    },
+    {
+      "symbol": "surface tension",
+      "name": "strength of the water's surface skin",
+      "unit": "N m^-1"
+    },
+    {
+      "symbol": "angle",
+      "name": "angle where the water meets the wall",
+      "unit": "degrees"
+    },
+    {
+      "symbol": "density",
+      "name": "mass of water in each cubic metre",
+      "unit": "kg m^-3"
+    },
+    {
+      "symbol": "gravity",
+      "name": "pull of gravity",
+      "unit": "m s^-2"
+    },
+    {
+      "symbol": "radius",
+      "name": "radius of the tube",
+      "unit": "m"
+    }
+  ],
+  "assumptions": [
+    "The tube is very thin and clean.",
+    "The water wets the wall of the tube.",
+    "The model gives a rough height, not an exact one."
+  ],
+  "practical_applications": [
+    "Paper towels soaking up spills.",
+    "Water moving up through the tiny tubes of a plant.",
+    "Understanding why a thin tube lifts water higher than a wide tube."
+  ],
+  "misconceptions": [
+    {
+      "statement": "Something sucks or pushes the water up the tube.",
+      "correction": "Nothing pushes or sucks. The water sticks to the wall and to itself, and that stickiness pulls the water up."
+    },
+    {
+      "statement": "A wider tube lifts the water higher.",
+      "correction": "The opposite is true. The thinner the tube, the higher the water climbs."
+    }
+  ],
+  "what_if_scenarios": [
+    {
+      "title": "What if the tube were wider?",
+      "summary": "The water would climb less.",
+      "correct": "Expect only a small climb in a wide tube.",
+      "overlooked": "Assuming a bigger tube lifts more water higher.",
+      "what_changes": "You swap the thin tube for a wide one.",
+      "consequences": "There is less wall for each bit of water, so the pull up is weaker and the water stays low.",
+      "why": "A thin tube has more wall for each bit of water.",
+      "prevention": "Use thin tubes if you want to see a big climb.",
+      "claim_ids": [
+        "c5"
+      ]
+    },
+    {
+      "title": "What if the water did not stick to the wall?",
+      "summary": "The water would not climb.",
+      "correct": "Expect no climb at all.",
+      "overlooked": "Assuming any liquid in any tube will climb.",
+      "what_changes": "The wall no longer pulls on the water.",
+      "consequences": "Without the wall's pull there is nothing to drag the water up, so it stays level.",
+      "why": "The climb needs the wall's pull to be stronger than the water's pull on itself.",
+      "prevention": "Remember that the stickiness to the wall is what starts the climb.",
+      "claim_ids": [
+        "c1"
+      ]
+    }
+  ],
+  "safety_considerations": {
+    "risk_level": "low",
+    "hazards": [
+      "Broken glass"
+    ],
+    "safety_equipment": [
+      "Use clear plastic tubes or straws instead of glass",
+      "Have an adult nearby"
+    ],
+    "supervision_required": true
+  },
+  "short_video_potential": {
+    "suitable": true,
+    "angle": "Water sticks to the wall of a thin tube and pulls itself up, like a chain."
+  },
+  "long_video_potential": {
+    "suitable": true,
+    "angle": "The three pulls (wall, water and gravity), why thin tubes lift water higher, and how plants use it."
+  },
+  "production_status": "queued",
+  "scene_plan": {
+    "views": {
+      "intro": {
+        "elements": [
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 135,
+            "w": 150,
+            "h": 30,
+            "color": "blue",
+            "alpha": 0.3
+          },
+          {
+            "type": "molecules",
+            "x": 80,
+            "y": 135,
+            "w": 144,
+            "h": 26,
+            "n": 26,
+            "r": 1.2,
+            "color": "blue",
+            "shape": "water",
+            "drift": "none",
+            "speed": 0.8,
+            "grow": 0
+          },
+          {
+            "type": "rect",
+            "x": 76.0,
+            "y": 75.0,
+            "w": 2.4,
+            "h": 94,
+            "color": "muted"
+          },
+          {
+            "type": "rect",
+            "x": 84.0,
+            "y": 75.0,
+            "w": 2.4,
+            "h": 94,
+            "color": "muted"
+          },
+          {
+            "type": "rise",
+            "x": 80,
+            "y": 124,
+            "w": 6.2,
+            "h": 8,
+            "grow": 62,
+            "color": "blue",
+            "alpha": 0.35,
+            "from": 0.15,
+            "to": 0.85
+          },
+          {
+            "type": "molecules",
+            "x": 80,
+            "y": 124,
+            "w": 6,
+            "h": 8,
+            "n": 9,
+            "r": 0.85,
+            "color": "blue",
+            "shape": "water",
+            "drift": "up",
+            "speed": 1.4,
+            "grow": 62,
+            "from": 0.15,
+            "to": 0.85
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 12,
+            "text": "Water climbs a thin tube",
+            "size": 5.5,
+            "color": "text",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 124,
+            "y": 78,
+            "text": "Molecules move up",
+            "size": 4.8,
+            "color": "good",
+            "appear": 0.5
+          },
+          {
+            "type": "text",
+            "x": 36,
+            "y": 100,
+            "text": "Thin tube",
+            "size": 5,
+            "color": "text",
+            "appear": 0.3
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 146,
+            "text": "Glass of water",
+            "size": 5,
+            "color": "muted",
+            "appear": 0.4
+          }
+        ]
+      },
+      "demo": {
+        "elements": [
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 135,
+            "w": 150,
+            "h": 30,
+            "color": "blue",
+            "alpha": 0.3
+          },
+          {
+            "type": "molecules",
+            "x": 80,
+            "y": 138,
+            "w": 146,
+            "h": 24,
+            "n": 22,
+            "r": 1.3,
+            "color": "blue",
+            "shape": "water",
+            "drift": "none",
+            "speed": 0.8,
+            "grow": 0
+          },
+          {
+            "type": "rect",
+            "x": 53.0,
+            "y": 76.0,
+            "w": 2.4,
+            "h": 112,
+            "color": "muted"
+          },
+          {
+            "type": "rect",
+            "x": 107.0,
+            "y": 76.0,
+            "w": 2.4,
+            "h": 112,
+            "color": "muted"
+          },
+          {
+            "type": "rise",
+            "x": 80,
+            "y": 124,
+            "w": 51.6,
+            "h": 8,
+            "grow": 56,
+            "color": "blue",
+            "alpha": 0.3,
+            "from": 0.1,
+            "to": 0.85
+          },
+          {
+            "type": "chain",
+            "points": [
+              [
+                58,
+                128
+              ],
+              [
+                58,
+                68
+              ]
+            ],
+            "n": 6,
+            "r": 1.6,
+            "color": "blue",
+            "shape": "water",
+            "speed": 1.3
+          },
+          {
+            "type": "chain",
+            "points": [
+              [
+                102,
+                128
+              ],
+              [
+                102,
+                68
+              ]
+            ],
+            "n": 6,
+            "r": 1.6,
+            "color": "blue",
+            "shape": "water",
+            "speed": 1.3
+          },
+          {
+            "type": "molecules",
+            "x": 80,
+            "y": 124,
+            "w": 36,
+            "h": 8,
+            "n": 16,
+            "r": 1.6,
+            "color": "blue",
+            "shape": "water",
+            "drift": "up",
+            "speed": 0.8,
+            "grow": 56,
+            "appear": 0.3,
+            "from": 0.1,
+            "to": 0.85
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 10,
+            "text": "Water molecules climb",
+            "size": 5.5,
+            "color": "text",
+            "appear": 0.1
+          },
+          {
+            "type": "text",
+            "x": 24,
+            "y": 60,
+            "text": "Edge goes first",
+            "size": 4.8,
+            "color": "good",
+            "appear": 0.35
+          },
+          {
+            "type": "text",
+            "x": 136,
+            "y": 60,
+            "text": "Middle follows",
+            "size": 4.8,
+            "color": "text",
+            "appear": 0.55
+          }
+        ]
+      },
+      "problem": {
+        "elements": [
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 135,
+            "w": 150,
+            "h": 30,
+            "color": "blue",
+            "alpha": 0.3
+          },
+          {
+            "type": "molecules",
+            "x": 80,
+            "y": 138,
+            "w": 146,
+            "h": 24,
+            "n": 18,
+            "r": 1.2,
+            "color": "blue",
+            "shape": "water",
+            "drift": "none",
+            "speed": 0.8,
+            "grow": 0
+          },
+          {
+            "type": "rect",
+            "x": 26.0,
+            "y": 97.0,
+            "w": 2.4,
+            "h": 70,
+            "color": "muted"
+          },
+          {
+            "type": "rect",
+            "x": 66.0,
+            "y": 97.0,
+            "w": 2.4,
+            "h": 70,
+            "color": "muted"
+          },
+          {
+            "type": "rise",
+            "x": 46,
+            "y": 124,
+            "w": 38.4,
+            "h": 8,
+            "grow": 12,
+            "color": "blue",
+            "alpha": 0.3,
+            "from": 0.1,
+            "to": 0.7
+          },
+          {
+            "type": "molecules",
+            "x": 46,
+            "y": 124,
+            "w": 36,
+            "h": 8,
+            "n": 10,
+            "r": 1.4,
+            "color": "blue",
+            "shape": "water",
+            "drift": "up",
+            "speed": 0.8,
+            "grow": 12,
+            "from": 0.1,
+            "to": 0.7
+          },
+          {
+            "type": "rect",
+            "x": 111.0,
+            "y": 78.0,
+            "w": 2.4,
+            "h": 108,
+            "color": "muted"
+          },
+          {
+            "type": "rect",
+            "x": 121.0,
+            "y": 78.0,
+            "w": 2.4,
+            "h": 108,
+            "color": "muted"
+          },
+          {
+            "type": "rise",
+            "x": 116,
+            "y": 124,
+            "w": 8.4,
+            "h": 8,
+            "grow": 76,
+            "color": "blue",
+            "alpha": 0.3,
+            "from": 0.1,
+            "to": 0.85
+          },
+          {
+            "type": "molecules",
+            "x": 116,
+            "y": 124,
+            "w": 8,
+            "h": 8,
+            "n": 10,
+            "r": 0.9,
+            "color": "blue",
+            "shape": "water",
+            "drift": "up",
+            "speed": 1.4,
+            "grow": 76,
+            "from": 0.1,
+            "to": 0.85
+          },
+          {
+            "type": "text",
+            "x": 46,
+            "y": 12,
+            "text": "Wide: small climb",
+            "size": 5,
+            "color": "bad",
+            "appear": 0.3
+          },
+          {
+            "type": "text",
+            "x": 116,
+            "y": 12,
+            "text": "Thin: big climb",
+            "size": 5,
+            "color": "good",
+            "appear": 0.5
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 146,
+            "text": "Thin tube, high climb",
+            "size": 5,
+            "color": "text",
+            "appear": 0.7
+          }
+        ]
+      },
+      "result": {
+        "elements": [
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 135,
+            "w": 150,
+            "h": 30,
+            "color": "blue",
+            "alpha": 0.3
+          },
+          {
+            "type": "molecules",
+            "x": 80,
+            "y": 138,
+            "w": 146,
+            "h": 24,
+            "n": 16,
+            "r": 1.2,
+            "color": "blue",
+            "shape": "water",
+            "drift": "none",
+            "speed": 0.8,
+            "grow": 0
+          },
+          {
+            "type": "rect",
+            "x": 67.0,
+            "y": 78.0,
+            "w": 2.4,
+            "h": 108,
+            "color": "muted"
+          },
+          {
+            "type": "rect",
+            "x": 93.0,
+            "y": 78.0,
+            "w": 2.4,
+            "h": 108,
+            "color": "muted"
+          },
+          {
+            "type": "rise",
+            "x": 80,
+            "y": 124,
+            "w": 24.4,
+            "h": 8,
+            "grow": 62,
+            "color": "blue",
+            "alpha": 0.3,
+            "from": 0.1,
+            "to": 0.55
+          },
+          {
+            "type": "molecules",
+            "x": 80,
+            "y": 124,
+            "w": 24,
+            "h": 8,
+            "n": 12,
+            "r": 1.4,
+            "color": "blue",
+            "shape": "water",
+            "drift": "up",
+            "speed": 1.0,
+            "grow": 62,
+            "from": 0.1,
+            "to": 0.55
+          },
+          {
+            "type": "line",
+            "x": 40,
+            "y": 62,
+            "x2": 120,
+            "y2": 62,
+            "color": "good",
+            "appear": 0.6
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 54,
+            "text": "Water stops here",
+            "size": 5,
+            "color": "good",
+            "appear": 0.65
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 12,
+            "text": "Weight stops the climb",
+            "size": 5,
+            "color": "text",
+            "appear": 0.7
+          }
+        ]
+      },
+      "explain": {
+        "elements": [
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 100,
+            "w": 56,
+            "h": 62,
+            "color": "blue",
+            "alpha": 0.25
+          },
+          {
+            "type": "rect",
+            "x": 52.0,
+            "y": 96.0,
+            "w": 2.4,
+            "h": 72,
+            "color": "muted"
+          },
+          {
+            "type": "rect",
+            "x": 108.0,
+            "y": 96.0,
+            "w": 2.4,
+            "h": 72,
+            "color": "muted"
+          },
+          {
+            "type": "chain",
+            "points": [
+              [
+                56,
+                128
+              ],
+              [
+                56,
+                72
+              ]
+            ],
+            "n": 6,
+            "r": 1.6,
+            "color": "blue",
+            "shape": "water",
+            "speed": 1.0
+          },
+          {
+            "type": "chain",
+            "points": [
+              [
+                104,
+                128
+              ],
+              [
+                104,
+                72
+              ]
+            ],
+            "n": 6,
+            "r": 1.6,
+            "color": "blue",
+            "shape": "water",
+            "speed": 1.0
+          },
+          {
+            "type": "molecules",
+            "x": 80,
+            "y": 100,
+            "w": 40,
+            "h": 56,
+            "n": 14,
+            "r": 1.6,
+            "color": "blue",
+            "shape": "water",
+            "drift": "up",
+            "speed": 0.7,
+            "grow": 0
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 54,
+            "text": "Water holds hands",
+            "size": 5,
+            "color": "blue",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 30,
+            "y": 100,
+            "text": "Wall pulls",
+            "size": 4.8,
+            "color": "good",
+            "appear": 0.3
+          },
+          {
+            "type": "text",
+            "x": 130,
+            "y": 100,
+            "text": "Wall pulls",
+            "size": 4.8,
+            "color": "good",
+            "appear": 0.3
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 142,
+            "text": "So the chain climbs",
+            "size": 5,
+            "color": "text",
+            "appear": 0.6
+          }
+        ]
+      }
+    },
+    "stage_h": 150
+  }
+}

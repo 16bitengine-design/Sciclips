@@ -11,12 +11,12 @@
   ],
   "central_question": "Why does the Moon always show us the same face?",
   "template": "principle",
-  "principle_statement": "We always see the same side of the Moon because it spins once on its axis in exactly the time it takes to orbit Earth, a match called tidal locking.",
+  "principle_statement": "We always see the same side of the Moon because it spins once in exactly the time it takes to go around Earth, a match called tidal locking.",
   "domain_of_validity": "The Moon as seen from Earth; many other moons in the Solar System are locked to their planets in a similar way.",
   "scientific_explanation": {
-    "level_1": "The Moon does spin, but it spins very slowly. It turns around exactly once in the time it takes to go around Earth once. Because the two match, the same side of the Moon always points at us. The side we never see is called the far side.",
-    "level_2": "The Moon rotates at the same rate as it orbits Earth, which is called synchronous rotation, a special case of tidal locking. Because of this, the near side of the Moon is always in view from Earth, and the far side was only seen when spacecraft flew around the Moon. The Moon appears to rock a little from side to side, called libration, so over time we can see a little more than half of its surface.",
-    "level_3": "Tidal locking happens through gravity and the same kind of forces that cause ocean tides. Over a very long time Earth's pull slowed the Moon's spin until its rotation period matched its orbital period. The Moon's spin and its orbit stay in step, so one side keeps facing Earth. Because the Moon's orbit is not a perfect circle, it speeds up and slows down along its path, which makes it appear to rock slightly and lets us see a bit beyond its east and west edges."
+    "level_1": "The Moon does spin, but very slowly. It turns around exactly once in the time it takes to go around Earth once. Because the two match, the same side of the Moon always points at us. The side we never see is called the far side.",
+    "level_2": "The Moon spins at exactly the same rate as it goes around Earth, so one side always faces us. This match is called tidal locking. That is why the near side is always in view, and why we only saw the far side when spacecraft flew around the Moon. The Moon also seems to rock a little from side to side, so over time we can see a bit more than half of it.",
+    "level_3": "A long time ago, Earth's pull slowed the Moon's spin until it matched the time the Moon takes to go around Earth. Since then the two have stayed in step, so one side keeps facing us. The Moon's path is not a perfect circle, so it moves faster and slower along it. That makes the Moon seem to rock, which is called libration, and it lets us see a little past its left and right edges."
   },
   "supporting_evidence": [
     "The same craters and dark patches can be seen on the Moon every night.",
@@ -105,7 +105,7 @@
     {
       "id": "e1",
       "name": "Spin matches orbit",
-      "latex": "T_spin = T_orbit",
+      "latex": "time to spin once = time to go around Earth once",
       "dimension_check": {
         "lhs": "s",
         "rhs": "s"
@@ -114,12 +114,12 @@
   ],
   "variables": [
     {
-      "symbol": "T_spin",
+      "symbol": "time to spin once",
       "name": "time for the Moon to turn once on its axis",
       "unit": "s"
     },
     {
-      "symbol": "T_orbit",
+      "symbol": "time to go around Earth once",
       "name": "time for the Moon to orbit Earth once",
       "unit": "s"
     }
@@ -137,7 +137,7 @@
   "misconceptions": [
     {
       "statement": "The Moon does not spin.",
-      "correction": "The Moon does spin. It turns once on its axis in the same time it takes to orbit Earth, so the same side always faces us."
+      "correction": "The Moon does spin. It turns around once in the same time it takes to go around Earth, so the same side always faces us."
     },
     {
       "statement": "We can only ever see exactly half of the Moon.",
@@ -359,6 +359,35 @@
             "size": 5,
             "color": "text",
             "appear": 0.8
+          },
+          {
+            "type": "flow",
+            "points": [
+              [
+                80,
+                14
+              ],
+              [
+                122,
+                50
+              ],
+              [
+                80,
+                86
+              ],
+              [
+                38,
+                50
+              ],
+              [
+                80,
+                14
+              ]
+            ],
+            "n": 1,
+            "r": 3.2,
+            "color": "warn",
+            "speed": 0.5
           }
         ]
       },
@@ -396,7 +425,8 @@
             "x2": 116,
             "y2": 22,
             "color": "bad",
-            "appear": 0.3
+            "appear": 0.3,
+            "draw": true
           },
           {
             "type": "text",
@@ -471,7 +501,8 @@
             "x2": 76,
             "y2": 50,
             "color": "warn",
-            "appear": 0.3
+            "appear": 0.3,
+            "draw": true
           },
           {
             "type": "text",
@@ -528,7 +559,8 @@
             "x2": 86,
             "y2": 50,
             "color": "warn",
-            "appear": 0.3
+            "appear": 0.3,
+            "draw": true
           },
           {
             "type": "text",

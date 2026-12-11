@@ -1120,7 +1120,9 @@ Rules, all checked automatically:
 - equations: at least one. A non-chemical equation needs dimension_check {lhs, rhs} written ONLY with the units
   m kg s A K mol cd N J W Pa L g M (powers like m^-3), and the two sides must have the same units. Do NOT add numeric_checks.
   A chemical equation must have type "chemical" and balanced atoms, written with "->".
-- Plain words anyone can follow in scientific_explanation.level_1 (no jargon, short sentences), more detail in level_2, precise in level_3.
+- Plain words anyone can follow in ALL levels of scientific_explanation, in everyday language a ten-year-old understands. A technical word is allowed only if the
+  video really needs it: say what it means in the same sentence (for example "this is called capillary action"), and use at most 3 technical words in the whole record.
+  Prefer "sticks to the wall" over "adhesion", "bends" over "refracts", "pull" over "gravitational force".
 - NEVER mention websites, organisations, 'sources', 'studies' or 'research shows' in any sentence a video could speak
   (scientific_explanation, supporting_evidence, practical_applications, misconceptions, what_if_scenarios, principle_statement).
 - supporting_evidence and practical_applications are lists of plain sentences. principle_statement and domain_of_validity are required for the template 'principle'.
@@ -1290,6 +1292,42 @@ def verify_claims(ask, record, pages):
             claim["source_ids"].append(found)    # the quote is real, it just came from another downloaded page
 
 
+HARD_WORDS = (
+    "adhesion", "cohesion", "capillary action", "surface tension", "xylem", "phloem", "refraction", "refracted", "refractive", "dispersion",
+    "wavelength", "synchronous", "tidal locking", "libration", "gravitational", "hemisphere", "perpendicular", "osmosis", "diffusion",
+    "transpiration", "apoplast", "symplast", "cation", "anion", "meniscus", "viscosity", "electromagnetic", "photon", "equinox", "solstice",
+    "orbital", "axis", "kinetic", "potential energy", "molecular", "isotope", "catalyst", "oxidation", "precipitate", "stomata", "epidermis")
+DEFINING = ("called", "known as", "which means", "meaning", "is when", "named", "we call", "means")
+
+
+def _spoken_sentences(record):
+    parts = list(record.get("scientific_explanation", {}).values()) + [record.get("principle_statement", "")]
+    for key in ("supporting_evidence", "practical_applications"):
+        parts += [x for x in record.get(key, []) if isinstance(x, str)]
+    for m in record.get("misconceptions", []):
+        parts += [m.get("statement", ""), m.get("correction", "")]
+    for sc in record.get("what_if_scenarios", []):
+        parts += [sc.get(k, "") for k in ("summary", "correct", "overlooked", "what_changes", "consequences", "why")]
+    return [x.strip() for part in parts for x in re.split(r"(?<=[.!?])\s+", str(part)) if x.strip()]
+
+
+def plain_language_problems(record):
+    """Hard words a general audience will not know. Each must be explained in the same sentence, and there may be at most 3."""
+    found, problems = [], []
+    for sentence in _spoken_sentences(record):
+        low = sentence.lower()
+        for word in HARD_WORDS:
+            if re.search(rf"\b{re.escape(word)}", low):
+                explained = any(cue in low for cue in DEFINING)
+                if word not in found:
+                    found.append(word)
+                    if not explained:
+                        problems.append(f"'{word}' is a hard word and is not explained where it first appears (\"{sentence[:70]}\"); use everyday words or say what it means in the same sentence")
+    if len(found) > 3:
+        problems.append("too many technical words (" + ", ".join(found) + "); use everyday words and keep at most 3")
+    return problems
+
+
 def check_everything(root, record, rendering):
     """The project's normal gates. Raises ScoutError with the reason."""
     template = load_template(str(root), record["template"])
@@ -1317,20 +1355,50 @@ complete corrected record as ONE JSON object in the same shape as `example_recor
 missing, add it with the exact key name. Never mention websites or sources in spoken sentences."""
 
 PLAN_RULES = """Design the pictures for a short science video about this topic, as JSON only:
-{"views": {"intro": {"elements": [...]}, "demo": {...}, "problem": {...}, "result": {...}, "explain": {...}}}
-Each view is ONE simple animated drawing on a stage 160 wide and 100 tall (x from 0 to 160, y from 0 to 100, y grows downward).
-- Draw THIS topic's own objects and what happens to them (the real objects, liquids, forces, molecules), never generic boxes or only text.
-- intro = the situation at the start. demo = the main thing happening. problem = the common mistake or what goes wrong.
-  result = the outcome. explain = the idea made visible with arrows and short labels. Use all five views.
+{"stage_h": 100 to 170 (optional), "views": {"intro": {"elements": [...]}, "demo": {...}, "problem": {...}, "result": {...}, "explain": {...}}}
+Each view is ONE animated drawing on a stage 160 wide and `stage_h` tall (default 100; use 150 for tall things such as plants, tubes or roots).
+x goes from 0 to 160, y from 0 to stage_h, and y grows downward.
+The viewers are ordinary people, not scientists. They must SEE how the thing works, not read about it. Whenever the topic is about matter moving (liquids, gases, minerals, heat carried by particles), draw the actual particles moving with molecules or chain, instead of arrows.
+- Draw THIS topic's own objects and show the mechanism happening: water climbing, minerals travelling up a root, light bending, particles moving,
+  forces pushing or pulling. Never only boxes, plain shapes or text.
+- intro = the everyday situation at the start. demo = the main thing happening, MOVING (it must contain at least one flow, rise or swarm element).
+  problem = the common mistake, or a comparison that shows the rule (for example wide against thin). result = the outcome.
+  explain = the forces or steps made visible with DRAWN arrows (draw: true) and short plain labels. Use all five views.
 - 8 to 24 elements per view. Every view needs at least 2 elements that move or appear.
-- Element types: rect and ellipse (x, y = centre, w, h), polygon (points = [[x, y], ...], 3 to 8 points),
-  line and arrow (x, y = start, x2, y2 = end), text (x, y = centre, text of at most 24 characters, size 4 to 10).
+- Element types:
+  rect and ellipse (x, y = centre, w, h); polygon (points = [[x, y], ...], 3 to 8 points); line and arrow (x, y = start, x2, y2 = end);
+  text (x, y = centre, text of at most 24 characters, size 4 to 10);
+  flow = small particles travelling along a path again and again (points = [[x, y], ...] 2 to 8 points, n = how many 1 to 40, r = size 0.5 to 4,
+  speed 0.1 to 4): use it for water, minerals, light, heat or anything that travels;
+  swarm = dots jiggling about inside a box, such as molecules in a liquid (x, y = centre, w, h = the box, n, r, speed);
+  molecules = MANY PARTICLES STREAMING IN ONE DIRECTION through a box, drawn as real water molecules (shape "water": a big oxygen with two small
+  hydrogens) or plain dots (shape "dot": minerals, ions, gas particles). drift = up, down, left, right or none (none = just jiggling in place);
+  grow makes the box stretch upward as time passes, so the particles fill a rising level. THIS is how you show water going up a tube, minerals
+  entering a root, air filling a room: viewers must SEE the particles moving the way the real thing moves, not an arrow and a caption;
+  chain = particles holding hands (a line joins neighbours) while travelling along a path (points, n, r, speed, shape): use it for water sticking
+  together or to a wall as it climbs;
+  rise = a block that grows upward from its bottom edge, such as a water level (x, y = centre, w, h = the starting size, grow = how many units
+  it grows upward, 0 to 100, timed by from and to).
+- An arrow with "draw": true grows from its tail to its tip while it is shown: use it for every force, labelled in plain words.
 - color is one of: blue, accent, good, warn, bad, violet, text, muted, panel2.
 - Optional on any element: alpha (0.15 to 1), appear (0 to 0.9: when it shows up, default 0), dx and dy (how far it moves, at most 120),
-  from and to (0 to 1: when the move starts and ends, default 0.1 and 0.9), bob (0 to 3: gentle up and down wobble).
-- The list order is the drawing order, first = at the back. Put water or other backgrounds first.
-- Everything must stay inside the stage, also after it has moved. Labels use plain words. Arrows for forces point the way the force pushes.
+  from and to (0 to 1: when the move or growth starts and ends, default 0.1 and 0.9), bob (0 to 3: gentle up and down wobble).
+- The list order is the drawing order, first = at the back. Put water, soil or other backgrounds first.
+- Everything must stay inside the stage, also after it has moved. Labels use everyday words a child knows (say "sticks to the wall", not a technical
+  word). Arrows for forces point the way the force pushes.
 - Show only what the topic record says."""
+
+
+def shows_motion(plan):
+    """The mechanism must be visible: demo moves something along (flow, rise or swarm) and explain draws arrows or flows."""
+    views = plan.get("views", {}) if isinstance(plan, dict) else {}
+
+    def has(view, kinds, drawn_arrow=False):
+        for e in (views.get(view) or {}).get("elements", []):
+            if e.get("type") in kinds or (drawn_arrow and e.get("type") == "arrow" and e.get("draw")):
+                return True
+        return False
+    return has("demo", ("flow", "rise", "swarm", "molecules", "chain")) and has("explain", ("flow", "rise", "swarm", "molecules", "chain"), drawn_arrow=True)
 
 
 def repair_record(ask, record, problem, idea, pages, example, today):
@@ -1353,6 +1421,7 @@ def draft_scene_plan(ask, record, tries=2):
                    {"type": "rect", "x": 80, "y": 72, "w": 130, "h": 46, "color": "blue", "alpha": 0.55},
                    {"type": "ellipse", "x": 45, "y": 20, "w": 14, "h": 14, "color": "warn", "dy": 50, "from": 0.15, "to": 0.7},
                    {"type": "arrow", "x": 115, "y": 70, "x2": 115, "y2": 54, "color": "good", "appear": 0.5},
+                   {"type": "flow", "points": [[30, 80], [30, 30]], "n": 6, "r": 1.6, "color": "accent"},
                    {"type": "text", "x": 80, "y": 10, "text": "Clay ball", "size": 6}]}}
     last = "no plan"
     for _ in range(tries):
@@ -1360,6 +1429,8 @@ def draft_scene_plan(ask, record, tries=2):
             plan = _json_from(ask([{"role": "system", "content": "You design simple animated science pictures. Reply with JSON only."},
                                    {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}]))
             scene_plan.validate(plan)
+            if not shows_motion(plan):
+                raise ScoutError("the demo view must show the mechanism moving (flow, rise or swarm) and the explain view must draw its forces as arrows with draw: true")
             return plan                                   # the original shape is what the renderer reads
         except (ScoutError, scene_plan.PlanError) as error:
             last = str(error)
@@ -1398,6 +1469,9 @@ def scout(root, ask, fetch, rendering, today=None, tries=2, log=None, search=Non
                 try:
                     _own_pages_only(record, pages)
                     check_everything(root, record, rendering)
+                    hard = plain_language_problems(record)
+                    if hard:
+                        raise ScoutError("plain language: " + "; ".join(hard[:3]))
                     break
                 except ScoutError as error:
                     if repair == MAX_REPAIRS:

@@ -10,6 +10,10 @@ Automated science-video production and publishing. Everything runs in GitHub Act
 4. **Finished video.** `scripts/produce_video.py` joins the scenes, burns in subtitles, and writes the thumbnail and description (real sources go in the description, never inside the video).
 5. **Publishing.** `scripts/auto_run.py` checks everything, then publishes through Buffer to YouTube and TikTok. The video file is hosted as a public GitHub Release asset so Buffer can fetch it.
 
+## How the pictures work
+
+Each topic has its own picture plan (`scene_plan` in its record). Besides rectangles, circles, lines, arrows and text, a plan can use moving parts that show the mechanism itself: `molecules` (many real water molecules, drawn with their two hydrogens, or plain dots such as minerals, streaming up, down, left or right, e.g. water climbing a tube or minerals entering a root), `chain` (molecules holding hands as they travel), `flow` (single particles along a path), `swarm` (jiggling dots), `rise` (a water level climbing) and arrows with `"draw": true`. A plan may set `stage_h` (up to 170) for tall pictures. The topic scout must produce a demo that moves and an explain view with drawn arrows, and its wording is checked for hard words: each one must be explained in the same sentence, with at most three per topic.
+
 ## Workflows (the Actions tab)
 
 | Workflow | What it does |

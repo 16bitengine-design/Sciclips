@@ -883,6 +883,8 @@ def test_claim_verification_accepts_an_exact_quote_from_another_downloaded_sourc
 GOOD_PLAN = {"views": {name: {"elements": [
     {"type": "rect", "x": 80, "y": 70, "w": 120, "h": 40, "color": "blue", "alpha": 0.5},
     {"type": "ellipse", "x": 40, "y": 20, "w": 12, "h": 12, "color": "warn", "dy": 40},
+    {"type": "flow", "points": [[40, 90], [40, 20]], "n": 5, "color": "accent"},
+    {"type": "arrow", "x": 100, "y": 90, "x2": 100, "y2": 30, "color": "good", "draw": True},
     {"type": "text", "x": 80, "y": 10, "text": "Bubbles rise", "appear": 0.4}]} for name in ("intro", "demo", "problem", "result", "explain")}}
 
 
@@ -994,3 +996,88 @@ def test_the_manifest_can_explicitly_overwrite_a_protected_file(tmp_path):
     make_zip(tmp_path / "update.zip", {"topics/records/physics-001.json": "FIXED"}, {"overwrite": ["topics/records/physics-001.json"]})
     assert au.apply(tmp_path)[0] == ["topics/records/physics-001.json"]
     assert (tmp_path / "topics" / "records" / "physics-001.json").read_text() == "FIXED"
+
+
+# ---- moving pictures and plain language (added with flow / swarm / rise elements)
+def _plan(extra, stage_h=None):
+    plan = {"views": {"demo": {"elements": [{"type": "text", "x": 80, "y": 10, "text": "Hi", "appear": 0.3},
+                                            {"type": "rect", "x": 80, "y": 50, "w": 20, "h": 10}] + extra},
+                      "explain": {"elements": [{"type": "rect", "x": 80, "y": 50, "w": 20, "h": 10}, {"type": "text", "x": 80, "y": 10, "text": "Hi", "appear": 0.3},
+                                               {"type": "flow", "points": [[10, 10], [10, 50]]}]}}}
+    if stage_h:
+        plan["stage_h"] = stage_h
+    return plan
+
+
+def test_flow_swarm_and_rise_elements_are_valid_and_count_as_moving():
+    clean = sp.validate(_plan([{"type": "flow", "points": [[20, 90], [20, 20]], "n": 6},
+                               {"type": "swarm", "x": 80, "y": 60, "w": 40, "h": 30, "n": 10},
+                               {"type": "rise", "x": 80, "y": 90, "w": 20, "h": 6, "grow": 40}]))
+    assert {e["type"] for e in clean["views"]["demo"]} == {"text", "rect", "flow", "swarm", "rise"}
+
+
+def test_a_flow_needs_two_points_and_a_rise_must_stay_on_the_stage():
+    with pytest.raises(sp.PlanError):
+        sp.validate(_plan([{"type": "flow", "points": [[20, 90]]}]))
+    with pytest.raises(sp.PlanError):
+        sp.validate(_plan([{"type": "rise", "x": 80, "y": 20, "w": 20, "h": 6, "grow": 80}]))
+
+
+def test_a_tall_stage_allows_pictures_lower_down_but_only_up_to_the_limit():
+    low = [{"type": "flow", "points": [[20, 140], [20, 20]]}]
+    with pytest.raises(sp.PlanError):
+        sp.validate(_plan(low))
+    assert sp.validate(_plan(low, 150))["stage_h"] == 150
+    with pytest.raises(sp.PlanError):
+        sp.validate(_plan(low, 400))
+
+
+def test_an_arrow_can_grow_as_it_is_drawn():
+    plan = _plan([{"type": "arrow", "x": 10, "y": 80, "x2": 10, "y2": 30, "draw": True}])
+    assert sp.validate(plan)["views"]["demo"][-1]["draw"] is True
+
+
+def test_hard_words_must_be_explained_and_are_limited():
+    from content import core
+    record = {"scientific_explanation": {"level_1": "Water sticks to the wall.", "level_2": "The wall pulls it. This pull is called adhesion.",
+                                         "level_3": "Gravity pulls back."}}
+    assert core.plain_language_problems(record) == []
+    record["scientific_explanation"]["level_3"] = "Refraction bends light, and xylem carries it."
+    problems = core.plain_language_problems(record)
+    assert any("refraction" in p for p in problems) and any("xylem" in p for p in problems)
+
+
+def test_a_picture_plan_must_show_the_mechanism_moving():
+    from content import core
+    still = {"views": {"demo": {"elements": [{"type": "rect"}]}, "explain": {"elements": [{"type": "arrow"}]}}}
+    moving = {"views": {"demo": {"elements": [{"type": "flow"}]}, "explain": {"elements": [{"type": "arrow", "draw": True}]}}}
+    assert not core.shows_motion(still) and core.shows_motion(moving)
+
+
+def test_molecules_and_chains_are_valid_moving_elements():
+    clean = sp.validate(_plan([{"type": "molecules", "x": 80, "y": 90, "w": 30, "h": 10, "n": 12, "grow": 40, "drift": "up", "shape": "water"},
+                               {"type": "chain", "points": [[40, 100], [40, 30]], "n": 6, "shape": "water"}], 150))
+    assert {e["type"] for e in clean["views"]["demo"]} >= {"molecules", "chain"}
+
+
+def test_molecules_reject_unknown_shapes_and_drifts():
+    with pytest.raises(sp.PlanError):
+        sp.validate(_plan([{"type": "molecules", "x": 80, "y": 60, "w": 30, "h": 20, "shape": "star"}]))
+    with pytest.raises(sp.PlanError):
+        sp.validate(_plan([{"type": "molecules", "x": 80, "y": 60, "w": 30, "h": 20, "drift": "sideways"}]))
+    with pytest.raises(sp.PlanError):
+        sp.validate(_plan([{"type": "chain", "points": [[40, 100]]}]))
+
+
+def test_molecules_are_drawn_and_move_between_frames():
+    from animation.two_d import draw as dr
+    plan = _plan([{"type": "molecules", "x": 80, "y": 60, "w": 60, "h": 60, "n": 30, "drift": "up", "r": 2.0, "color": "warn"},
+                  {"type": "chain", "points": [[20, 90], [20, 20]], "n": 5, "color": "good"}])
+    shots = []
+    for t in (0.2, 0.55):
+        c = dr.Canvas(1080, 1920)
+        base = c.img.copy()
+        assert dr.draw(c, t, {"duration_seconds": 5.0}, plan, (40, 200, 1040, 1000)) is not False
+        assert c.img.tobytes() != base.tobytes(), "nothing was drawn"
+        shots.append(c.img.tobytes())
+    assert shots[0] != shots[1], "the particles did not move"

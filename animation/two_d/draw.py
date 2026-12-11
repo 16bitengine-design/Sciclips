@@ -2150,7 +2150,7 @@ DIAGRAMS = {
 
 STAGE_W, STAGE_H = 160.0, 100.0
 COLORS = ("blue", "accent", "good", "warn", "bad", "violet", "text", "muted", "panel2")
-TYPES = ("rect", "ellipse", "polygon", "line", "arrow", "text")
+TYPES = ("rect", "ellipse", "polygon", "line", "arrow", "text", "flow", "rise", "swarm", "molecules", "chain")
 VIEWS = ("intro", "demo", "problem", "result", "explain")
 VIEW_FOR_KIND = {
     "hook": "intro", "intro": "intro", "question": "intro", "scenario_intro": "intro",
@@ -2184,12 +2184,12 @@ def _scene_plan_num(value, low, high, what):
     return float(value)
 
 
-def _in_stage(x, y, what):
+def _in_stage(x, y, what, stage_h=STAGE_H):
     _scene_plan_num(x, *X_RANGE, f"{what} x")
-    _scene_plan_num(y, *Y_RANGE, f"{what} y")
+    _scene_plan_num(y, -10.0, stage_h + 10.0, f"{what} y")
 
 
-def _element(raw, where):
+def _element(raw, where, stage_h=STAGE_H):
     if not isinstance(raw, dict) or raw.get("type") not in TYPES:
         raise PlanError(f"{where}: unknown element type")
     kind = raw["type"]
@@ -2209,8 +2209,8 @@ def _element(raw, where):
     if kind in ("rect", "ellipse"):
         for key in ("x", "y", "w", "h"):
             e[key] = _scene_plan_num(raw.get(key), -10.0 if key in "xy" else 1.0, 200.0, f"{where} {key}")
-        _in_stage(e["x"], e["y"], where)
-        _in_stage(e["x"] + e["dx"], e["y"] + e["dy"], where)
+        _in_stage(e["x"], e["y"], where, stage_h)
+        _in_stage(e["x"] + e["dx"], e["y"] + e["dy"], where, stage_h)
     elif kind == "polygon":
         points = raw.get("points")
         if not isinstance(points, list) or not 3 <= len(points) <= 8:
@@ -2219,28 +2219,93 @@ def _element(raw, where):
         for p in points:
             if not isinstance(p, (list, tuple)) or len(p) != 2:
                 raise PlanError(f"{where}: each point must be [x, y]")
-            _in_stage(p[0], p[1], where)
-            _in_stage(p[0] + e["dx"], p[1] + e["dy"], where)
+            _in_stage(p[0], p[1], where, stage_h)
+            _in_stage(p[0] + e["dx"], p[1] + e["dy"], where, stage_h)
             e["points"].append([float(p[0]), float(p[1])])
+    elif kind == "flow":
+        points = raw.get("points")
+        if not isinstance(points, list) or not 2 <= len(points) <= 8:
+            raise PlanError(f"{where}: a flow needs 2 to 8 points")
+        e["points"] = []
+        for p in points:
+            if not isinstance(p, (list, tuple)) or len(p) != 2:
+                raise PlanError(f"{where}: each point must be [x, y]")
+            _in_stage(p[0], p[1], where, stage_h)
+            e["points"].append([float(p[0]), float(p[1])])
+        e["n"] = int(_scene_plan_num(raw.get("n", 8), 1, 40, f"{where} n"))
+        e["r"] = _scene_plan_num(raw.get("r", 1.4), 0.5, 4.0, f"{where} r")
+        e["speed"] = _scene_plan_num(raw.get("speed", 1.0), 0.1, 4.0, f"{where} speed")
+    elif kind == "swarm":
+        for key in ("x", "y", "w", "h"):
+            e[key] = _scene_plan_num(raw.get(key), -10.0 if key in "xy" else 1.0, 200.0, f"{where} {key}")
+        _in_stage(e["x"] - e["w"] / 2, e["y"] - e["h"] / 2, where, stage_h)
+        _in_stage(e["x"] + e["w"] / 2, e["y"] + e["h"] / 2, where, stage_h)
+        e["n"] = int(_scene_plan_num(raw.get("n", 12), 2, 40, f"{where} n"))
+        e["r"] = _scene_plan_num(raw.get("r", 1.2), 0.5, 3.0, f"{where} r")
+        e["speed"] = _scene_plan_num(raw.get("speed", 1.0), 0.1, 4.0, f"{where} speed")
+    elif kind == "molecules":
+        for key in ("x", "y", "w", "h"):
+            e[key] = _scene_plan_num(raw.get(key), -10.0 if key in "xy" else 1.0, 200.0, f"{where} {key}")
+        e["grow"] = _scene_plan_num(raw.get("grow", 0.0), 0.0, 100.0, f"{where} grow")
+        _in_stage(e["x"] - e["w"] / 2, e["y"] + e["h"] / 2, where, stage_h)
+        _in_stage(e["x"] + e["w"] / 2, e["y"] - e["h"] / 2 - e["grow"], where, stage_h)
+        e["n"] = int(_scene_plan_num(raw.get("n", 16), 2, 60, f"{where} n"))
+        e["r"] = _scene_plan_num(raw.get("r", 1.5), 0.8, 3.0, f"{where} r")
+        e["speed"] = _scene_plan_num(raw.get("speed", 1.0), 0.1, 4.0, f"{where} speed")
+        e["shape"] = raw.get("shape", "water")
+        e["drift"] = raw.get("drift", "up")
+        if e["shape"] not in ("water", "dot") or e["drift"] not in ("up", "down", "left", "right", "none"):
+            raise PlanError(f"{where}: shape must be water or dot, drift up, down, left, right or none")
+    elif kind == "chain":
+        points = raw.get("points")
+        if not isinstance(points, list) or not 2 <= len(points) <= 8:
+            raise PlanError(f"{where}: a chain needs 2 to 8 points")
+        e["points"] = []
+        for p in points:
+            if not isinstance(p, (list, tuple)) or len(p) != 2:
+                raise PlanError(f"{where}: each point must be [x, y]")
+            _in_stage(p[0], p[1], where, stage_h)
+            e["points"].append([float(p[0]), float(p[1])])
+        e["n"] = int(_scene_plan_num(raw.get("n", 6), 2, 12, f"{where} n"))
+        e["r"] = _scene_plan_num(raw.get("r", 1.6), 0.8, 3.0, f"{where} r")
+        e["speed"] = _scene_plan_num(raw.get("speed", 1.0), 0.1, 4.0, f"{where} speed")
+        e["shape"] = raw.get("shape", "water")
+        if e["shape"] not in ("water", "dot"):
+            raise PlanError(f"{where}: shape must be water or dot")
+    elif kind == "rise":
+        for key in ("x", "y", "w", "h"):
+            e[key] = _scene_plan_num(raw.get(key), -10.0 if key in "xy" else 1.0, 200.0, f"{where} {key}")
+        e["grow"] = _scene_plan_num(raw.get("grow", 20.0), 0.0, 100.0, f"{where} grow")
+        _in_stage(e["x"], e["y"], where, stage_h)
+        _in_stage(e["x"], e["y"] + e["h"] / 2, where, stage_h)
+        _in_stage(e["x"], e["y"] - e["h"] / 2 - e["grow"], where, stage_h)
     elif kind in ("line", "arrow"):
         for key in ("x", "y", "x2", "y2"):
             e[key] = _scene_plan_num(raw.get(key), -10.0, 170.0, f"{where} {key}")
-        _in_stage(e["x"], e["y"], where)
-        _in_stage(e["x2"], e["y2"], where)
-        _in_stage(e["x"] + e["dx"], e["y"] + e["dy"], where)
-        _in_stage(e["x2"] + e["dx"], e["y2"] + e["dy"], where)
+        _in_stage(e["x"], e["y"], where, stage_h)
+        _in_stage(e["x2"], e["y2"], where, stage_h)
+        _in_stage(e["x"] + e["dx"], e["y"] + e["dy"], where, stage_h)
+        _in_stage(e["x2"] + e["dx"], e["y2"] + e["dy"], where, stage_h)
+        if kind == "arrow":
+            e["draw"] = bool(raw.get("draw", False))
     else:  # text
         text = raw.get("text")
         if not isinstance(text, str) or not text.strip() or len(text.strip()) > 24 or not text.isprintable():
             raise PlanError(f"{where}: text must be 1 to 24 plain characters")
         e["text"] = text.strip()
-        e["x"], e["y"] = _scene_plan_num(raw.get("x"), *X_RANGE, f"{where} x"), _scene_plan_num(raw.get("y"), *Y_RANGE, f"{where} y")
+        e["x"], e["y"] = _scene_plan_num(raw.get("x"), *X_RANGE, f"{where} x"), _scene_plan_num(raw.get("y"), -10.0, stage_h + 10.0, f"{where} y")
         e["size"] = _scene_plan_num(raw.get("size", 6), 4.0, 10.0, f"{where} size")
-        _in_stage(e["x"] + e["dx"], e["y"] + e["dy"], where)
+        _in_stage(e["x"] + e["dx"], e["y"] + e["dy"], where, stage_h)
     return e
 
 
 def _animated(e):
+    if e["type"] in ("flow", "swarm", "molecules", "chain"):
+        return True
+    if e["type"] == "rise" and e["grow"] > 0:
+        return True
+    if e["type"] == "arrow" and e.get("draw"):
+        return True
     return e["appear"] > 0 or e["dx"] != 0 or e["dy"] != 0 or e["bob"] > 0
 
 
@@ -2248,6 +2313,7 @@ def validate(plan):
     """Returns a clean copy of the plan, or raises PlanError with the reason."""
     if not isinstance(plan, dict) or not isinstance(plan.get("views"), dict):
         raise PlanError("the plan needs a 'views' object")
+    stage_h = _scene_plan_num(plan.get("stage_h", STAGE_H), STAGE_H, 170.0, "stage_h")
     views = {}
     for name in VIEWS:
         raw = plan["views"].get(name)
@@ -2256,13 +2322,16 @@ def validate(plan):
         items = raw.get("elements") if isinstance(raw, dict) else None
         if not isinstance(items, list) or not MIN_ELEMENTS <= len(items) <= MAX_ELEMENTS:
             raise PlanError(f"view '{name}' needs {MIN_ELEMENTS} to {MAX_ELEMENTS} elements")
-        elements = [_element(item, f"{name}[{i}]") for i, item in enumerate(items)]
+        elements = [_element(item, f"{name}[{i}]", stage_h) for i, item in enumerate(items)]
         if sum(_animated(e) for e in elements) < MIN_ANIMATED:
             raise PlanError(f"view '{name}' needs at least {MIN_ANIMATED} moving or appearing elements")
         views[name] = elements
     if "demo" not in views or len(views) < 2:
         raise PlanError("the plan needs a 'demo' view and at least one more view")
-    return {"views": views}
+    clean = {"views": views}
+    if stage_h != STAGE_H:
+        clean["stage_h"] = stage_h
+    return clean
 
 
 def view_for(scene):
@@ -2276,6 +2345,96 @@ def _ease(x):
     return 3 * x * x - 2 * x ** 3
 
 
+def _draw_flow(c, e, secs, X, Y, scale, alpha):
+    """Small particles travelling along a path again and again (water, minerals, light, heat...)."""
+    pts = e["points"]
+    lengths = [math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:])]
+    total = sum(lengths) or 1.0
+    radius = e["r"] * scale
+    for i in range(e["n"]):
+        u = (secs * e["speed"] / 4.0 + i / e["n"]) % 1.0
+        target, k = u * total, 0
+        while k < len(lengths) - 1 and target > lengths[k]:
+            target -= lengths[k]
+            k += 1
+        f = target / lengths[k] if lengths[k] else 0.0
+        a, b = pts[k], pts[k + 1]
+        px, py = a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f
+        fade = min(1.0, u / 0.08, (1.0 - u) / 0.08)
+        c.circle((X(px), Y(py)), radius, fill=e["color"], alpha=alpha * max(0.0, fade))
+
+
+def _draw_swarm(c, e, secs, index, X, Y, scale, alpha):
+    """Dots jiggling about inside a box (molecules in a liquid)."""
+    rng = random.Random(index * 7919 + e["n"])
+    radius = e["r"] * scale
+    for _ in range(e["n"]):
+        u, v = rng.random(), rng.random()
+        pa, pb, fa, fb = rng.uniform(0, 6.28), rng.uniform(0, 6.28), rng.uniform(1.5, 3.5), rng.uniform(1.5, 3.5)
+        wobble = 0.045 * e["speed"]
+        uu = min(1.0, max(0.0, u + wobble * math.sin(secs * fa + pa)))
+        vv = min(1.0, max(0.0, v + wobble * math.sin(secs * fb + pb)))
+        px, py = e["x"] - e["w"] / 2 + uu * e["w"], e["y"] - e["h"] / 2 + vv * e["h"]
+        c.circle((X(px), Y(py)), radius, fill=e["color"], alpha=alpha)
+
+
+def _bead(c, shape, cx, cy, r, color, angle, alpha):
+    """One particle: a water molecule (a big oxygen with two small hydrogens) or a plain dot (a mineral, an ion)."""
+    if shape == "dot":
+        c.circle((cx, cy), r, fill=color, alpha=alpha)
+        return
+    for sign in (-1, 1):                      # the two hydrogens sit about 104.5 degrees apart
+        a = angle + sign * math.radians(52.25)
+        c.circle((cx + math.cos(a) * r * 1.25, cy + math.sin(a) * r * 1.25), r * 0.55, fill="text", alpha=alpha)
+    c.circle((cx, cy), r, fill=color, alpha=alpha)
+
+
+def _draw_molecules(c, e, secs, index, p, X, Y, scale, alpha):
+    """Many particles streaming through a box in one direction: water going up a tube, minerals entering a root."""
+    rng = random.Random(index * 104729 + e["n"])
+    top, bottom = e["y"] - e["h"] / 2 - e["grow"] * p, e["y"] + e["h"] / 2
+    left, height, width = e["x"] - e["w"] / 2, bottom - top, e["w"]
+    for _ in range(e["n"]):
+        u, v, ph, spin = rng.random(), rng.random(), rng.uniform(0, 6.28), rng.uniform(-1.2, 1.2)
+        t = (v + secs * e["speed"] / 5.0) % 1.0
+        wob = 0.7 * math.sin(secs * 3.0 + ph)
+        if e["drift"] == "up":
+            px, py = left + u * width + wob, bottom - t * height
+        elif e["drift"] == "down":
+            px, py = left + u * width + wob, top + t * height
+        elif e["drift"] == "right":
+            px, py = left + t * width, top + u * height + wob
+        elif e["drift"] == "left":
+            px, py = left + (1 - t) * width, top + u * height + wob
+        else:
+            px, py = left + u * width + wob, top + v * height + 0.7 * math.cos(secs * 2.6 + ph)
+        fade = 1.0 if e["drift"] == "none" else max(0.0, min(1.0, t / 0.08, (1.0 - t) / 0.08))
+        _bead(c, e["shape"], X(px), Y(py), e["r"] * scale, e["color"], ph + secs * spin, alpha * fade)
+
+
+def _draw_chain(c, e, secs, X, Y, scale, alpha):
+    """Particles holding hands (a line between neighbours) and travelling along a path: water sticking together as it climbs."""
+    pts = e["points"]
+    lengths = [math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:])]
+    total = sum(lengths) or 1.0
+    spots = []
+    for i in range(e["n"]):
+        u = (secs * e["speed"] / 6.0 + i / e["n"]) % 1.0
+        target, k = u * total, 0
+        while k < len(lengths) - 1 and target > lengths[k]:
+            target -= lengths[k]
+            k += 1
+        f = target / lengths[k] if lengths[k] else 0.0
+        a, b = pts[k], pts[k + 1]
+        spots.append((u, a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f))
+    spots.sort()
+    for (u1, x1, y1), (u2, x2, y2) in zip(spots, spots[1:]):
+        c.line((X(x1), Y(y1)), (X(x2), Y(y2)), "text", 3, alpha * 0.7)
+    for u, px, py in spots:
+        fade = max(0.0, min(1.0, u / 0.06, (1.0 - u) / 0.06))
+        _bead(c, e["shape"], X(px), Y(py), e["r"] * scale, e["color"], secs * 0.8 + u * 6.28, alpha * fade)
+
+
 def draw(c, t, scene, plan, box):
     """Draw the right view of the plan for this scene inside `box`. Returns False if it could not."""
     try:
@@ -2285,13 +2444,14 @@ def draw(c, t, scene, plan, box):
     pass
     elements = clean["views"].get(view_for(scene)) or clean["views"]["demo"]
     x0, y0, x1, y1 = box
-    scale = min((x1 - x0) / STAGE_W, (y1 - y0) / STAGE_H)
+    stage_h = clean.get("stage_h", STAGE_H)
+    scale = min((x1 - x0) / STAGE_W, (y1 - y0) / stage_h)
     if scale * STAGE_W < c.px(300):
         return False
-    ox, oy = x0 + ((x1 - x0) - STAGE_W * scale) / 2, y0 + ((y1 - y0) - STAGE_H * scale) / 2
+    ox, oy = x0 + ((x1 - x0) - STAGE_W * scale) / 2, y0 + ((y1 - y0) - stage_h * scale) / 2
     secs = t * scene.get("duration_seconds", 5)
     base = appear(t, 0.0, 0.12)
-    c.rect((ox, oy, ox + STAGE_W * scale, oy + STAGE_H * scale), fill="panel", radius=26, alpha=base)
+    c.rect((ox, oy, ox + STAGE_W * scale, oy + stage_h * scale), fill="panel", radius=26, alpha=base)
 
     def X(v):
         return ox + v * scale
@@ -2310,6 +2470,23 @@ def draw(c, t, scene, plan, box):
         if e["bob"]:
             dy += e["bob"] * math.sin(secs * 5.0 + index)
         kind = e["type"]
+        if kind == "flow":
+            _draw_flow(c, e, secs, X, Y, scale, alpha)
+            continue
+        if kind == "swarm":
+            _draw_swarm(c, e, secs, index, X, Y, scale, alpha)
+            continue
+        if kind == "molecules":
+            _draw_molecules(c, e, secs, index, p, X, Y, scale, alpha)
+            continue
+        if kind == "chain":
+            _draw_chain(c, e, secs, X, Y, scale, alpha)
+            continue
+        if kind == "rise":
+            grow = e["grow"] * p
+            top, bottom = e["y"] - e["h"] / 2 - grow, e["y"] + e["h"] / 2
+            c.rect((X(e["x"] - e["w"] / 2), Y(top), X(e["x"] + e["w"] / 2), Y(bottom)), fill=e["color"], alpha=alpha, sticker=False)
+            continue
         if kind in ("rect", "ellipse"):
             half_w, half_h = e["w"] / 2, e["h"] / 2
             shape = (X(e["x"] + dx - half_w), Y(e["y"] + dy - half_h), X(e["x"] + dx + half_w), Y(e["y"] + dy + half_h))
@@ -2321,6 +2498,9 @@ def draw(c, t, scene, plan, box):
             c.polygon([(X(px + dx), Y(py + dy)) for px, py in e["points"]], fill=e["color"], alpha=alpha)
         elif kind in ("line", "arrow"):
             start, end = (X(e["x"] + dx), Y(e["y"] + dy)), (X(e["x2"] + dx), Y(e["y2"] + dy))
+            if kind == "arrow" and e.get("draw"):
+                grown = max(p, 0.04)
+                end = (start[0] + (end[0] - start[0]) * grown, start[1] + (end[1] - start[1]) * grown)
             (c.arrow if kind == "arrow" else c.line)(start, end, e["color"], 6, alpha)
         else:
             c.label((X(e["x"] + dx), Y(e["y"] + dy)), e["text"], e["size"] * scale / c.u, e["color"],

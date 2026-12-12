@@ -231,13 +231,31 @@ def select_next_topic(root, require_approval=False):
     produced = {p.get("topic_id") for p in
                 _load(Path(root) / "records" / "production_history.json").get("productions", [])}
     approved = set(_load(Path(root) / "topics" / "approved_topics.json").get("approved_topic_ids", []))
+    candidates = []
     for entry in queue:
         if entry.get("status") != "queued" or entry.get("id") in produced:
             continue
         if require_approval and entry.get("id") not in approved:
             continue
-        return entry
-    return None
+        candidates.append(entry)
+    if len(candidates) < 2:
+        return candidates[0] if candidates else None
+    # Alternate the subjects: take the topic whose category was made longest ago (never made counts as longest ago).
+    last_made = _last_made_by_category(root, queue)
+    best = min(range(len(candidates)), key=lambda i: (last_made.get(candidates[i].get("category", ""), -1), i))
+    return candidates[best]
+
+
+def _last_made_by_category(root, queue):
+    """{category: position of its most recent production}. A bigger number means it was made more recently."""
+    category_of = {entry.get("id"): entry.get("category", "") for entry in queue}
+    history = _load(Path(root) / "records" / "production_history.json").get("productions", [])
+    last = {}
+    for position, made in enumerate(history):
+        category = category_of.get(made.get("topic_id"))
+        if category:
+            last[category] = position
+    return last
 
 
 def set_status(root, topic_id, new_status):
@@ -1034,7 +1052,32 @@ def validate_storyboard(storyboard, script, record, rendering):
 
 
 
-PREFIX = {"physics": "physics", "chemistry": "chem", "biology": "bio", "earth-science": "earth", "astronomy": "astro"}
+PREFIX = {"physics": "physics", "chemistry": "chem", "biology": "bio", "earth-science": "earth", "astronomy": "astro",
+          "technology": "tech", "engineering": "eng", "nature": "nature", "sports": "sport", "agriculture": "agri",
+          "psychology": "psych", "science": "sci"}
+# The channel rotates through these subjects, so no single one takes over. astronomy is "space" on screen.
+CATEGORY_ROTATION = ("biology", "technology", "physics", "engineering", "chemistry", "astronomy", "nature", "sports", "science",
+                     "agriculture", "psychology", "earth-science")
+CATEGORY_HINTS = {
+    "biology": "living things: cells, plants, animals, the human body, how life works",
+    "technology": "how everyday gadgets and systems work: GPS, touchscreens, batteries, microphones, wireless signals, solar panels, LEDs",
+    "physics": "forces, motion, light, sound, heat, electricity and magnets",
+    "engineering": "how things are built to hold, move and last: bridges, arches, gears, levers, dams, bicycles, skyscrapers",
+    "chemistry": "what things are made of and how they change: mixtures, reactions, acids, crystals",
+    "astronomy": "space: the Sun, Moon, planets, stars, orbits, gravity, eclipses",
+    "nature": "wild nature: animals in the wild, forests, rivers, weather, seasons, how ecosystems work",
+    "sports": "the science of sport: spin and swerve of a ball, jumping, sprinting, swimming drag, balance, the physics of throwing and catching",
+    "science": "how science itself works: fair tests, measuring, patterns, probability, maths in everyday life",
+    "agriculture": "farming: soil, seeds, crops, irrigation, compost, pollination, how food grows",
+    "psychology": "how the mind works in everyday life: memory, attention, illusions, habits, learning. Never mental illness, diagnosis, therapy or advice",
+    "earth-science": "rocks, volcanoes, earthquakes, the water cycle, how the land is shaped",
+}
+# the topic bank uses older names; they map onto the channel's categories
+BANK_TO_CATEGORY = {"body": "biology", "computing": "technology", "systems": "technology", "materials": "engineering", "cosmos": "astronomy",
+                    "space": "astronomy", "relativity": "physics", "quantum": "physics", "sound": "physics", "light": "physics",
+                    "weather": "nature", "earth": "earth-science", "mind": "psychology", "maths": "science", "probability": "science",
+                    "history": "science"}
+ROTATE_CATEGORIES = False   # scripts/scout_topic.py switches this on: the scout is told which subject to write about next
 TEMPLATES = ("principle", "chemistry_experiment")
 SUPPORTED_SIMULATIONS = {"free_fall": {"vacuum", "with_air", "air_vs_vacuum", "terminal_speed", "wrong_mass_model"},
                          "gas_release": {"open", "sealed", "sealed_pop", "balance_open", "balance_sealed"}}
@@ -1101,6 +1144,29 @@ def next_id(root, category):
     return f"{prefix}-{max(numbers, default=0) + 1:03d}"
 
 
+def choose_category(root, queue):
+    """The subject to write about next: the one with the fewest topics waiting, and made longest ago."""
+    waiting = {c: 0 for c in CATEGORY_ROTATION}
+    for entry in queue:
+        if entry.get("status") == "queued" and entry.get("category") in waiting:
+            waiting[entry["category"]] += 1
+    last_made = _last_made_by_category(root, queue)
+    return min(CATEGORY_ROTATION, key=lambda c: (waiting[c], last_made.get(c, -1), CATEGORY_ROTATION.index(c)))
+
+
+def bank_seed(root, category, titles):
+    """The first idea in config/topic_bank.json for this category that has not been used yet, or None."""
+    try:
+        bank = json.loads((Path(root) / "config" / "topic_bank.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    used = {norm(t) for t in titles}
+    for idea in bank:
+        if BANK_TO_CATEGORY.get(idea.get("category"), idea.get("category")) == category and norm(idea.get("title", "")) not in used:
+            return idea["title"]
+    return None
+
+
 # ------------------------------------------------------------------ the AI steps
 IDEA_RULES = (
     "Suggest ONE new science topic for short explainer videos for a general audience of all ages (a curious beginner can follow it, an adult still learns something) and that can be "
@@ -1139,12 +1205,24 @@ VERIFY_RULES = (
     "The quote must be copied exactly from the page text and must be at least 8 words. If no page states it, set supported to false.")
 
 
-def suggest_idea(ask, titles):
+def idea_rules(category=None, seed=None):
+    rules = IDEA_RULES.replace("physics|chemistry|biology|earth-science|astronomy", "|".join(PREFIX))
+    if category:
+        rules += (f" The topic MUST belong to the category '{category}', which means: {CATEGORY_HINTS[category]}. "
+                  "Never copy a title that is close to one in `already_used`.")
+    if seed:
+        rules += f" Base the topic on this idea (you may sharpen the title): '{seed}'."
+    return rules
+
+
+def suggest_idea(ask, titles, category=None, seed=None):
     reply = ask([{"role": "system", "content": "You plan a science education channel. Reply with JSON only."},
-                 {"role": "user", "content": json.dumps({"already_used": titles, "task": IDEA_RULES}, ensure_ascii=False)}])
+                 {"role": "user", "content": json.dumps({"already_used": titles, "task": idea_rules(category, seed)}, ensure_ascii=False)}])
     idea = _json_from(reply)
     if idea.get("category") not in PREFIX or idea.get("template") not in TEMPLATES:
         raise ScoutError("the idea used an unknown category or template")
+    if category and idea.get("category") != category:
+        raise ScoutError(f"the idea was not in the requested category '{category}'")
     if idea.get("template") == "chemistry_experiment" and idea.get("category") != "chemistry":
         raise ScoutError("only chemistry topics may use the chemistry template")
     urls = [u for u in idea.get("source_urls", []) if isinstance(u, str) and u.startswith("https://")]
@@ -1459,7 +1537,8 @@ def scout(root, ask, fetch, rendering, today=None, tries=2, log=None, search=Non
     for attempt in range(1, tries + 1):
         idea_title = "?"
         try:
-            idea = suggest_idea(ask, titles)
+            wanted = choose_category(root, queue) if ROTATE_CATEGORIES else None
+            idea = suggest_idea(ask, titles, wanted, bank_seed(root, wanted, titles) if wanted else None)
             idea_title = idea["title"]
             pages = download(fetch, idea["source_urls"], search=search, query=idea["title"])
             new_id = next_id(root, idea["category"])

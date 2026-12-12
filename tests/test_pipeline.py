@@ -1081,3 +1081,62 @@ def test_molecules_are_drawn_and_move_between_frames():
         assert c.img.tobytes() != base.tobytes(), "nothing was drawn"
         shots.append(c.img.tobytes())
     assert shots[0] != shots[1], "the particles did not move"
+
+
+# ---- subjects take turns (no single subject takes over the channel)
+def _channel(tmp_path, queue, made=()):
+    for name in ("topics", "records", "config"):
+        (tmp_path / name).mkdir(parents=True, exist_ok=True)
+    (tmp_path / "topics" / "topic_queue.json").write_text(json.dumps({"topics": queue}))
+    (tmp_path / "topics" / "approved_topics.json").write_text(json.dumps({"approved_topic_ids": []}))
+    (tmp_path / "records" / "production_history.json").write_text(json.dumps({"productions": [{"topic_id": t} for t in made]}))
+    return str(tmp_path)
+
+
+def _entry(topic_id, category, status="queued"):
+    return {"id": topic_id, "title": topic_id, "category": category, "template": "principle", "status": status}
+
+
+def test_the_next_topic_comes_from_the_subject_made_longest_ago(tmp_path):
+    from content import topic_manager as tm
+    queue = [_entry("bio-1", "biology", "published"), _entry("sport-1", "sports", "published"), _entry("bio-2", "biology"),
+             _entry("sport-2", "sports"), _entry("agri-1", "agriculture")]
+    root = _channel(tmp_path, queue, made=["sport-1", "bio-1"])
+    assert tm.select_next_topic(root)["id"] == "agri-1"          # never made at all comes first
+    queue.pop()
+    root = _channel(tmp_path / "again", queue, made=["sport-1", "bio-1"])
+    assert tm.select_next_topic(root)["id"] == "sport-2"         # sports was made before biology
+
+
+def test_the_scout_is_told_to_write_about_the_least_used_subject(tmp_path):
+    from content import core
+    queue = [_entry(f"x-{i}", c) for i, c in enumerate(core.CATEGORY_ROTATION) if c not in ("agriculture", "psychology")]
+    queue += [_entry("agri-9", "agriculture"), _entry("agri-8", "agriculture")]
+    root = _channel(tmp_path, queue)
+    assert core.choose_category(root, queue) == "psychology"     # nothing waiting; first in the rotation among the empty ones
+
+
+def test_a_requested_subject_is_enforced_and_written_into_the_request():
+    from content import core
+    seen = {}
+
+    def ask(messages):
+        seen["task"] = messages[-1]["content"]
+        return json.dumps({"title": "Why a curveball curves", "central_question": "Why?", "category": "physics", "template": "principle",
+                           "source_urls": ["https://www.nasa.gov/a", "https://www.noaa.gov/b"]})
+    with pytest.raises(core.ScoutError):
+        core.suggest_idea(ask, [], "sports", "Why a curveball curves")
+    assert "'sports'" in seen["task"] and "Why a curveball curves" in seen["task"]
+    assert core.suggest_idea(ask, [], None)["category"] == "physics"
+
+
+def test_every_subject_has_an_id_prefix_a_hint_and_bank_ideas_are_mapped(tmp_path):
+    from content import core
+    assert set(core.CATEGORY_ROTATION) == set(core.PREFIX) == set(core.CATEGORY_HINTS)
+    bank = json.loads((Path(__file__).resolve().parents[1] / "config" / "topic_bank.json").read_text())
+    for idea in bank:
+        assert core.BANK_TO_CATEGORY.get(idea["category"], idea["category"]) in core.PREFIX, idea
+    root = _channel(tmp_path, [])
+    (tmp_path / "config" / "topic_bank.json").write_text(json.dumps([{"title": "How GPS works", "category": "computing", "format": "short", "experiment": False}]))
+    assert core.bank_seed(root, "technology", []) == "How GPS works"
+    assert core.bank_seed(root, "technology", ["how gps works"]) is None

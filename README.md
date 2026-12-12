@@ -4,7 +4,7 @@ Automated science-video production and publishing. Everything runs in GitHub Act
 
 ## How it works
 
-1. **Topics.** `topics/topic_queue.json` is the waiting list; each topic has a record in `topics/records/`. When the queue runs low, the topic scout (`scripts/scout_topic.py`) writes new records, using `config/topic_bank.json` for ideas.
+1. **Topics.** `topics/topic_queue.json` is the waiting list; each topic has a record in `topics/records/`. When the queue runs low, the topic scout (`scripts/scout_topic.py`) writes new records. The channel takes turns between subjects (biology, technology, physics, engineering, chemistry, space, nature, sports, science, agriculture, psychology, earth science): the scout is told which subject has the fewest topics waiting and was made longest ago, it starts from an unused idea in `config/topic_bank.json` for that subject, and production always picks the waiting topic whose subject was made longest ago.
 2. **Script and pictures.** `content/core.py` writes the script and storyboard (with an optional free AI writer, and a template writer as a backup). `animation/` draws the scenes.
 3. **Voice.** `audio/audio_core.py` narrates with Kokoro-82M (the `deep_american` radio-presenter profile) and mixes quiet music. There is no robotic fallback voice: if Kokoro is not available the video is made with subtitles only and is never published.
 4. **Finished video.** `scripts/produce_video.py` joins the scenes, burns in subtitles, and writes the thumbnail and description (real sources go in the description, never inside the video).

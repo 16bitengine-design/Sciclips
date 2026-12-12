@@ -289,6 +289,7 @@ def main():
     root = Path('.')
     rendering = json.loads((root / 'config' / 'config.json').read_text(encoding='utf-8'))['rendering']
     topic_scout.REQUIRE_PICTURES = True    # automatic topics must come with their own picture plan
+    topic_scout.ROTATE_CATEGORIES = True   # the scout is told which subject to write about, so no subject takes over
     from scripts import sync_queue          # records written by hand count too: queue them before counting
     synced = sync_queue.sync(root)
     print(queue_summary(root))

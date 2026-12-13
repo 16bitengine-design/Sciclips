@@ -1,0 +1,679 @@
+{
+  "id": "nature-001",
+  "title": "Why do leaves change colour in autumn?",
+  "category": "nature",
+  "subject_area": "trees and the seasons",
+  "difficulty_level": "introductory",
+  "target_audience": [
+    "general public",
+    "primary school",
+    "secondary school"
+  ],
+  "central_question": "Why do green leaves turn yellow, orange and red?",
+  "template": "principle",
+  "principle_statement": "Leaves turn colour in autumn because the tree stops making the green colour as nights grow longer, so the yellow and orange colours that were hiding under the green show through, and some leaves make new red colours.",
+  "domain_of_validity": "Trees that lose their leaves in autumn.",
+  "scientific_explanation": {
+    "level_1": "A leaf is green because of a green colour inside it called chlorophyll. All summer the tree keeps making new green. In autumn the nights get longer and the tree stops making it. The green fades away, and the yellow and orange that were hiding underneath show up.",
+    "level_2": "The green colour lets a leaf turn sunlight into food. The yellow and orange colours are in the leaf all summer too, but the strong green hides them. When the nights get longer the leaf makes less green, and the old green breaks down. Then the hidden colours appear. Some leaves also make new red colours in autumn.",
+    "level_3": "The colours depend on the tree. Oaks turn red and brown, and aspens turn golden yellow. Weather changes the show too. Warm sunny days make lots of sugar in the leaves, and cool nights keep it there, which makes the reds brighter."
+  },
+  "supporting_evidence": [
+    "Many leaves begin to turn before the first frost.",
+    "Different trees turn different colours."
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Science of Fall Colors",
+      "publisher": "USDA Forest Service",
+      "url": "https://www.fs.usda.gov/visit/fall-colors/science-of-fall-colors?lv=true",
+      "date_published": null,
+      "date_updated": null,
+      "date_accessed": "2026-12-14",
+      "kind": "agency_web_page"
+    },
+    {
+      "id": "s2",
+      "title": "The Joy and Science of Fall Colors",
+      "publisher": "USDA Forest Service",
+      "url": "https://www.fs.usda.gov/visit/fall-colors/joy-and-science",
+      "date_published": null,
+      "date_updated": null,
+      "date_accessed": "2026-12-14",
+      "kind": "agency_web_page"
+    },
+    {
+      "id": "s3",
+      "title": "Why leaves change color",
+      "publisher": "Purdue University Extension",
+      "url": "https://www.purdue.edu/fnr/extension/?p=11446",
+      "date_published": null,
+      "date_updated": null,
+      "date_accessed": "2026-12-14",
+      "kind": "education_resource"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "kind": "established_fact",
+      "text": "As the nights grow longer, chlorophyll production in leaves slows down and the chlorophyll is eventually destroyed, so the carotenoids and anthocyanin that were already in the leaf are unmasked and show their colors.",
+      "source_ids": [
+        "s1",
+        "s2"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c2",
+      "kind": "established_fact",
+      "text": "Both chlorophyll and carotenoids are present in leaf cells throughout the growing season, and most anthocyanins are produced in the autumn in response to bright light and excess plant sugars.",
+      "source_ids": [
+        "s1"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c3",
+      "kind": "established_fact",
+      "text": "Certain colors are characteristic of particular species: oaks turn red, brown or russet, and aspen and yellow-poplar turn golden yellow.",
+      "source_ids": [
+        "s1"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c4",
+      "kind": "established_fact",
+      "text": "A succession of warm sunny days and cool crisp nights can create a strong fall color display, because the cool temperatures prevent sugars from moving out of the leaf.",
+      "source_ids": [
+        "s3"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c5",
+      "kind": "mathematical_model",
+      "text": "The amount of green in a leaf falls when it is broken down faster than the tree makes it.",
+      "source_ids": [],
+      "equation_ids": [
+        "e1"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "e1",
+      "name": "How the green changes",
+      "latex": "change in green = green made per day - green broken down per day",
+      "dimension_check": {
+        "lhs": "kg s^-1",
+        "rhs": "kg s^-1"
+      }
+    }
+  ],
+  "variables": [
+    {
+      "symbol": "change in green",
+      "name": "how fast the leaf's green is changing",
+      "unit": "kg s^-1"
+    },
+    {
+      "symbol": "green made per day",
+      "name": "rate the tree makes green",
+      "unit": "kg s^-1"
+    },
+    {
+      "symbol": "green broken down per day",
+      "name": "rate the green breaks down",
+      "unit": "kg s^-1"
+    }
+  ],
+  "assumptions": [
+    "The leaf has yellow and orange colours all year.",
+    "The change follows the length of the night.",
+    "Real trees vary in how much of each colour they have."
+  ],
+  "practical_applications": [
+    "Planning a trip to see autumn colours.",
+    "Knowing why some years are brighter than others.",
+    "Understanding how trees prepare for winter."
+  ],
+  "misconceptions": [
+    {
+      "statement": "Frost paints the leaves.",
+      "correction": "Many leaves begin to change before the first frost. Longer nights are the main signal."
+    },
+    {
+      "statement": "The yellow colour is new in autumn.",
+      "correction": "The yellow and orange colours are in the leaf all summer. The green simply hides them."
+    }
+  ],
+  "what_if_scenarios": [
+    {
+      "title": "What if the tree kept making green all autumn?",
+      "summary": "The leaves would stay green.",
+      "correct": "Expect the hidden yellow and orange to stay hidden.",
+      "overlooked": "Assuming colours are made fresh in autumn.",
+      "what_changes": "The leaf keeps replacing its green.",
+      "consequences": "The strong green keeps covering the yellow and orange, so they never show.",
+      "why": "The colours show only when the green is gone.",
+      "prevention": "Watch for the nights growing longer, not just the weather.",
+      "claim_ids": [
+        "c1"
+      ]
+    },
+    {
+      "title": "What if autumn days were warm and sunny with cool nights?",
+      "summary": "The reds would be brighter.",
+      "correct": "Expect a stronger red display.",
+      "overlooked": "Assuming weather does not change the colours.",
+      "what_changes": "Days are warm and sunny, and nights are cool.",
+      "consequences": "The leaf makes lots of sugar by day and keeps it at night, which helps the red colours form.",
+      "why": "Cool temperatures stop sugar leaving the leaf.",
+      "prevention": "Look for the best colours after sunny days and cool nights.",
+      "claim_ids": [
+        "c2",
+        "c4"
+      ]
+    }
+  ],
+  "safety_considerations": {
+    "risk_level": "low",
+    "hazards": [
+      "Climbing trees",
+      "Slippery wet leaves"
+    ],
+    "safety_equipment": [
+      "Stay on paths",
+      "Have an adult with you in the woods"
+    ],
+    "supervision_required": true
+  },
+  "short_video_potential": {
+    "suitable": true,
+    "angle": "The tree stops making green, and the colours that were hiding show through."
+  },
+  "long_video_potential": {
+    "suitable": true,
+    "angle": "Chlorophyll, hidden colours, night length and the weather that makes reds bright."
+  },
+  "production_status": "queued",
+  "scene_plan": {
+    "views": {
+      "intro": {
+        "elements": [
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 76,
+            "w": 8,
+            "h": 50,
+            "color": "muted"
+          },
+          {
+            "type": "ellipse",
+            "x": 80,
+            "y": 40,
+            "w": 96,
+            "h": 60,
+            "color": "good",
+            "alpha": 0.7,
+            "bob": 0.4
+          },
+          {
+            "type": "ellipse",
+            "x": 60,
+            "y": 36,
+            "w": 40,
+            "h": 26,
+            "color": "good",
+            "alpha": 0.6
+          },
+          {
+            "type": "ellipse",
+            "x": 104,
+            "y": 34,
+            "w": 44,
+            "h": 28,
+            "color": "good",
+            "alpha": 0.6
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 8,
+            "text": "Why leaves change colour",
+            "size": 5.5,
+            "color": "text",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 108,
+            "text": "Green in summer...",
+            "size": 5,
+            "color": "good",
+            "appear": 0.4
+          }
+        ]
+      },
+      "demo": {
+        "elements": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                80,
+                18
+              ],
+              [
+                108,
+                34
+              ],
+              [
+                114,
+                62
+              ],
+              [
+                96,
+                86
+              ],
+              [
+                80,
+                92
+              ],
+              [
+                64,
+                86
+              ],
+              [
+                46,
+                62
+              ],
+              [
+                52,
+                34
+              ]
+            ],
+            "color": "good",
+            "alpha": 0.9
+          },
+          {
+            "type": "molecules",
+            "x": 80,
+            "y": 56,
+            "w": 60,
+            "h": 60,
+            "n": 34,
+            "r": 1.2,
+            "color": "good",
+            "shape": "dot",
+            "drift": "down",
+            "speed": 0.6,
+            "grow": 0
+          },
+          {
+            "type": "swarm",
+            "x": 80,
+            "y": 56,
+            "w": 56,
+            "h": 56,
+            "n": 16,
+            "r": 1.1,
+            "color": "warn",
+            "speed": 0.8
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                80,
+                18
+              ],
+              [
+                108,
+                34
+              ],
+              [
+                114,
+                62
+              ],
+              [
+                96,
+                86
+              ],
+              [
+                80,
+                92
+              ],
+              [
+                64,
+                86
+              ],
+              [
+                46,
+                62
+              ],
+              [
+                52,
+                34
+              ]
+            ],
+            "color": "warn",
+            "alpha": 0.55,
+            "appear": 0.45
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 8,
+            "text": "The green fades away",
+            "size": 5.5,
+            "color": "text",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 34,
+            "y": 100,
+            "text": "Yellow was hiding",
+            "size": 4.8,
+            "color": "warn",
+            "appear": 0.5
+          },
+          {
+            "type": "text",
+            "x": 130,
+            "y": 100,
+            "text": "under the green",
+            "size": 4.8,
+            "color": "warn",
+            "appear": 0.5
+          }
+        ]
+      },
+      "problem": {
+        "elements": [
+          {
+            "type": "rise",
+            "x": 30,
+            "y": 88,
+            "w": 14,
+            "h": 6,
+            "grow": 50,
+            "color": "violet",
+            "appear": 0.1
+          },
+          {
+            "type": "rise",
+            "x": 80,
+            "y": 88,
+            "w": 14,
+            "h": 6,
+            "grow": 38,
+            "color": "violet"
+          },
+          {
+            "type": "rise",
+            "x": 130,
+            "y": 88,
+            "w": 14,
+            "h": 6,
+            "grow": 22,
+            "color": "violet"
+          },
+          {
+            "type": "line",
+            "x": 10,
+            "y": 90,
+            "x2": 150,
+            "y2": 90,
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 30,
+            "y": 24,
+            "text": "Autumn",
+            "size": 4.8,
+            "color": "violet",
+            "appear": 0.3
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 38,
+            "text": "Summer",
+            "size": 4.8,
+            "color": "muted",
+            "appear": 0.3
+          },
+          {
+            "type": "text",
+            "x": 130,
+            "y": 50,
+            "text": "Early summer",
+            "size": 4.2,
+            "color": "muted",
+            "appear": 0.3
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 8,
+            "text": "Longer nights = signal",
+            "size": 5,
+            "color": "text",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 102,
+            "text": "Night length",
+            "size": 4.8,
+            "color": "text",
+            "appear": 0.4
+          }
+        ]
+      },
+      "result": {
+        "elements": [
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 76,
+            "w": 8,
+            "h": 50,
+            "color": "muted"
+          },
+          {
+            "type": "ellipse",
+            "x": 54,
+            "y": 38,
+            "w": 44,
+            "h": 30,
+            "color": "bad",
+            "alpha": 0.85,
+            "bob": 0.4
+          },
+          {
+            "type": "ellipse",
+            "x": 100,
+            "y": 34,
+            "w": 46,
+            "h": 32,
+            "color": "warn",
+            "alpha": 0.85,
+            "bob": 0.5
+          },
+          {
+            "type": "ellipse",
+            "x": 80,
+            "y": 54,
+            "w": 50,
+            "h": 28,
+            "color": "good",
+            "alpha": 0.6
+          },
+          {
+            "type": "ellipse",
+            "x": 66,
+            "y": 20,
+            "w": 30,
+            "h": 18,
+            "color": "warn",
+            "alpha": 0.8
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 8,
+            "text": "Hidden colours show",
+            "size": 5.5,
+            "color": "text",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 108,
+            "text": "Oaks red, aspens gold",
+            "size": 5,
+            "color": "text",
+            "appear": 0.5
+          }
+        ]
+      },
+      "explain": {
+        "elements": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                80,
+                18
+              ],
+              [
+                108,
+                34
+              ],
+              [
+                114,
+                62
+              ],
+              [
+                96,
+                86
+              ],
+              [
+                80,
+                92
+              ],
+              [
+                64,
+                86
+              ],
+              [
+                46,
+                62
+              ],
+              [
+                52,
+                34
+              ]
+            ],
+            "color": "warn",
+            "alpha": 0.35
+          },
+          {
+            "type": "molecules",
+            "x": 80,
+            "y": 56,
+            "w": 70,
+            "h": 70,
+            "n": 22,
+            "r": 1.4,
+            "color": "warn",
+            "shape": "dot",
+            "drift": "down",
+            "speed": 0.9,
+            "grow": 0
+          },
+          {
+            "type": "molecules",
+            "x": 20,
+            "y": 30,
+            "w": 14,
+            "h": 24,
+            "n": 7,
+            "r": 1.2,
+            "color": "warn",
+            "shape": "dot",
+            "drift": "right",
+            "speed": 1.2,
+            "grow": 0
+          },
+          {
+            "type": "ellipse",
+            "x": 20,
+            "y": 14,
+            "w": 12,
+            "h": 12,
+            "color": "warn",
+            "bob": 0.8
+          },
+          {
+            "type": "text",
+            "x": 26,
+            "y": 40,
+            "text": "Sunny day:",
+            "size": 4.6,
+            "color": "warn",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 26,
+            "y": 47,
+            "text": "sugar made",
+            "size": 4.6,
+            "color": "warn",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 130,
+            "y": 30,
+            "text": "Cool night:",
+            "size": 4.6,
+            "color": "blue",
+            "appear": 0.5
+          },
+          {
+            "type": "text",
+            "x": 130,
+            "y": 37,
+            "text": "sugar stays",
+            "size": 4.6,
+            "color": "blue",
+            "appear": 0.5
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 106,
+            "text": "More sugar, brighter red",
+            "size": 5,
+            "color": "bad",
+            "appear": 0.6
+          }
+        ]
+      }
+    },
+    "stage_h": 120
+  }
+}

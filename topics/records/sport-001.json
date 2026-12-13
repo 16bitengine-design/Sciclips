@@ -1,0 +1,821 @@
+{
+  "id": "sport-001",
+  "title": "Why a curveball curves",
+  "category": "sports",
+  "subject_area": "the science of throwing",
+  "difficulty_level": "introductory",
+  "target_audience": [
+    "general public",
+    "primary school",
+    "secondary school"
+  ],
+  "central_question": "How can a spinning ball bend its path in the air?",
+  "template": "principle",
+  "principle_statement": "A spinning ball drags air around with it, so air moves faster past one side and slower past the other; the faster side has less pressure, and the ball is pushed toward it.",
+  "domain_of_validity": "Spinning balls such as baseballs, tennis balls and footballs moving through air.",
+  "scientific_explanation": {
+    "level_1": "When a pitcher throws a curveball, the ball spins. The spinning ball drags the air around with it. On one side the air moves faster, and on the other side it moves slower. The slow air pushes harder than the fast air, so the ball is shoved sideways into a curve.",
+    "level_2": "The spin makes the air move faster past one side of the ball and slower past the other. Fast air pushes less, and slow air pushes more. The difference pushes the ball toward the fast side. This is called the Magnus effect. A pitcher throws a curveball with a spin that makes the push bend the path.",
+    "level_3": "The sideways push is small compared with the weight of the ball, so it never lifts the ball up. But all the way to home plate it is enough to bend the path. A tiny bit of rubbing between the ball and the air next to it starts it all. A faster spin and a faster throw make a bigger push, and the same thing bends a kicked football."
+  },
+  "supporting_evidence": [
+    "A curveball bends away from the straight line the pitcher aimed along.",
+    "A ball thrown with no spin flies much straighter."
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Pressure and The Curveball",
+      "publisher": "NASA Glenn Research Center",
+      "url": "https://www.grc.nasa.gov/WWW/K-12/FoilSim/Manual/fsim000x.htm",
+      "date_published": null,
+      "date_updated": null,
+      "date_accessed": "2026-12-14",
+      "kind": "agency_web_page"
+    },
+    {
+      "id": "s2",
+      "title": "Lift of a Baseball",
+      "publisher": "NASA Beginner's Guide to Aeronautics",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/lift-of-a-baseball/",
+      "date_published": null,
+      "date_updated": null,
+      "date_accessed": "2026-12-14",
+      "kind": "agency_web_page"
+    },
+    {
+      "id": "s3",
+      "title": "Baseball curves and wind tunnel tests",
+      "publisher": "National Institute of Standards and Technology",
+      "url": "https://www.nist.gov/node/1092981",
+      "date_published": null,
+      "date_updated": null,
+      "date_accessed": "2026-12-14",
+      "kind": "agency_web_page"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "kind": "established_fact",
+      "text": "When a ball spins, the slower moving air on one side has more pressure than the faster moving air on the other side, and the difference in pressure pushes the ball into a curved path.",
+      "source_ids": [
+        "s1"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c2",
+      "kind": "established_fact",
+      "text": "On the side of a spinning ball where the air speed is increased the air pressure is reduced, and the ball is pushed toward that side; this is known as the Magnus effect.",
+      "source_ids": [
+        "s3"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c3",
+      "kind": "established_fact",
+      "text": "The lift force of a spinning baseball is the origin of the curve ball, and this force is too small to overcome the weight of the ball.",
+      "source_ids": [
+        "s2"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c4",
+      "kind": "established_fact",
+      "text": "The reason the spinning ball pushes the air differently has to do with the little bit of friction between the surface of the ball and the air next to it.",
+      "source_ids": [
+        "s1"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c5",
+      "kind": "mathematical_model",
+      "text": "The ideal push on a smooth spinning ball grows with its spin, its speed and the density of the air.",
+      "source_ids": [],
+      "equation_ids": [
+        "e1"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "e1",
+      "name": "Ideal push on a spinning ball",
+      "latex": "push = 4/3 * 4 * pi^2 * radius^3 * spin * air density * speed",
+      "dimension_check": {
+        "lhs": "N",
+        "rhs": "m^3 s^-1 kg m^-3 m s^-1"
+      }
+    }
+  ],
+  "variables": [
+    {
+      "symbol": "push",
+      "name": "sideways push on the ball",
+      "unit": "N"
+    },
+    {
+      "symbol": "radius",
+      "name": "radius of the ball",
+      "unit": "m"
+    },
+    {
+      "symbol": "spin",
+      "name": "turns per second",
+      "unit": "s^-1"
+    },
+    {
+      "symbol": "air density",
+      "name": "mass of air in each cubic metre",
+      "unit": "kg m^-3"
+    },
+    {
+      "symbol": "speed",
+      "name": "speed of the ball",
+      "unit": "m s^-1"
+    }
+  ],
+  "assumptions": [
+    "The ball is smooth and round.",
+    "The air is calm.",
+    "The real flow around a baseball is more complicated than the ideal model."
+  ],
+  "practical_applications": [
+    "Pitchers, footballers and tennis players bending the ball on purpose.",
+    "Understanding why a golf ball slices.",
+    "Designing balls that fly the way players want."
+  ],
+  "misconceptions": [
+    {
+      "statement": "The pitcher steers the ball in the air.",
+      "correction": "Nothing steers it after it leaves the hand. The spin and the air do the work."
+    },
+    {
+      "statement": "A curveball curves because the ball is lopsided.",
+      "correction": "A round ball curves because its spin makes the air move faster on one side."
+    }
+  ],
+  "what_if_scenarios": [
+    {
+      "title": "What if the ball did not spin?",
+      "summary": "It would fly much straighter.",
+      "correct": "Expect almost no sideways push.",
+      "overlooked": "Assuming any thrown ball curves.",
+      "what_changes": "A pitcher throws the ball with no spin.",
+      "consequences": "Without spin the air moves at the same speed on both sides, so nothing pushes the ball sideways.",
+      "why": "The sideways push comes from the spin.",
+      "prevention": "Add spin if you want the ball to bend.",
+      "claim_ids": [
+        "c1"
+      ]
+    },
+    {
+      "title": "What if the ball spun faster?",
+      "summary": "It would curve more.",
+      "correct": "Expect a bigger sideways push.",
+      "overlooked": "Assuming spin speed does not matter.",
+      "what_changes": "The pitcher gives the ball a faster spin.",
+      "consequences": "A faster spin makes a bigger difference between the fast air and the slow air, so the push is bigger and the path bends more.",
+      "why": "The push grows with the spin.",
+      "prevention": "Practise a firm wrist snap for more spin.",
+      "claim_ids": [
+        "c1",
+        "c5"
+      ]
+    }
+  ],
+  "safety_considerations": {
+    "risk_level": "low",
+    "hazards": [
+      "Being hit by a thrown ball"
+    ],
+    "safety_equipment": [
+      "Play with soft balls",
+      "Keep clear of the thrower"
+    ],
+    "supervision_required": true
+  },
+  "short_video_potential": {
+    "suitable": true,
+    "angle": "A spinning ball makes air fast on one side and slow on the other, and the push bends its path."
+  },
+  "long_video_potential": {
+    "suitable": true,
+    "angle": "Air flow around a spinning ball, pressure, the size of the push and other sports."
+  },
+  "production_status": "queued",
+  "scene_plan": {
+    "views": {
+      "intro": {
+        "elements": [
+          {
+            "type": "ellipse",
+            "x": 20,
+            "y": 24,
+            "w": 12,
+            "h": 12,
+            "color": "warn",
+            "dx": 0
+          },
+          {
+            "type": "line",
+            "x": 14,
+            "y": 24,
+            "x2": 50,
+            "y2": 27,
+            "color": "accent",
+            "alpha": 0.6
+          },
+          {
+            "type": "line",
+            "x": 50,
+            "y": 27,
+            "x2": 90,
+            "y2": 38,
+            "color": "accent",
+            "alpha": 0.6
+          },
+          {
+            "type": "line",
+            "x": 90,
+            "y": 38,
+            "x2": 124,
+            "y2": 60,
+            "color": "accent",
+            "alpha": 0.6
+          },
+          {
+            "type": "line",
+            "x": 124,
+            "y": 60,
+            "x2": 146,
+            "y2": 86,
+            "color": "accent",
+            "alpha": 0.6
+          },
+          {
+            "type": "line",
+            "x": 14,
+            "y": 24,
+            "x2": 146,
+            "y2": 24,
+            "color": "muted",
+            "alpha": 0.5
+          },
+          {
+            "type": "flow",
+            "points": [
+              [
+                14,
+                24
+              ],
+              [
+                50,
+                27
+              ],
+              [
+                90,
+                38
+              ],
+              [
+                124,
+                60
+              ],
+              [
+                146,
+                86
+              ]
+            ],
+            "n": 1,
+            "r": 3.6,
+            "color": "warn",
+            "speed": 0.5
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                146,
+                92
+              ],
+              [
+                154,
+                92
+              ],
+              [
+                154,
+                98
+              ],
+              [
+                146,
+                98
+              ]
+            ],
+            "color": "text"
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 8,
+            "text": "Why a curveball curves",
+            "size": 5.5,
+            "color": "text",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 40,
+            "y": 64,
+            "text": "Straight path",
+            "size": 4.8,
+            "color": "muted",
+            "appear": 0.5
+          },
+          {
+            "type": "text",
+            "x": 120,
+            "y": 44,
+            "text": "Curved path",
+            "size": 4.8,
+            "color": "accent",
+            "appear": 0.6
+          }
+        ]
+      },
+      "demo": {
+        "elements": [
+          {
+            "type": "molecules",
+            "x": 80,
+            "y": 24,
+            "w": 150,
+            "h": 14,
+            "n": 16,
+            "r": 1.1,
+            "color": "text",
+            "shape": "dot",
+            "drift": "right",
+            "speed": 2.4,
+            "grow": 0
+          },
+          {
+            "type": "molecules",
+            "x": 80,
+            "y": 76,
+            "w": 150,
+            "h": 14,
+            "n": 16,
+            "r": 1.1,
+            "color": "text",
+            "shape": "dot",
+            "drift": "right",
+            "speed": 0.8,
+            "grow": 0
+          },
+          {
+            "type": "ellipse",
+            "x": 80,
+            "y": 50,
+            "w": 28,
+            "h": 28,
+            "color": "warn",
+            "dy": -9,
+            "from": 0.3,
+            "to": 0.9
+          },
+          {
+            "type": "flow",
+            "points": [
+              [
+                91.0,
+                50.0
+              ],
+              [
+                85.5,
+                59.52627944162882
+              ],
+              [
+                74.5,
+                59.52627944162883
+              ],
+              [
+                69.0,
+                50.0
+              ],
+              [
+                74.5,
+                40.47372055837118
+              ],
+              [
+                85.5,
+                40.47372055837118
+              ],
+              [
+                91.0,
+                50.0
+              ]
+            ],
+            "n": 3,
+            "r": 1.4,
+            "color": "bad",
+            "speed": 1.8
+          },
+          {
+            "type": "text",
+            "x": 24,
+            "y": 10,
+            "text": "Fast air",
+            "size": 4.8,
+            "color": "text",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 24,
+            "y": 92,
+            "text": "Slow air",
+            "size": 4.8,
+            "color": "text",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 124,
+            "y": 50,
+            "text": "Ball is pushed",
+            "size": 4.8,
+            "color": "good",
+            "appear": 0.6
+          },
+          {
+            "type": "text",
+            "x": 124,
+            "y": 58,
+            "text": "toward fast air",
+            "size": 4.8,
+            "color": "good",
+            "appear": 0.6
+          }
+        ]
+      },
+      "problem": {
+        "elements": [
+          {
+            "type": "ellipse",
+            "x": 20,
+            "y": 30,
+            "w": 16,
+            "h": 16,
+            "color": "warn",
+            "dx": 100,
+            "dy": -12,
+            "from": 0.15,
+            "to": 0.9
+          },
+          {
+            "type": "flow",
+            "points": [
+              [
+                26.5,
+                30.0
+              ],
+              [
+                23.25,
+                35.62916512459885
+              ],
+              [
+                16.75,
+                35.62916512459885
+              ],
+              [
+                13.5,
+                30.0
+              ],
+              [
+                16.749999999999996,
+                24.37083487540115
+              ],
+              [
+                23.25,
+                24.37083487540115
+              ],
+              [
+                26.5,
+                30.0
+              ]
+            ],
+            "n": 3,
+            "r": 1.4,
+            "color": "bad",
+            "speed": 1.8
+          },
+          {
+            "type": "ellipse",
+            "x": 20,
+            "y": 70,
+            "w": 16,
+            "h": 16,
+            "color": "warn",
+            "dx": 100,
+            "dy": 0,
+            "from": 0.15,
+            "to": 0.9
+          },
+          {
+            "type": "line",
+            "x": 20,
+            "y": 70,
+            "x2": 120,
+            "y2": 70,
+            "color": "muted",
+            "alpha": 0.4
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 10,
+            "text": "Spin makes the curve",
+            "size": 5.5,
+            "color": "text",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 140,
+            "y": 24,
+            "text": "Spin: curves",
+            "size": 4.8,
+            "color": "good",
+            "appear": 0.5
+          },
+          {
+            "type": "text",
+            "x": 140,
+            "y": 84,
+            "text": "No spin: straight",
+            "size": 4.8,
+            "color": "muted",
+            "appear": 0.5
+          }
+        ]
+      },
+      "result": {
+        "elements": [
+          {
+            "type": "line",
+            "x": 14,
+            "y": 24,
+            "x2": 50,
+            "y2": 27,
+            "color": "accent",
+            "alpha": 0.5
+          },
+          {
+            "type": "line",
+            "x": 50,
+            "y": 27,
+            "x2": 90,
+            "y2": 38,
+            "color": "accent",
+            "alpha": 0.5
+          },
+          {
+            "type": "line",
+            "x": 90,
+            "y": 38,
+            "x2": 124,
+            "y2": 60,
+            "color": "accent",
+            "alpha": 0.5
+          },
+          {
+            "type": "line",
+            "x": 124,
+            "y": 60,
+            "x2": 146,
+            "y2": 86,
+            "color": "accent",
+            "alpha": 0.5
+          },
+          {
+            "type": "line",
+            "x": 14,
+            "y": 24,
+            "x2": 146,
+            "y2": 24,
+            "color": "muted",
+            "alpha": 0.6
+          },
+          {
+            "type": "flow",
+            "points": [
+              [
+                14,
+                24
+              ],
+              [
+                50,
+                27
+              ],
+              [
+                90,
+                38
+              ],
+              [
+                124,
+                60
+              ],
+              [
+                146,
+                86
+              ]
+            ],
+            "n": 1,
+            "r": 4.0,
+            "color": "warn",
+            "speed": 0.45
+          },
+          {
+            "type": "flow",
+            "points": [
+              [
+                14,
+                24
+              ],
+              [
+                50,
+                27
+              ],
+              [
+                90,
+                38
+              ],
+              [
+                124,
+                60
+              ],
+              [
+                146,
+                86
+              ]
+            ],
+            "n": 1,
+            "r": 4.0,
+            "color": "warn",
+            "speed": 0.45,
+            "appear": 0.1
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 8,
+            "text": "The air bends its path",
+            "size": 5.5,
+            "color": "text",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 34,
+            "y": 60,
+            "text": "Missed by a lot!",
+            "size": 4.8,
+            "color": "bad",
+            "appear": 0.7
+          }
+        ]
+      },
+      "explain": {
+        "elements": [
+          {
+            "type": "molecules",
+            "x": 80,
+            "y": 24,
+            "w": 150,
+            "h": 16,
+            "n": 5,
+            "r": 1.2,
+            "color": "text",
+            "shape": "dot",
+            "drift": "right",
+            "speed": 2.6,
+            "grow": 0
+          },
+          {
+            "type": "molecules",
+            "x": 80,
+            "y": 76,
+            "w": 150,
+            "h": 16,
+            "n": 28,
+            "r": 1.2,
+            "color": "text",
+            "shape": "dot",
+            "drift": "right",
+            "speed": 0.6,
+            "grow": 0
+          },
+          {
+            "type": "ellipse",
+            "x": 80,
+            "y": 50,
+            "w": 26,
+            "h": 26,
+            "color": "warn"
+          },
+          {
+            "type": "flow",
+            "points": [
+              [
+                90.0,
+                50.0
+              ],
+              [
+                85.0,
+                58.66025403784438
+              ],
+              [
+                75.0,
+                58.66025403784439
+              ],
+              [
+                70.0,
+                50.0
+              ],
+              [
+                75.0,
+                41.33974596215562
+              ],
+              [
+                85.0,
+                41.33974596215562
+              ],
+              [
+                90.0,
+                50.0
+              ]
+            ],
+            "n": 3,
+            "r": 1.4,
+            "color": "bad",
+            "speed": 1.8
+          },
+          {
+            "type": "text",
+            "x": 26,
+            "y": 10,
+            "text": "Few, fast:",
+            "size": 4.6,
+            "color": "text"
+          },
+          {
+            "type": "text",
+            "x": 26,
+            "y": 17,
+            "text": "weak push",
+            "size": 4.6,
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 26,
+            "y": 92,
+            "text": "Crowded, slow:",
+            "size": 4.6,
+            "color": "text"
+          },
+          {
+            "type": "text",
+            "x": 26,
+            "y": 99,
+            "text": "strong push",
+            "size": 4.6,
+            "color": "bad"
+          },
+          {
+            "type": "text",
+            "x": 126,
+            "y": 50,
+            "text": "Ball moves",
+            "size": 4.8,
+            "color": "good",
+            "appear": 0.5
+          },
+          {
+            "type": "text",
+            "x": 126,
+            "y": 58,
+            "text": "up",
+            "size": 4.8,
+            "color": "good",
+            "appear": 0.5
+          }
+        ]
+      }
+    }
+  }
+}

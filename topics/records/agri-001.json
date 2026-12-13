@@ -1,0 +1,1068 @@
+{
+  "id": "agri-001",
+  "title": "Why do farmers rotate their crops?",
+  "category": "agriculture",
+  "subject_area": "soil and crops",
+  "difficulty_level": "introductory",
+  "target_audience": [
+    "general public",
+    "primary school",
+    "secondary school"
+  ],
+  "central_question": "Why not grow the same crop in the same field every year?",
+  "template": "principle",
+  "principle_statement": "Farmers rotate crops, growing a planned sequence of different crops in the same field, because different crops feed the soil differently and hold back different pests, so the soil stays healthy and fewer sprays and fertilisers are needed.",
+  "domain_of_validity": "Fields where more than one crop can be grown, from small gardens to large farms.",
+  "scientific_explanation": {
+    "level_1": "If you grow the same crop in the same field year after year, the soil gets tired and pests move in and settle down. Switching crops gives the soil a rest. Some crops, like beans, even put food back into the soil.",
+    "level_2": "Crop rotation means growing different crops in a planned order on the same land. Different plants use different things in the soil and attract different pests, so switching helps keep both in check. Beans and other plants of the same family add nitrogen to the soil, so the next crop needs less fertiliser. Rotation also helps the soil hold water and stops it washing away.",
+    "level_3": "Crops with shallow roots and deep roots use water and food from different layers of the soil. Weeds and pests depend on particular plants, so changing the crop breaks their life cycles. A good rotation usually means healthier soil, fewer pests, and less money spent on fertiliser and sprays."
+  },
+  "supporting_evidence": [
+    "A corn and soybean rotation can help control insect pests.",
+    "Rotations with beans or hay help the soil and reduce fertiliser and pesticide use."
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Healthy, Productive Soils: Checklist for Growers",
+      "publisher": "USDA Natural Resources Conservation Service",
+      "url": "https://www.nrcs.usda.gov/sites/default/files/2023-07/NRCS-Checklist-for-Growers-Factsheet.pdf",
+      "date_published": null,
+      "date_updated": null,
+      "date_accessed": "2026-12-14",
+      "kind": "agency_web_page"
+    },
+    {
+      "id": "s2",
+      "title": "Conservation Crop Rotation: Effects of NRCS Conservation Practices",
+      "publisher": "USDA Natural Resources Conservation Service",
+      "url": "https://www.nrcs.usda.gov/sites/default/files/2022-09/Conservation_Crop_Rotation_328_CPPE.pdf",
+      "date_published": null,
+      "date_updated": null,
+      "date_accessed": "2026-12-14",
+      "kind": "agency_web_page"
+    },
+    {
+      "id": "s3",
+      "title": "Rotations for Soil Fertility",
+      "publisher": "USDA Natural Resources Conservation Service",
+      "url": "https://www.nrcs.usda.gov/sites/default/files/2022-09/stelprdb1167375-rotations-soil-fertility.pdf",
+      "date_published": null,
+      "date_updated": null,
+      "date_accessed": "2026-12-14",
+      "kind": "agency_web_page"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "kind": "established_fact",
+      "text": "Conservation crop rotation is a planned sequence of crops grown on the same ground over a period of time, and it increases nutrient cycling, helps manage plant pests, reduces erosion, holds soil moisture and adds diversity so soil microbes can thrive.",
+      "source_ids": [
+        "s1"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c2",
+      "kind": "established_fact",
+      "text": "A legume in a crop rotation provides slow-release nitrogen and reduces the need for additional nitrogen.",
+      "source_ids": [
+        "s2"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c3",
+      "kind": "established_fact",
+      "text": "Crop rotation creates diversity that may reduce weed pressures and break weed life cycles.",
+      "source_ids": [
+        "s2"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c4",
+      "kind": "established_fact",
+      "text": "A crop rotation can help manage soil and fertility, reduce erosion, improve soil health and increase nutrients available for crops, with reduced fertilizer and pesticide inputs.",
+      "source_ids": [
+        "s3"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c5",
+      "kind": "mathematical_model",
+      "text": "The nitrogen a field does not need to be given equals the nitrogen credit from the previous legume crop per square metre times the area.",
+      "source_ids": [],
+      "equation_ids": [
+        "e1"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "e1",
+      "name": "Fertiliser the rotation saves",
+      "latex": "nitrogen saved = credit per square metre * area",
+      "dimension_check": {
+        "lhs": "kg",
+        "rhs": "kg m^-2 m^2"
+      }
+    }
+  ],
+  "variables": [
+    {
+      "symbol": "nitrogen saved",
+      "name": "nitrogen the farmer does not need to add",
+      "unit": "kg"
+    },
+    {
+      "symbol": "credit per square metre",
+      "name": "nitrogen left by the legume crop on each square metre",
+      "unit": "kg m^-2"
+    },
+    {
+      "symbol": "area",
+      "name": "area of the field",
+      "unit": "m^2"
+    }
+  ],
+  "assumptions": [
+    "The rotation includes a legume such as beans.",
+    "The soil and weather suit the crops.",
+    "Real fields differ in how much nitrogen a legume leaves behind."
+  ],
+  "practical_applications": [
+    "Growing food with less fertiliser and fewer sprays.",
+    "Keeping soil healthy for many years.",
+    "Planning a vegetable garden."
+  ],
+  "misconceptions": [
+    {
+      "statement": "Soil never gets tired.",
+      "correction": "Growing the same crop again and again can use up the same nutrients and let the same pests build up."
+    },
+    {
+      "statement": "Every crop takes food out of the soil.",
+      "correction": "Crops such as beans can add nitrogen back, which helps the crop that follows."
+    }
+  ],
+  "what_if_scenarios": [
+    {
+      "title": "What if a farmer grew the same crop for ten years?",
+      "summary": "Pests and weeds would build up.",
+      "correct": "Expect more pests and a need for more fertiliser.",
+      "overlooked": "Assuming the soil can keep feeding the same crop forever.",
+      "what_changes": "The same crop is planted in the same field each year.",
+      "consequences": "Pests that like that crop keep finding food, and the same nutrients are used again and again.",
+      "why": "A planned change of crops breaks pest cycles and spreads the load on the soil.",
+      "prevention": "Rotate at least two different kinds of crop.",
+      "claim_ids": [
+        "c1",
+        "c3"
+      ]
+    },
+    {
+      "title": "What if beans came before corn?",
+      "summary": "The corn would need less fertiliser.",
+      "correct": "Expect extra nitrogen in the soil for the corn.",
+      "overlooked": "Assuming the order of crops does not matter.",
+      "what_changes": "A farmer plants beans one year and corn the next.",
+      "consequences": "The beans leave nitrogen in the soil, and the corn can use it.",
+      "why": "A legume provides slow-release nitrogen for the next crop.",
+      "prevention": "Plant a legume before a crop that needs lots of nitrogen.",
+      "claim_ids": [
+        "c2"
+      ]
+    }
+  ],
+  "safety_considerations": {
+    "risk_level": "low",
+    "hazards": [
+      "Fertiliser and soil can irritate skin"
+    ],
+    "safety_equipment": [
+      "Wear gloves in the garden",
+      "Wash hands after touching soil"
+    ],
+    "supervision_required": true
+  },
+  "short_video_potential": {
+    "suitable": true,
+    "angle": "Switching crops rests the soil, breaks pest cycles and passes nitrogen on to the next crop."
+  },
+  "long_video_potential": {
+    "suitable": true,
+    "angle": "Pests, nitrogen from beans, roots at different depths and what a rotation saves."
+  },
+  "production_status": "queued",
+  "scene_plan": {
+    "views": {
+      "intro": {
+        "elements": [
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 88,
+            "w": 160,
+            "h": 28,
+            "color": "muted",
+            "alpha": 0.35
+          },
+          {
+            "type": "rect",
+            "x": 24,
+            "y": 62,
+            "w": 3,
+            "h": 34,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 18,
+            "y": 54,
+            "w": 12,
+            "h": 4,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 30,
+            "y": 60,
+            "w": 12,
+            "h": 4,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 24,
+            "y": 44,
+            "w": 4,
+            "h": 9,
+            "color": "warn"
+          },
+          {
+            "type": "rect",
+            "x": 44,
+            "y": 62,
+            "w": 3,
+            "h": 34,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 38,
+            "y": 54,
+            "w": 12,
+            "h": 4,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 50,
+            "y": 60,
+            "w": 12,
+            "h": 4,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 44,
+            "y": 44,
+            "w": 4,
+            "h": 9,
+            "color": "warn"
+          },
+          {
+            "type": "rect",
+            "x": 64,
+            "y": 62,
+            "w": 3,
+            "h": 34,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 58,
+            "y": 54,
+            "w": 12,
+            "h": 4,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 70,
+            "y": 60,
+            "w": 12,
+            "h": 4,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 64,
+            "y": 44,
+            "w": 4,
+            "h": 9,
+            "color": "warn"
+          },
+          {
+            "type": "molecules",
+            "x": 44,
+            "y": 88,
+            "w": 60,
+            "h": 22,
+            "n": 10,
+            "r": 1.0,
+            "color": "warn",
+            "shape": "dot",
+            "drift": "none",
+            "speed": 0.5,
+            "grow": 0
+          },
+          {
+            "type": "swarm",
+            "x": 100,
+            "y": 60,
+            "w": 30,
+            "h": 30,
+            "n": 14,
+            "r": 1.2,
+            "color": "bad",
+            "speed": 1.5
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 10,
+            "text": "Same crop every year?",
+            "size": 5.5,
+            "color": "text",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 130,
+            "y": 32,
+            "text": "Pests settle in",
+            "size": 4.8,
+            "color": "bad",
+            "appear": 0.4
+          },
+          {
+            "type": "text",
+            "x": 44,
+            "y": 108,
+            "text": "Tired soil",
+            "size": 4.8,
+            "color": "muted",
+            "appear": 0.5
+          }
+        ]
+      },
+      "demo": {
+        "elements": [
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 88,
+            "w": 160,
+            "h": 28,
+            "color": "muted",
+            "alpha": 0.35
+          },
+          {
+            "type": "rect",
+            "x": 20,
+            "y": 70,
+            "w": 2,
+            "h": 18,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 16,
+            "y": 64,
+            "w": 8,
+            "h": 4,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 24,
+            "y": 68,
+            "w": 8,
+            "h": 4,
+            "color": "good"
+          },
+          {
+            "type": "rect",
+            "x": 40,
+            "y": 70,
+            "w": 2,
+            "h": 18,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 36,
+            "y": 64,
+            "w": 8,
+            "h": 4,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 44,
+            "y": 68,
+            "w": 8,
+            "h": 4,
+            "color": "good"
+          },
+          {
+            "type": "rect",
+            "x": 60,
+            "y": 70,
+            "w": 2,
+            "h": 18,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 56,
+            "y": 64,
+            "w": 8,
+            "h": 4,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 64,
+            "y": 68,
+            "w": 8,
+            "h": 4,
+            "color": "good"
+          },
+          {
+            "type": "rect",
+            "x": 104,
+            "y": 62,
+            "w": 3,
+            "h": 34,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 98,
+            "y": 54,
+            "w": 12,
+            "h": 4,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 110,
+            "y": 60,
+            "w": 12,
+            "h": 4,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 104,
+            "y": 44,
+            "w": 4,
+            "h": 9,
+            "color": "warn"
+          },
+          {
+            "type": "rect",
+            "x": 124,
+            "y": 62,
+            "w": 3,
+            "h": 34,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 118,
+            "y": 54,
+            "w": 12,
+            "h": 4,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 130,
+            "y": 60,
+            "w": 12,
+            "h": 4,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 124,
+            "y": 44,
+            "w": 4,
+            "h": 9,
+            "color": "warn"
+          },
+          {
+            "type": "rect",
+            "x": 144,
+            "y": 62,
+            "w": 3,
+            "h": 34,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 138,
+            "y": 54,
+            "w": 12,
+            "h": 4,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 150,
+            "y": 60,
+            "w": 12,
+            "h": 4,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 144,
+            "y": 44,
+            "w": 4,
+            "h": 9,
+            "color": "warn"
+          },
+          {
+            "type": "molecules",
+            "x": 40,
+            "y": 90,
+            "w": 62,
+            "h": 20,
+            "n": 12,
+            "r": 1.0,
+            "color": "warn",
+            "shape": "dot",
+            "drift": "none",
+            "speed": 0.6,
+            "grow": 0
+          },
+          {
+            "type": "flow",
+            "points": [
+              [
+                30,
+                82
+              ],
+              [
+                80,
+                96
+              ],
+              [
+                104,
+                88
+              ],
+              [
+                104,
+                74
+              ]
+            ],
+            "n": 5,
+            "r": 1.4,
+            "color": "warn",
+            "speed": 0.9
+          },
+          {
+            "type": "flow",
+            "points": [
+              [
+                50,
+                82
+              ],
+              [
+                90,
+                100
+              ],
+              [
+                124,
+                88
+              ],
+              [
+                124,
+                74
+              ]
+            ],
+            "n": 5,
+            "r": 1.4,
+            "color": "warn",
+            "speed": 0.9
+          },
+          {
+            "type": "text",
+            "x": 40,
+            "y": 40,
+            "text": "Year 1: beans",
+            "size": 4.8,
+            "color": "good",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 124,
+            "y": 40,
+            "text": "Year 2: corn",
+            "size": 4.8,
+            "color": "good",
+            "appear": 0.4
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 108,
+            "text": "Nitrogen passes on",
+            "size": 4.8,
+            "color": "warn",
+            "appear": 0.6
+          }
+        ]
+      },
+      "problem": {
+        "elements": [
+          {
+            "type": "rect",
+            "x": 40,
+            "y": 70,
+            "w": 70,
+            "h": 50,
+            "color": "good",
+            "alpha": 0.25
+          },
+          {
+            "type": "rect",
+            "x": 120,
+            "y": 70,
+            "w": 70,
+            "h": 50,
+            "color": "good",
+            "alpha": 0.25
+          },
+          {
+            "type": "swarm",
+            "x": 40,
+            "y": 70,
+            "w": 60,
+            "h": 40,
+            "n": 26,
+            "r": 1.3,
+            "color": "bad",
+            "speed": 1.6
+          },
+          {
+            "type": "molecules",
+            "x": 120,
+            "y": 70,
+            "w": 60,
+            "h": 40,
+            "n": 8,
+            "r": 1.3,
+            "color": "bad",
+            "shape": "dot",
+            "drift": "right",
+            "speed": 1.4,
+            "grow": 0
+          },
+          {
+            "type": "text",
+            "x": 40,
+            "y": 38,
+            "text": "Same crop:",
+            "size": 4.8,
+            "color": "bad",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 40,
+            "y": 46,
+            "text": "pests stay",
+            "size": 4.8,
+            "color": "bad",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 120,
+            "y": 38,
+            "text": "New crop:",
+            "size": 4.8,
+            "color": "good",
+            "appear": 0.4
+          },
+          {
+            "type": "text",
+            "x": 120,
+            "y": 46,
+            "text": "pests leave",
+            "size": 4.8,
+            "color": "good",
+            "appear": 0.4
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 10,
+            "text": "A new crop breaks it",
+            "size": 5,
+            "color": "text",
+            "appear": 0.3
+          }
+        ]
+      },
+      "result": {
+        "elements": [
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 88,
+            "w": 160,
+            "h": 28,
+            "color": "muted",
+            "alpha": 0.35
+          },
+          {
+            "type": "rect",
+            "x": 30,
+            "y": 62,
+            "w": 3,
+            "h": 34,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 24,
+            "y": 54,
+            "w": 12,
+            "h": 4,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 36,
+            "y": 60,
+            "w": 12,
+            "h": 4,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 30,
+            "y": 44,
+            "w": 4,
+            "h": 9,
+            "color": "warn"
+          },
+          {
+            "type": "rect",
+            "x": 60,
+            "y": 62,
+            "w": 3,
+            "h": 34,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 54,
+            "y": 54,
+            "w": 12,
+            "h": 4,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 66,
+            "y": 60,
+            "w": 12,
+            "h": 4,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 60,
+            "y": 44,
+            "w": 4,
+            "h": 9,
+            "color": "warn"
+          },
+          {
+            "type": "rect",
+            "x": 90,
+            "y": 62,
+            "w": 3,
+            "h": 34,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 84,
+            "y": 54,
+            "w": 12,
+            "h": 4,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 96,
+            "y": 60,
+            "w": 12,
+            "h": 4,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 90,
+            "y": 44,
+            "w": 4,
+            "h": 9,
+            "color": "warn"
+          },
+          {
+            "type": "rect",
+            "x": 120,
+            "y": 62,
+            "w": 3,
+            "h": 34,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 114,
+            "y": 54,
+            "w": 12,
+            "h": 4,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 126,
+            "y": 60,
+            "w": 12,
+            "h": 4,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 120,
+            "y": 44,
+            "w": 4,
+            "h": 9,
+            "color": "warn"
+          },
+          {
+            "type": "rect",
+            "x": 150,
+            "y": 62,
+            "w": 3,
+            "h": 34,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 144,
+            "y": 54,
+            "w": 12,
+            "h": 4,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 156,
+            "y": 60,
+            "w": 12,
+            "h": 4,
+            "color": "good"
+          },
+          {
+            "type": "ellipse",
+            "x": 150,
+            "y": 44,
+            "w": 4,
+            "h": 9,
+            "color": "warn"
+          },
+          {
+            "type": "molecules",
+            "x": 80,
+            "y": 90,
+            "w": 140,
+            "h": 20,
+            "n": 12,
+            "r": 1.0,
+            "color": "warn",
+            "shape": "dot",
+            "drift": "none",
+            "speed": 0.5,
+            "grow": 0
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 10,
+            "text": "Healthy soil, few pests",
+            "size": 5,
+            "color": "good",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 108,
+            "text": "Less fertiliser needed",
+            "size": 5,
+            "color": "warn",
+            "appear": 0.5
+          }
+        ]
+      },
+      "explain": {
+        "elements": [
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 86,
+            "w": 160,
+            "h": 28,
+            "color": "muted",
+            "alpha": 0.35
+          },
+          {
+            "type": "rect",
+            "x": 40,
+            "y": 62,
+            "w": 3,
+            "h": 30,
+            "color": "good"
+          },
+          {
+            "type": "line",
+            "x": 40,
+            "y": 76,
+            "x2": 24,
+            "y2": 96,
+            "color": "good"
+          },
+          {
+            "type": "line",
+            "x": 40,
+            "y": 76,
+            "x2": 56,
+            "y2": 98,
+            "color": "good"
+          },
+          {
+            "type": "line",
+            "x": 40,
+            "y": 76,
+            "x2": 40,
+            "y2": 100,
+            "color": "good"
+          },
+          {
+            "type": "rect",
+            "x": 120,
+            "y": 62,
+            "w": 3,
+            "h": 30,
+            "color": "good"
+          },
+          {
+            "type": "line",
+            "x": 120,
+            "y": 76,
+            "x2": 100,
+            "y2": 88,
+            "color": "good"
+          },
+          {
+            "type": "line",
+            "x": 120,
+            "y": 76,
+            "x2": 140,
+            "y2": 90,
+            "color": "good"
+          },
+          {
+            "type": "line",
+            "x": 120,
+            "y": 76,
+            "x2": 120,
+            "y2": 82,
+            "color": "good"
+          },
+          {
+            "type": "molecules",
+            "x": 40,
+            "y": 90,
+            "w": 36,
+            "h": 20,
+            "n": 10,
+            "r": 1.0,
+            "color": "blue",
+            "shape": "water",
+            "drift": "up",
+            "speed": 0.9,
+            "grow": 0
+          },
+          {
+            "type": "molecules",
+            "x": 120,
+            "y": 84,
+            "w": 40,
+            "h": 12,
+            "n": 8,
+            "r": 1.0,
+            "color": "blue",
+            "shape": "water",
+            "drift": "up",
+            "speed": 0.9,
+            "grow": 0
+          },
+          {
+            "type": "text",
+            "x": 40,
+            "y": 40,
+            "text": "Deep roots",
+            "size": 4.8,
+            "color": "blue",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 120,
+            "y": 40,
+            "text": "Shallow roots",
+            "size": 4.8,
+            "color": "blue",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 108,
+            "text": "Each takes from a layer",
+            "size": 4.4,
+            "color": "text",
+            "appear": 0.5
+          }
+        ]
+      }
+    },
+    "stage_h": 120
+  }
+}

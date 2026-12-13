@@ -1,0 +1,863 @@
+{
+  "id": "psych-001",
+  "title": "Why do we forget things so quickly?",
+  "category": "psychology",
+  "subject_area": "memory and learning",
+  "difficulty_level": "introductory",
+  "target_audience": [
+    "general public",
+    "primary school",
+    "secondary school"
+  ],
+  "central_question": "Why does new information slip away, and how can you keep it?",
+  "template": "principle",
+  "principle_statement": "We forget most of what we learn quickly at first and then more slowly, but each review at a spaced-out time makes the memory stronger and slows the forgetting.",
+  "domain_of_validity": "Learning facts and skills over days and weeks.",
+  "scientific_explanation": {
+    "level_1": "When you learn something new, you forget a lot of it very fast, usually in the first day. Then the forgetting slows down. But if you look at it again after a little while, the memory gets stronger and fades more slowly. Short reviews spread over days beat one long cram.",
+    "level_2": "More than a hundred years ago a scientist called Hermann Ebbinghaus measured how fast we forget. His forgetting curve falls steeply at first and then flattens out. Each time you review something, the curve flattens at a higher level. Spreading your reviews out over time, called spaced review, works better than studying everything in one go.",
+    "level_3": "Trying to remember something, instead of just rereading it, works the memory harder and makes it stronger. So the best habit is short, repeated reviews of yourself, spread out, just before you would forget. A few minutes each day beats a long night before the test."
+  },
+  "supporting_evidence": [
+    "Most of what is forgotten is lost soon after learning.",
+    "Short daily reviews help material stick."
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "The Forgetting Curve",
+      "publisher": "Case Western Reserve University Academic Resources",
+      "url": "https://case.edu/studentlife/academicresources/sites/default/files/2023-08/The%20Forgetting%20Curve.pdf",
+      "date_published": null,
+      "date_updated": null,
+      "date_accessed": "2026-12-14",
+      "kind": "education_resource"
+    },
+    {
+      "id": "s2",
+      "title": "The Forgetting Curve",
+      "publisher": "Auburn University College of Engineering",
+      "url": "https://www.eng.auburn.edu/current-students/documents/forgetting-curve",
+      "date_published": null,
+      "date_updated": null,
+      "date_accessed": "2026-12-14",
+      "kind": "education_resource"
+    },
+    {
+      "id": "s3",
+      "title": "Spaced Repetition, Retrieval Practice and Academic Performance: A Systematic Review",
+      "publisher": "National Library of Medicine PubMed Central",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13657408/",
+      "date_published": null,
+      "date_updated": null,
+      "date_accessed": "2026-12-14",
+      "kind": "agency_web_page"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "kind": "established_fact",
+      "text": "Hermann Ebbinghaus developed the forgetting curve in 1885, and it shows how the brain keeps or loses the information it takes in over time.",
+      "source_ids": [
+        "s1"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c2",
+      "kind": "established_fact",
+      "text": "Memory retention declines rapidly after the first learning, and without reinforcement recall decreases over time.",
+      "source_ids": [
+        "s3"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c3",
+      "kind": "established_fact",
+      "text": "Periodic review sessions halt this decline by restoring memory retention and reducing the rate of later forgetting.",
+      "source_ids": [
+        "s3"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c4",
+      "kind": "established_fact",
+      "text": "Each time you review material you retain much more, and the forgetting curve steadies out at a much higher level.",
+      "source_ids": [
+        "s2"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c5",
+      "kind": "established_fact",
+      "text": "Spaced repetition involves reviewing information at intervals over time rather than in a single concentrated session.",
+      "source_ids": [
+        "s3"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c6",
+      "kind": "mathematical_model",
+      "text": "The share of a memory that is kept falls steadily with time, and a stronger memory falls more slowly.",
+      "source_ids": [],
+      "equation_ids": [
+        "e1"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "e1",
+      "name": "The forgetting curve",
+      "latex": "memory kept = e^(-time / memory strength)",
+      "dimension_check": {
+        "lhs": "s s^-1",
+        "rhs": "s s^-1"
+      }
+    }
+  ],
+  "variables": [
+    {
+      "symbol": "memory kept",
+      "name": "share of the memory that is kept",
+      "unit": "none"
+    },
+    {
+      "symbol": "time",
+      "name": "time since learning",
+      "unit": "s"
+    },
+    {
+      "symbol": "memory strength",
+      "name": "how durable the memory is",
+      "unit": "s"
+    }
+  ],
+  "assumptions": [
+    "The person does not review the material.",
+    "The curve is a model of an average learner.",
+    "Real memory depends on the person and the material."
+  ],
+  "practical_applications": [
+    "Studying for school and exams.",
+    "Learning a language.",
+    "Remembering names and important facts."
+  ],
+  "misconceptions": [
+    {
+      "statement": "Forgetting means you are bad at learning.",
+      "correction": "Everyone forgets quickly at first. The forgetting curve falls steeply for every learner."
+    },
+    {
+      "statement": "One long study night is the best way to learn.",
+      "correction": "Short reviews spread over days work better than doing it all in one session."
+    }
+  ],
+  "what_if_scenarios": [
+    {
+      "title": "What if you reviewed the next day?",
+      "summary": "The memory would last longer.",
+      "correct": "Expect a flatter forgetting curve after the review.",
+      "overlooked": "Assuming review makes no difference once you have learned something.",
+      "what_changes": "You review the material soon after learning it.",
+      "consequences": "The review restores memory and slows the later forgetting.",
+      "why": "Periodic review restores retention and reduces the rate of forgetting.",
+      "prevention": "Review a little each day instead of once.",
+      "claim_ids": [
+        "c3",
+        "c4"
+      ]
+    },
+    {
+      "title": "What if you never looked at it again?",
+      "summary": "Most of it would fade.",
+      "correct": "Expect to remember very little after a while.",
+      "overlooked": "Assuming learning something once is enough.",
+      "what_changes": "You do not review at all.",
+      "consequences": "Without any reinforcement, recall keeps falling with time.",
+      "why": "Memory declines rapidly at first and keeps falling without review.",
+      "prevention": "Plan a few short reviews before the test.",
+      "claim_ids": [
+        "c2"
+      ]
+    }
+  ],
+  "safety_considerations": {
+    "risk_level": "low",
+    "hazards": [
+      "Studying too late at night"
+    ],
+    "safety_equipment": [
+      "Take short breaks",
+      "Sleep well before a test"
+    ],
+    "supervision_required": true
+  },
+  "short_video_potential": {
+    "suitable": true,
+    "angle": "We forget fast at first, but spaced reviews flatten the curve."
+  },
+  "long_video_potential": {
+    "suitable": true,
+    "angle": "The forgetting curve, why spacing beats cramming and why recalling works."
+  },
+  "production_status": "queued",
+  "scene_plan": {
+    "views": {
+      "intro": {
+        "elements": [
+          {
+            "type": "ellipse",
+            "x": 80,
+            "y": 50,
+            "w": 56,
+            "h": 44,
+            "color": "violet",
+            "alpha": 0.4,
+            "bob": 0.5
+          },
+          {
+            "type": "swarm",
+            "x": 80,
+            "y": 50,
+            "w": 46,
+            "h": 34,
+            "n": 22,
+            "r": 1.3,
+            "color": "warn",
+            "speed": 0.8
+          },
+          {
+            "type": "molecules",
+            "x": 112,
+            "y": 36,
+            "w": 40,
+            "h": 14,
+            "n": 7,
+            "r": 1.3,
+            "color": "warn",
+            "shape": "dot",
+            "drift": "right",
+            "speed": 1.8,
+            "grow": 0
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 10,
+            "text": "Why we forget so fast",
+            "size": 5.5,
+            "color": "text",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 92,
+            "text": "Learned, then it slips",
+            "size": 5,
+            "color": "muted",
+            "appear": 0.5
+          }
+        ]
+      },
+      "demo": {
+        "elements": [
+          {
+            "type": "line",
+            "x": 18,
+            "y": 14,
+            "x2": 18,
+            "y2": 86,
+            "color": "muted"
+          },
+          {
+            "type": "line",
+            "x": 18,
+            "y": 86,
+            "x2": 150,
+            "y2": 86,
+            "color": "muted"
+          },
+          {
+            "type": "line",
+            "x": 20,
+            "y": 20.0,
+            "x2": 28,
+            "y2": 33.714351449572895,
+            "color": "warn"
+          },
+          {
+            "type": "line",
+            "x": 28,
+            "y": 33.714351449572895,
+            "x2": 36,
+            "y2": 44.395099097816725,
+            "color": "warn"
+          },
+          {
+            "type": "line",
+            "x": 36,
+            "y": 44.395099097816725,
+            "x2": 44,
+            "y2": 52.71327373005709,
+            "color": "warn"
+          },
+          {
+            "type": "line",
+            "x": 44,
+            "y": 52.71327373005709,
+            "x2": 52,
+            "y2": 59.191474647370576,
+            "color": "warn"
+          },
+          {
+            "type": "line",
+            "x": 52,
+            "y": 59.191474647370576,
+            "x2": 60,
+            "y2": 64.2367025946682,
+            "color": "warn"
+          },
+          {
+            "type": "line",
+            "x": 60,
+            "y": 64.2367025946682,
+            "x2": 68,
+            "y2": 68.16593007079734,
+            "color": "warn"
+          },
+          {
+            "type": "line",
+            "x": 68,
+            "y": 68.16593007079734,
+            "x2": 76,
+            "y2": 71.2260155060724,
+            "color": "warn"
+          },
+          {
+            "type": "line",
+            "x": 76,
+            "y": 71.2260155060724,
+            "x2": 84,
+            "y2": 73.60921243933001,
+            "color": "warn"
+          },
+          {
+            "type": "line",
+            "x": 84,
+            "y": 73.60921243933001,
+            "x2": 92,
+            "y2": 75.4652480771644,
+            "color": "warn"
+          },
+          {
+            "type": "line",
+            "x": 92,
+            "y": 75.4652480771644,
+            "x2": 100,
+            "y2": 76.91073008531828,
+            "color": "warn"
+          },
+          {
+            "type": "line",
+            "x": 100,
+            "y": 76.91073008531828,
+            "x2": 108,
+            "y2": 78.03647260518413,
+            "color": "warn"
+          },
+          {
+            "type": "line",
+            "x": 108,
+            "y": 78.03647260518413,
+            "x2": 116,
+            "y2": 78.91320176119243,
+            "color": "warn"
+          },
+          {
+            "type": "line",
+            "x": 116,
+            "y": 78.91320176119243,
+            "x2": 124,
+            "y2": 79.59599911443323,
+            "color": "warn"
+          },
+          {
+            "type": "line",
+            "x": 124,
+            "y": 79.59599911443323,
+            "x2": 132,
+            "y2": 80.12776222781625,
+            "color": "warn"
+          },
+          {
+            "type": "line",
+            "x": 132,
+            "y": 80.12776222781625,
+            "x2": 140,
+            "y2": 80.54189975692744,
+            "color": "warn"
+          },
+          {
+            "type": "flow",
+            "points": [
+              [
+                20,
+                20.0
+              ],
+              [
+                36,
+                44.395099097816725
+              ],
+              [
+                52,
+                59.191474647370576
+              ],
+              [
+                68,
+                68.16593007079734
+              ],
+              [
+                84,
+                73.60921243933001
+              ],
+              [
+                100,
+                76.91073008531828
+              ],
+              [
+                116,
+                78.91320176119243
+              ],
+              [
+                132,
+                80.12776222781625
+              ]
+            ],
+            "n": 1,
+            "r": 3.4,
+            "color": "bad",
+            "speed": 0.35
+          },
+          {
+            "type": "text",
+            "x": 18,
+            "y": 8,
+            "text": "Memory",
+            "size": 4.6,
+            "color": "text"
+          },
+          {
+            "type": "text",
+            "x": 134,
+            "y": 96,
+            "text": "Time",
+            "size": 4.6,
+            "color": "text"
+          },
+          {
+            "type": "text",
+            "x": 110,
+            "y": 34,
+            "text": "Fast loss at first",
+            "size": 4.6,
+            "color": "bad",
+            "appear": 0.4
+          },
+          {
+            "type": "text",
+            "x": 112,
+            "y": 74,
+            "text": "then it flattens",
+            "size": 4.6,
+            "color": "muted",
+            "appear": 0.6
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 104,
+            "text": "The forgetting curve",
+            "size": 5,
+            "color": "text",
+            "appear": 0.2
+          }
+        ]
+      },
+      "problem": {
+        "elements": [
+          {
+            "type": "line",
+            "x": 18,
+            "y": 14,
+            "x2": 18,
+            "y2": 86,
+            "color": "muted"
+          },
+          {
+            "type": "line",
+            "x": 18,
+            "y": 86,
+            "x2": 150,
+            "y2": 86,
+            "color": "muted"
+          },
+          {
+            "type": "line",
+            "x": 20,
+            "y": 20,
+            "x2": 34,
+            "y2": 52,
+            "color": "bad",
+            "alpha": 0.8
+          },
+          {
+            "type": "line",
+            "x": 34,
+            "y": 52,
+            "x2": 60,
+            "y2": 68,
+            "color": "bad",
+            "alpha": 0.8
+          },
+          {
+            "type": "line",
+            "x": 60,
+            "y": 68,
+            "x2": 100,
+            "y2": 78,
+            "color": "bad",
+            "alpha": 0.8
+          },
+          {
+            "type": "line",
+            "x": 100,
+            "y": 78,
+            "x2": 150,
+            "y2": 82,
+            "color": "bad",
+            "alpha": 0.8
+          },
+          {
+            "type": "line",
+            "x": 20,
+            "y": 20,
+            "x2": 34,
+            "y2": 52,
+            "color": "good"
+          },
+          {
+            "type": "line",
+            "x": 34,
+            "y": 52,
+            "x2": 34,
+            "y2": 22,
+            "color": "good"
+          },
+          {
+            "type": "line",
+            "x": 34,
+            "y": 22,
+            "x2": 56,
+            "y2": 44,
+            "color": "good"
+          },
+          {
+            "type": "line",
+            "x": 56,
+            "y": 44,
+            "x2": 56,
+            "y2": 22,
+            "color": "good"
+          },
+          {
+            "type": "line",
+            "x": 56,
+            "y": 22,
+            "x2": 84,
+            "y2": 36,
+            "color": "good"
+          },
+          {
+            "type": "line",
+            "x": 84,
+            "y": 36,
+            "x2": 84,
+            "y2": 22,
+            "color": "good"
+          },
+          {
+            "type": "line",
+            "x": 84,
+            "y": 22,
+            "x2": 130,
+            "y2": 30,
+            "color": "good"
+          },
+          {
+            "type": "flow",
+            "points": [
+              [
+                20,
+                20
+              ],
+              [
+                34,
+                52
+              ],
+              [
+                34,
+                22
+              ],
+              [
+                56,
+                44
+              ],
+              [
+                56,
+                22
+              ],
+              [
+                84,
+                36
+              ],
+              [
+                84,
+                22
+              ],
+              [
+                130,
+                30
+              ]
+            ],
+            "n": 1,
+            "r": 3.2,
+            "color": "good",
+            "speed": 0.3
+          },
+          {
+            "type": "flow",
+            "points": [
+              [
+                20,
+                20
+              ],
+              [
+                34,
+                52
+              ],
+              [
+                60,
+                68
+              ],
+              [
+                100,
+                78
+              ],
+              [
+                150,
+                82
+              ]
+            ],
+            "n": 1,
+            "r": 3.2,
+            "color": "bad",
+            "speed": 0.3
+          },
+          {
+            "type": "text",
+            "x": 100,
+            "y": 60,
+            "text": "One long cram",
+            "size": 4.6,
+            "color": "bad",
+            "appear": 0.3
+          },
+          {
+            "type": "text",
+            "x": 100,
+            "y": 14,
+            "text": "Short, spaced reviews",
+            "size": 4.6,
+            "color": "good",
+            "appear": 0.5
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 104,
+            "text": "Spacing wins",
+            "size": 5.5,
+            "color": "text",
+            "appear": 0.7
+          }
+        ]
+      },
+      "result": {
+        "elements": [
+          {
+            "type": "ellipse",
+            "x": 80,
+            "y": 50,
+            "w": 56,
+            "h": 44,
+            "color": "violet",
+            "alpha": 0.4
+          },
+          {
+            "type": "swarm",
+            "x": 80,
+            "y": 50,
+            "w": 48,
+            "h": 36,
+            "n": 30,
+            "r": 1.3,
+            "color": "warn",
+            "speed": 0.7
+          },
+          {
+            "type": "molecules",
+            "x": 80,
+            "y": 50,
+            "w": 50,
+            "h": 38,
+            "n": 6,
+            "r": 1.3,
+            "color": "warn",
+            "shape": "dot",
+            "drift": "none",
+            "speed": 1.0,
+            "grow": 0
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 10,
+            "text": "Reviewed memories stay",
+            "size": 5.5,
+            "color": "good",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 92,
+            "text": "and fade more slowly",
+            "size": 5,
+            "color": "text",
+            "appear": 0.5
+          }
+        ]
+      },
+      "explain": {
+        "elements": [
+          {
+            "type": "ellipse",
+            "x": 40,
+            "y": 60,
+            "w": 56,
+            "h": 44,
+            "color": "violet",
+            "alpha": 0.4
+          },
+          {
+            "type": "ellipse",
+            "x": 124,
+            "y": 28,
+            "w": 40,
+            "h": 24,
+            "color": "text",
+            "alpha": 0.7
+          },
+          {
+            "type": "text",
+            "x": 124,
+            "y": 28,
+            "text": "?",
+            "size": 9,
+            "color": "bad",
+            "appear": 0.2
+          },
+          {
+            "type": "flow",
+            "points": [
+              [
+                56,
+                56
+              ],
+              [
+                100,
+                34
+              ],
+              [
+                112,
+                30
+              ]
+            ],
+            "n": 5,
+            "r": 1.4,
+            "color": "warn",
+            "speed": 1.0
+          },
+          {
+            "type": "flow",
+            "points": [
+              [
+                112,
+                38
+              ],
+              [
+                100,
+                46
+              ],
+              [
+                64,
+                62
+              ]
+            ],
+            "n": 5,
+            "r": 1.4,
+            "color": "good",
+            "speed": 1.0
+          },
+          {
+            "type": "swarm",
+            "x": 40,
+            "y": 60,
+            "w": 36,
+            "h": 26,
+            "n": 14,
+            "r": 1.2,
+            "color": "warn",
+            "speed": 0.8
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 10,
+            "text": "Recall makes it strong",
+            "size": 5,
+            "color": "text",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 100,
+            "text": "Quiz, don't just reread",
+            "size": 4.8,
+            "color": "good",
+            "appear": 0.5
+          }
+        ]
+      }
+    },
+    "stage_h": 110
+  }
+}

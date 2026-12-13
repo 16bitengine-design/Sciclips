@@ -1,0 +1,1511 @@
+{
+  "id": "eng-001",
+  "title": "Why do arches hold up heavy bridges?",
+  "category": "engineering",
+  "subject_area": "bridges and structures",
+  "difficulty_level": "introductory",
+  "target_audience": [
+    "general public",
+    "primary school",
+    "secondary school"
+  ],
+  "central_question": "How can a curved pile of stones carry a heavy load?",
+  "template": "principle",
+  "principle_statement": "An arch carries a heavy load because its curve turns the weight into a squeeze that travels along the curve to the supports at each end, and stone and concrete are strong when they are squeezed.",
+  "domain_of_validity": "Arch bridges and other arches resting on firm supports at both ends.",
+  "scientific_explanation": {
+    "level_1": "A flat slab of stone bends and breaks if it is too long. An arch is curved, so the weight on top does not push straight down. It squeezes along the curve and flows to the ground at each end. Stone is very strong when it is squeezed, so an arch can carry a lot.",
+    "level_2": "When a load sits on an arch, its weight is carried outward along the curve to the supports at each end. These supports, called abutments, push back and stop the ends from spreading apart. Every part of the arch is being squeezed, and stone and concrete are strong when squeezed.",
+    "level_3": "The squeeze pushes outward as well as down. If the supports gave way, the arch would spread apart and fall. That is why arch bridges are built on solid ground or rock. A curved shape turns bending into squeezing, so an arch can cross a gap that a flat slab of the same stone could not."
+  },
+  "supporting_evidence": [
+    "The weight of an arch bridge is carried outward along its curve.",
+    "Arch bridges are built from materials that are strong when squeezed."
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Building Model Bridges Following the Engineering Process",
+      "publisher": "Yale-New Haven Teachers Institute",
+      "url": "https://teachersinstitute.yale.edu/curriculum/units/2001/5/01.05.04/4",
+      "date_published": null,
+      "date_updated": null,
+      "date_accessed": "2026-12-14",
+      "kind": "education_resource"
+    },
+    {
+      "id": "s2",
+      "title": "Beam Bridge and Arch Bridge",
+      "publisher": "Yale-New Haven Teachers Institute",
+      "url": "https://teachersinstitute.yale.edu/curriculum/units/2001/5/01.05.06/4",
+      "date_published": null,
+      "date_updated": null,
+      "date_accessed": "2026-12-14",
+      "kind": "education_resource"
+    },
+    {
+      "id": "s3",
+      "title": "Bridge Building: The Basics",
+      "publisher": "University of California MESA",
+      "url": "https://mesa.ucop.edu/wp-content/uploads/2017/11/2.6-Bridge-Building-Bridges-The-Basics.pdf",
+      "date_published": null,
+      "date_updated": null,
+      "date_accessed": "2026-12-14",
+      "kind": "education_resource"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "kind": "established_fact",
+      "text": "Instead of the weight pushing straight downward, the weight of an arch bridge is carried outward along the curve of the arch to the abutments at each end.",
+      "source_ids": [
+        "s1"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c2",
+      "kind": "established_fact",
+      "text": "The abutments keep the ends of the arch from spreading apart, and every part of the arch is under compression, so arch bridges must be made of materials that are strong under compression.",
+      "source_ids": [
+        "s2"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c3",
+      "kind": "established_fact",
+      "text": "Arch bridges are always under compression, and the force of compression is pushed outward along the curve of the arch toward the abutments.",
+      "source_ids": [
+        "s3"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c4",
+      "kind": "mathematical_model",
+      "text": "The weight pressing on an arch equals its mass times the pull of gravity.",
+      "source_ids": [],
+      "equation_ids": [
+        "e1"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "e1",
+      "name": "Weight pressing on the arch",
+      "latex": "weight = mass * gravity",
+      "dimension_check": {
+        "lhs": "N",
+        "rhs": "kg m s^-2"
+      }
+    }
+  ],
+  "variables": [
+    {
+      "symbol": "weight",
+      "name": "force of the load pressing down",
+      "unit": "N"
+    },
+    {
+      "symbol": "mass",
+      "name": "mass of the load",
+      "unit": "kg"
+    },
+    {
+      "symbol": "gravity",
+      "name": "pull of gravity",
+      "unit": "m s^-2"
+    }
+  ],
+  "assumptions": [
+    "The supports at both ends do not give way.",
+    "The arch is made of a material that is strong when squeezed.",
+    "The curve follows the path the force wants to take."
+  ],
+  "practical_applications": [
+    "Stone and concrete bridges.",
+    "Doorways, windows and tunnels.",
+    "Understanding why curved shapes are so strong."
+  ],
+  "misconceptions": [
+    {
+      "statement": "The top stone holds up the whole arch.",
+      "correction": "Every stone is squeezed by its neighbours, and the whole ring works together."
+    },
+    {
+      "statement": "An arch only pushes down on the ground.",
+      "correction": "It also pushes outward, which is why the supports must push back."
+    }
+  ],
+  "what_if_scenarios": [
+    {
+      "title": "What if the supports gave way?",
+      "summary": "The arch would spread apart and fall.",
+      "correct": "Expect the ends to slide outward and the arch to collapse.",
+      "overlooked": "Assuming the arch holds itself up.",
+      "what_changes": "The ground under one end moves.",
+      "consequences": "Nothing pushes back against the outward squeeze, so the ends spread and the stones fall.",
+      "why": "The supports must push back as hard as the arch pushes out.",
+      "prevention": "Build arches on solid rock or firm ground.",
+      "claim_ids": [
+        "c2"
+      ]
+    },
+    {
+      "title": "What if the bridge were a flat slab?",
+      "summary": "It would bend and could snap.",
+      "correct": "Expect the middle to sag and crack.",
+      "overlooked": "Assuming the same stone is just as strong flat.",
+      "what_changes": "The same stone is laid flat across the gap.",
+      "consequences": "All the weight pushes straight down on the middle of the slab, so it bends instead of squeezing.",
+      "why": "A curve turns the weight into a squeeze along the stone.",
+      "prevention": "Use a curve when you must span a gap with stone.",
+      "claim_ids": [
+        "c1",
+        "c3"
+      ]
+    }
+  ],
+  "safety_considerations": {
+    "risk_level": "low",
+    "hazards": [
+      "Falling stones",
+      "Climbing on bridges"
+    ],
+    "safety_equipment": [
+      "Use toy blocks or books to build model arches",
+      "Have an adult with you near real bridges"
+    ],
+    "supervision_required": true
+  },
+  "short_video_potential": {
+    "suitable": true,
+    "angle": "The curve turns weight into a squeeze that flows to the supports."
+  },
+  "long_video_potential": {
+    "suitable": true,
+    "angle": "Squeezing along the curve, the supports that push back, and why a flat slab fails."
+  },
+  "production_status": "queued",
+  "scene_plan": {
+    "views": {
+      "intro": {
+        "elements": [
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 108,
+            "w": 160,
+            "h": 18,
+            "color": "blue",
+            "alpha": 0.4
+          },
+          {
+            "type": "rect",
+            "x": 24,
+            "y": 98,
+            "w": 22,
+            "h": 24,
+            "color": "muted",
+            "alpha": 0.9
+          },
+          {
+            "type": "rect",
+            "x": 136,
+            "y": 98,
+            "w": 22,
+            "h": 24,
+            "color": "muted",
+            "alpha": 0.9
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                28.0,
+                99.38
+              ],
+              [
+                30.93,
+                82.8
+              ],
+              [
+                44.14,
+                87.43
+              ],
+              [
+                42.0,
+                99.54
+              ]
+            ],
+            "color": "text",
+            "alpha": 0.75
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                31.35,
+                81.63
+              ],
+              [
+                39.77,
+                67.06
+              ],
+              [
+                50.6,
+                75.93
+              ],
+              [
+                44.45,
+                86.58
+              ]
+            ],
+            "color": "muted",
+            "alpha": 0.75
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                40.57,
+                66.1
+              ],
+              [
+                53.46,
+                55.28
+              ],
+              [
+                60.61,
+                67.32
+              ],
+              [
+                51.19,
+                75.23
+              ]
+            ],
+            "color": "text",
+            "alpha": 0.75
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                54.54,
+                54.66
+              ],
+              [
+                70.36,
+                48.9
+              ],
+              [
+                72.95,
+                62.66
+              ],
+              [
+                61.4,
+                66.87
+              ]
+            ],
+            "color": "muted",
+            "alpha": 0.75
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                71.59,
+                48.69
+              ],
+              [
+                88.41,
+                48.69
+              ],
+              [
+                86.15,
+                62.5
+              ],
+              [
+                73.85,
+                62.5
+              ]
+            ],
+            "color": "text",
+            "alpha": 0.75
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                89.64,
+                48.9
+              ],
+              [
+                105.46,
+                54.66
+              ],
+              [
+                98.6,
+                66.87
+              ],
+              [
+                87.05,
+                62.66
+              ]
+            ],
+            "color": "muted",
+            "alpha": 0.75
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                106.54,
+                55.28
+              ],
+              [
+                119.43,
+                66.1
+              ],
+              [
+                108.81,
+                75.23
+              ],
+              [
+                99.39,
+                67.32
+              ]
+            ],
+            "color": "text",
+            "alpha": 0.75
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                120.23,
+                67.06
+              ],
+              [
+                128.65,
+                81.63
+              ],
+              [
+                115.55,
+                86.58
+              ],
+              [
+                109.4,
+                75.93
+              ]
+            ],
+            "color": "muted",
+            "alpha": 0.75
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                129.07,
+                82.8
+              ],
+              [
+                132.0,
+                99.38
+              ],
+              [
+                118.0,
+                99.54
+              ],
+              [
+                115.86,
+                87.43
+              ]
+            ],
+            "color": "text",
+            "alpha": 0.75
+          },
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 50,
+            "w": 90,
+            "h": 4,
+            "color": "text",
+            "alpha": 0.8
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 10,
+            "text": "Why arches hold so much",
+            "size": 5.5,
+            "color": "text",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 118,
+            "text": "Stone curved into a brid",
+            "size": 4.8,
+            "color": "muted",
+            "appear": 0.4
+          }
+        ]
+      },
+      "demo": {
+        "elements": [
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 108,
+            "w": 160,
+            "h": 18,
+            "color": "blue",
+            "alpha": 0.4
+          },
+          {
+            "type": "rect",
+            "x": 24,
+            "y": 98,
+            "w": 22,
+            "h": 24,
+            "color": "muted",
+            "alpha": 0.9
+          },
+          {
+            "type": "rect",
+            "x": 136,
+            "y": 98,
+            "w": 22,
+            "h": 24,
+            "color": "muted",
+            "alpha": 0.9
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                28.0,
+                99.38
+              ],
+              [
+                30.93,
+                82.8
+              ],
+              [
+                44.14,
+                87.43
+              ],
+              [
+                42.0,
+                99.54
+              ]
+            ],
+            "color": "text",
+            "alpha": 0.75
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                31.35,
+                81.63
+              ],
+              [
+                39.77,
+                67.06
+              ],
+              [
+                50.6,
+                75.93
+              ],
+              [
+                44.45,
+                86.58
+              ]
+            ],
+            "color": "muted",
+            "alpha": 0.75
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                40.57,
+                66.1
+              ],
+              [
+                53.46,
+                55.28
+              ],
+              [
+                60.61,
+                67.32
+              ],
+              [
+                51.19,
+                75.23
+              ]
+            ],
+            "color": "text",
+            "alpha": 0.75
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                54.54,
+                54.66
+              ],
+              [
+                70.36,
+                48.9
+              ],
+              [
+                72.95,
+                62.66
+              ],
+              [
+                61.4,
+                66.87
+              ]
+            ],
+            "color": "muted",
+            "alpha": 0.75
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                71.59,
+                48.69
+              ],
+              [
+                88.41,
+                48.69
+              ],
+              [
+                86.15,
+                62.5
+              ],
+              [
+                73.85,
+                62.5
+              ]
+            ],
+            "color": "text",
+            "alpha": 0.75
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                89.64,
+                48.9
+              ],
+              [
+                105.46,
+                54.66
+              ],
+              [
+                98.6,
+                66.87
+              ],
+              [
+                87.05,
+                62.66
+              ]
+            ],
+            "color": "muted",
+            "alpha": 0.75
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                106.54,
+                55.28
+              ],
+              [
+                119.43,
+                66.1
+              ],
+              [
+                108.81,
+                75.23
+              ],
+              [
+                99.39,
+                67.32
+              ]
+            ],
+            "color": "text",
+            "alpha": 0.75
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                120.23,
+                67.06
+              ],
+              [
+                128.65,
+                81.63
+              ],
+              [
+                115.55,
+                86.58
+              ],
+              [
+                109.4,
+                75.93
+              ]
+            ],
+            "color": "muted",
+            "alpha": 0.75
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                129.07,
+                82.8
+              ],
+              [
+                132.0,
+                99.38
+              ],
+              [
+                118.0,
+                99.54
+              ],
+              [
+                115.86,
+                87.43
+              ]
+            ],
+            "color": "text",
+            "alpha": 0.75
+          },
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 34,
+            "w": 22,
+            "h": 14,
+            "color": "bad",
+            "dy": 10,
+            "from": 0.1,
+            "to": 0.4
+          },
+          {
+            "type": "flow",
+            "points": [
+              [
+                36.0,
+                100.0
+              ],
+              [
+                41.89,
+                78.0
+              ],
+              [
+                58.0,
+                61.89
+              ],
+              [
+                80.0,
+                56.0
+              ],
+              [
+                102.0,
+                61.89
+              ],
+              [
+                118.11,
+                78.0
+              ],
+              [
+                124.0,
+                100.0
+              ]
+            ],
+            "n": 9,
+            "r": 1.5,
+            "color": "warn",
+            "speed": 0.9
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 10,
+            "text": "Weight flows along it",
+            "size": 5,
+            "color": "text",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 118,
+            "text": "down to the ground",
+            "size": 4.8,
+            "color": "warn",
+            "appear": 0.5
+          }
+        ]
+      },
+      "problem": {
+        "elements": [
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 108,
+            "w": 160,
+            "h": 18,
+            "color": "blue",
+            "alpha": 0.4
+          },
+          {
+            "type": "rect",
+            "x": 30,
+            "y": 98,
+            "w": 22,
+            "h": 24,
+            "color": "muted",
+            "alpha": 0.9
+          },
+          {
+            "type": "rect",
+            "x": 130,
+            "y": 98,
+            "w": 22,
+            "h": 24,
+            "color": "muted",
+            "alpha": 0.9
+          },
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 78,
+            "w": 110,
+            "h": 8,
+            "color": "text",
+            "alpha": 0.8,
+            "dy": 7,
+            "from": 0.3,
+            "to": 0.8
+          },
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 50,
+            "w": 22,
+            "h": 14,
+            "color": "bad",
+            "dy": 22,
+            "from": 0.1,
+            "to": 0.5
+          },
+          {
+            "type": "flow",
+            "points": [
+              [
+                80,
+                58
+              ],
+              [
+                80,
+                88
+              ]
+            ],
+            "n": 5,
+            "r": 1.4,
+            "color": "warn",
+            "speed": 1.3
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 10,
+            "text": "A flat beam snaps",
+            "size": 5,
+            "color": "bad",
+            "appear": 0.3
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 118,
+            "text": "All the push goes down",
+            "size": 4.6,
+            "color": "muted",
+            "appear": 0.5
+          }
+        ]
+      },
+      "result": {
+        "elements": [
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 108,
+            "w": 160,
+            "h": 18,
+            "color": "blue",
+            "alpha": 0.4
+          },
+          {
+            "type": "rect",
+            "x": 24,
+            "y": 98,
+            "w": 22,
+            "h": 24,
+            "color": "muted",
+            "alpha": 0.9
+          },
+          {
+            "type": "rect",
+            "x": 136,
+            "y": 98,
+            "w": 22,
+            "h": 24,
+            "color": "muted",
+            "alpha": 0.9
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                28.0,
+                99.38
+              ],
+              [
+                30.93,
+                82.8
+              ],
+              [
+                44.14,
+                87.43
+              ],
+              [
+                42.0,
+                99.54
+              ]
+            ],
+            "color": "text",
+            "alpha": 0.75
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                31.35,
+                81.63
+              ],
+              [
+                39.77,
+                67.06
+              ],
+              [
+                50.6,
+                75.93
+              ],
+              [
+                44.45,
+                86.58
+              ]
+            ],
+            "color": "muted",
+            "alpha": 0.75
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                40.57,
+                66.1
+              ],
+              [
+                53.46,
+                55.28
+              ],
+              [
+                60.61,
+                67.32
+              ],
+              [
+                51.19,
+                75.23
+              ]
+            ],
+            "color": "text",
+            "alpha": 0.75
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                54.54,
+                54.66
+              ],
+              [
+                70.36,
+                48.9
+              ],
+              [
+                72.95,
+                62.66
+              ],
+              [
+                61.4,
+                66.87
+              ]
+            ],
+            "color": "muted",
+            "alpha": 0.75
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                71.59,
+                48.69
+              ],
+              [
+                88.41,
+                48.69
+              ],
+              [
+                86.15,
+                62.5
+              ],
+              [
+                73.85,
+                62.5
+              ]
+            ],
+            "color": "text",
+            "alpha": 0.75
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                89.64,
+                48.9
+              ],
+              [
+                105.46,
+                54.66
+              ],
+              [
+                98.6,
+                66.87
+              ],
+              [
+                87.05,
+                62.66
+              ]
+            ],
+            "color": "muted",
+            "alpha": 0.75
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                106.54,
+                55.28
+              ],
+              [
+                119.43,
+                66.1
+              ],
+              [
+                108.81,
+                75.23
+              ],
+              [
+                99.39,
+                67.32
+              ]
+            ],
+            "color": "text",
+            "alpha": 0.75
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                120.23,
+                67.06
+              ],
+              [
+                128.65,
+                81.63
+              ],
+              [
+                115.55,
+                86.58
+              ],
+              [
+                109.4,
+                75.93
+              ]
+            ],
+            "color": "muted",
+            "alpha": 0.75
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                129.07,
+                82.8
+              ],
+              [
+                132.0,
+                99.38
+              ],
+              [
+                118.0,
+                99.54
+              ],
+              [
+                115.86,
+                87.43
+              ]
+            ],
+            "color": "text",
+            "alpha": 0.75
+          },
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 44,
+            "w": 22,
+            "h": 14,
+            "color": "bad"
+          },
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 54,
+            "w": 90,
+            "h": 4,
+            "color": "text",
+            "alpha": 0.8
+          },
+          {
+            "type": "flow",
+            "points": [
+              [
+                36.0,
+                100.0
+              ],
+              [
+                41.89,
+                78.0
+              ],
+              [
+                58.0,
+                61.89
+              ],
+              [
+                80.0,
+                56.0
+              ],
+              [
+                102.0,
+                61.89
+              ],
+              [
+                118.11,
+                78.0
+              ],
+              [
+                124.0,
+                100.0
+              ]
+            ],
+            "n": 9,
+            "r": 1.5,
+            "color": "warn",
+            "speed": 0.9
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 10,
+            "text": "The arch carries it all",
+            "size": 5.5,
+            "color": "good",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 118,
+            "text": "Stone is strong squeezed",
+            "size": 4.6,
+            "color": "good",
+            "appear": 0.5
+          }
+        ]
+      },
+      "explain": {
+        "elements": [
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 108,
+            "w": 160,
+            "h": 18,
+            "color": "blue",
+            "alpha": 0.4
+          },
+          {
+            "type": "rect",
+            "x": 24,
+            "y": 98,
+            "w": 22,
+            "h": 24,
+            "color": "muted",
+            "alpha": 0.9
+          },
+          {
+            "type": "rect",
+            "x": 136,
+            "y": 98,
+            "w": 22,
+            "h": 24,
+            "color": "muted",
+            "alpha": 0.9
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                28.0,
+                99.38
+              ],
+              [
+                30.93,
+                82.8
+              ],
+              [
+                44.14,
+                87.43
+              ],
+              [
+                42.0,
+                99.54
+              ]
+            ],
+            "color": "text",
+            "alpha": 0.75
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                31.35,
+                81.63
+              ],
+              [
+                39.77,
+                67.06
+              ],
+              [
+                50.6,
+                75.93
+              ],
+              [
+                44.45,
+                86.58
+              ]
+            ],
+            "color": "muted",
+            "alpha": 0.75
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                40.57,
+                66.1
+              ],
+              [
+                53.46,
+                55.28
+              ],
+              [
+                60.61,
+                67.32
+              ],
+              [
+                51.19,
+                75.23
+              ]
+            ],
+            "color": "text",
+            "alpha": 0.75
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                54.54,
+                54.66
+              ],
+              [
+                70.36,
+                48.9
+              ],
+              [
+                72.95,
+                62.66
+              ],
+              [
+                61.4,
+                66.87
+              ]
+            ],
+            "color": "muted",
+            "alpha": 0.75
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                71.59,
+                48.69
+              ],
+              [
+                88.41,
+                48.69
+              ],
+              [
+                86.15,
+                62.5
+              ],
+              [
+                73.85,
+                62.5
+              ]
+            ],
+            "color": "text",
+            "alpha": 0.75
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                89.64,
+                48.9
+              ],
+              [
+                105.46,
+                54.66
+              ],
+              [
+                98.6,
+                66.87
+              ],
+              [
+                87.05,
+                62.66
+              ]
+            ],
+            "color": "muted",
+            "alpha": 0.75
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                106.54,
+                55.28
+              ],
+              [
+                119.43,
+                66.1
+              ],
+              [
+                108.81,
+                75.23
+              ],
+              [
+                99.39,
+                67.32
+              ]
+            ],
+            "color": "text",
+            "alpha": 0.75
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                120.23,
+                67.06
+              ],
+              [
+                128.65,
+                81.63
+              ],
+              [
+                115.55,
+                86.58
+              ],
+              [
+                109.4,
+                75.93
+              ]
+            ],
+            "color": "muted",
+            "alpha": 0.75
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                129.07,
+                82.8
+              ],
+              [
+                132.0,
+                99.38
+              ],
+              [
+                118.0,
+                99.54
+              ],
+              [
+                115.86,
+                87.43
+              ]
+            ],
+            "color": "text",
+            "alpha": 0.75
+          },
+          {
+            "type": "flow",
+            "points": [
+              [
+                36.0,
+                100.0
+              ],
+              [
+                41.89,
+                78.0
+              ],
+              [
+                58.0,
+                61.89
+              ],
+              [
+                80.0,
+                56.0
+              ],
+              [
+                102.0,
+                61.89
+              ],
+              [
+                118.11,
+                78.0
+              ],
+              [
+                124.0,
+                100.0
+              ]
+            ],
+            "n": 9,
+            "r": 1.5,
+            "color": "warn",
+            "speed": 0.9
+          },
+          {
+            "type": "flow",
+            "points": [
+              [
+                14,
+                112
+              ],
+              [
+                36,
+                112
+              ]
+            ],
+            "n": 4,
+            "r": 1.3,
+            "color": "good",
+            "speed": 1.0
+          },
+          {
+            "type": "flow",
+            "points": [
+              [
+                146,
+                112
+              ],
+              [
+                124,
+                112
+              ]
+            ],
+            "n": 4,
+            "r": 1.3,
+            "color": "good",
+            "speed": 1.0
+          },
+          {
+            "type": "text",
+            "x": 24,
+            "y": 124,
+            "text": "Pushes back",
+            "size": 4.4,
+            "color": "good",
+            "appear": 0.3
+          },
+          {
+            "type": "text",
+            "x": 136,
+            "y": 124,
+            "text": "Pushes back",
+            "size": 4.4,
+            "color": "good",
+            "appear": 0.3
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 10,
+            "text": "The ends push outward",
+            "size": 5,
+            "color": "text",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 38,
+            "text": "supports push back",
+            "size": 4.6,
+            "color": "good",
+            "appear": 0.5
+          }
+        ]
+      }
+    },
+    "stage_h": 130
+  }
+}

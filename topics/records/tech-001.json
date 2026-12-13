@@ -1,0 +1,1116 @@
+{
+  "id": "tech-001",
+  "title": "How does GPS find you from space?",
+  "category": "technology",
+  "subject_area": "satellites and navigation",
+  "difficulty_level": "introductory",
+  "target_audience": [
+    "general public",
+    "primary school",
+    "secondary school"
+  ],
+  "central_question": "How can a phone know where you are from satellites far above?",
+  "template": "principle",
+  "principle_statement": "GPS works by timing radio signals from satellites: the time a signal takes to arrive, multiplied by the speed of light, gives the distance to each satellite, and the distances to four satellites give your position.",
+  "domain_of_validity": "GPS receivers on or near Earth that can hear several satellites at once.",
+  "scientific_explanation": {
+    "level_1": "Satellites far above Earth keep shouting out the time. Your phone listens. The signal takes a tiny moment to arrive, so your phone can tell how far away each satellite is. With four satellites it can work out exactly where you are.",
+    "level_2": "Each GPS satellite sends radio signals that carry its position and the exact time from a very precise clock. Your phone notes when each signal arrives. The signals travel at the speed of light, so distance equals speed times travel time. Once your phone knows its distance from four satellites, it can find where you are on Earth.",
+    "level_3": "One satellite only tells your phone that you are somewhere on a huge circle around it. Three satellites narrow that down to a point, but your phone's own clock is not perfect. A fourth satellite lets the phone fix its clock error and its position at the same time. Timing matters because the signal covers about 300,000 kilometres every second."
+  },
+  "supporting_evidence": [
+    "Phones and cars can find their place on Earth almost anywhere.",
+    "At least four satellites can be seen from almost anywhere on the planet."
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "What is GPS?",
+      "publisher": "NOAA National Ocean Service",
+      "url": "https://oceanservice.noaa.gov/facts/gps.html",
+      "date_published": null,
+      "date_updated": null,
+      "date_accessed": "2026-12-14",
+      "kind": "agency_web_page"
+    },
+    {
+      "id": "s2",
+      "title": "GPS: The Global Positioning System",
+      "publisher": "NOAA National Ocean Service",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_geodesy/geo09_gps.html",
+      "date_published": null,
+      "date_updated": null,
+      "date_accessed": "2026-12-14",
+      "kind": "agency_web_page"
+    },
+    {
+      "id": "s3",
+      "title": "How GPS Works",
+      "publisher": "GPS.gov",
+      "url": "https://www.gps.gov/multimedia/poster/poster-web.pdf",
+      "date_published": null,
+      "date_updated": null,
+      "date_accessed": "2026-12-14",
+      "kind": "agency_web_page"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "kind": "established_fact",
+      "text": "A GPS receiver listens for signals from satellites, which work like a giant tape measure between the receiver and the satellites, and once it knows its distance from four or more satellites it knows where you are.",
+      "source_ids": [
+        "s1"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c2",
+      "kind": "established_fact",
+      "text": "GPS satellites broadcast radio signals that provide their locations, status and precise time from on-board atomic clocks.",
+      "source_ids": [
+        "s3"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c3",
+      "kind": "established_fact",
+      "text": "A GPS device finds its distance from a satellite with distance = rate x time, where the rate is the speed of light and the time is how long the signal travelled through space.",
+      "source_ids": [
+        "s3"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c4",
+      "kind": "established_fact",
+      "text": "It takes four GPS satellites to calculate a precise location: three to determine a position on Earth, and one to adjust for the error in the receiver's clock.",
+      "source_ids": [
+        "s2"
+      ],
+      "equation_ids": []
+    },
+    {
+      "id": "c5",
+      "kind": "mathematical_model",
+      "text": "A satellite's distance equals the speed of light times the time its signal took to arrive.",
+      "source_ids": [],
+      "equation_ids": [
+        "e1"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "e1",
+      "name": "How far away a satellite is",
+      "latex": "distance = speed of light * travel time",
+      "dimension_check": {
+        "lhs": "m",
+        "rhs": "m s^-1 s"
+      }
+    }
+  ],
+  "variables": [
+    {
+      "symbol": "distance",
+      "name": "distance to the satellite",
+      "unit": "m"
+    },
+    {
+      "symbol": "speed of light",
+      "name": "speed of the radio signal",
+      "unit": "m s^-1"
+    },
+    {
+      "symbol": "travel time",
+      "name": "time the signal took to arrive",
+      "unit": "s"
+    }
+  ],
+  "assumptions": [
+    "The signal travels in a straight line at the speed of light.",
+    "The phone can hear at least four satellites.",
+    "Buildings and the atmosphere can change the signal a little."
+  ],
+  "practical_applications": [
+    "Finding your way with a phone or car.",
+    "Farm tractors that steer themselves along tight rows.",
+    "Giving clocks and networks the exact time."
+  ],
+  "misconceptions": [
+    {
+      "statement": "A phone sends your position up to the satellites.",
+      "correction": "The satellites only send signals down. Your phone listens and works out its own position."
+    },
+    {
+      "statement": "One satellite is enough to find you.",
+      "correction": "One satellite only gives a distance. It takes four satellites to find your place and fix the phone's clock."
+    }
+  ],
+  "what_if_scenarios": [
+    {
+      "title": "What if your phone could hear only one satellite?",
+      "summary": "It would know a distance but not where you are.",
+      "correct": "Expect your phone to know only that you are somewhere on a huge circle.",
+      "overlooked": "Assuming one satellite gives a position.",
+      "what_changes": "Only one satellite is in view.",
+      "consequences": "A single distance fits every point on a circle around that satellite, so the phone cannot tell which point is you.",
+      "why": "One distance is not enough to pick a single place.",
+      "prevention": "Move to open sky so more satellites are in view.",
+      "claim_ids": [
+        "c1",
+        "c4"
+      ]
+    },
+    {
+      "title": "What if the signal arrived a tiny bit late?",
+      "summary": "Your phone would think the satellite was farther away.",
+      "correct": "Expect a position that is off by a long way.",
+      "overlooked": "Assuming small delays do not matter.",
+      "what_changes": "The signal's travel time is measured wrongly.",
+      "consequences": "The signal travels about 300,000 kilometres every second, so even a tiny timing mistake becomes a big distance mistake.",
+      "why": "Distance is speed times time, and the speed is huge.",
+      "prevention": "Keep the clocks precise and use a fourth satellite to fix the phone's clock.",
+      "claim_ids": [
+        "c3",
+        "c4"
+      ]
+    }
+  ],
+  "safety_considerations": {
+    "risk_level": "low",
+    "hazards": [
+      "Looking straight at the Sun"
+    ],
+    "safety_equipment": [
+      "Check the map as well as the phone when you travel"
+    ],
+    "supervision_required": true
+  },
+  "short_video_potential": {
+    "suitable": true,
+    "angle": "Satellites send signals, your phone times them, and four distances pin you down."
+  },
+  "long_video_potential": {
+    "suitable": true,
+    "angle": "Signal travel time, speed of light, why four satellites, and the clock fix."
+  },
+  "production_status": "queued",
+  "scene_plan": {
+    "views": {
+      "intro": {
+        "elements": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                4,
+                118
+              ],
+              [
+                34,
+                106
+              ],
+              [
+                80,
+                100
+              ],
+              [
+                126,
+                106
+              ],
+              [
+                156,
+                118
+              ],
+              [
+                156,
+                128
+              ],
+              [
+                4,
+                128
+              ]
+            ],
+            "color": "blue",
+            "alpha": 0.5
+          },
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 95,
+            "w": 6,
+            "h": 10,
+            "color": "text"
+          },
+          {
+            "type": "rect",
+            "x": 26,
+            "y": 16,
+            "w": 7,
+            "h": 5,
+            "color": "muted",
+            "bob": 0.8
+          },
+          {
+            "type": "rect",
+            "x": 18,
+            "y": 16,
+            "w": 7,
+            "h": 3,
+            "color": "blue",
+            "bob": 0.8
+          },
+          {
+            "type": "rect",
+            "x": 34,
+            "y": 16,
+            "w": 7,
+            "h": 3,
+            "color": "blue",
+            "bob": 0.8
+          },
+          {
+            "type": "rect",
+            "x": 62,
+            "y": 10,
+            "w": 7,
+            "h": 5,
+            "color": "muted",
+            "bob": 0.8
+          },
+          {
+            "type": "rect",
+            "x": 54,
+            "y": 10,
+            "w": 7,
+            "h": 3,
+            "color": "blue",
+            "bob": 0.8
+          },
+          {
+            "type": "rect",
+            "x": 70,
+            "y": 10,
+            "w": 7,
+            "h": 3,
+            "color": "blue",
+            "bob": 0.8
+          },
+          {
+            "type": "rect",
+            "x": 100,
+            "y": 14,
+            "w": 7,
+            "h": 5,
+            "color": "muted",
+            "bob": 0.8
+          },
+          {
+            "type": "rect",
+            "x": 92,
+            "y": 14,
+            "w": 7,
+            "h": 3,
+            "color": "blue",
+            "bob": 0.8
+          },
+          {
+            "type": "rect",
+            "x": 108,
+            "y": 14,
+            "w": 7,
+            "h": 3,
+            "color": "blue",
+            "bob": 0.8
+          },
+          {
+            "type": "rect",
+            "x": 136,
+            "y": 22,
+            "w": 7,
+            "h": 5,
+            "color": "muted",
+            "bob": 0.8
+          },
+          {
+            "type": "rect",
+            "x": 128,
+            "y": 22,
+            "w": 7,
+            "h": 3,
+            "color": "blue",
+            "bob": 0.8
+          },
+          {
+            "type": "rect",
+            "x": 144,
+            "y": 22,
+            "w": 7,
+            "h": 3,
+            "color": "blue",
+            "bob": 0.8
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 114,
+            "text": "You",
+            "size": 5,
+            "color": "text",
+            "appear": 0.3
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 40,
+            "text": "How does GPS find you?",
+            "size": 5.5,
+            "color": "text",
+            "appear": 0.2
+          }
+        ]
+      },
+      "demo": {
+        "elements": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                4,
+                118
+              ],
+              [
+                34,
+                106
+              ],
+              [
+                80,
+                100
+              ],
+              [
+                126,
+                106
+              ],
+              [
+                156,
+                118
+              ],
+              [
+                156,
+                128
+              ],
+              [
+                4,
+                128
+              ]
+            ],
+            "color": "blue",
+            "alpha": 0.5
+          },
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 95,
+            "w": 6,
+            "h": 10,
+            "color": "text"
+          },
+          {
+            "type": "rect",
+            "x": 26,
+            "y": 16,
+            "w": 7,
+            "h": 5,
+            "color": "muted"
+          },
+          {
+            "type": "rect",
+            "x": 18,
+            "y": 16,
+            "w": 7,
+            "h": 3,
+            "color": "blue"
+          },
+          {
+            "type": "rect",
+            "x": 34,
+            "y": 16,
+            "w": 7,
+            "h": 3,
+            "color": "blue"
+          },
+          {
+            "type": "rect",
+            "x": 62,
+            "y": 10,
+            "w": 7,
+            "h": 5,
+            "color": "muted"
+          },
+          {
+            "type": "rect",
+            "x": 54,
+            "y": 10,
+            "w": 7,
+            "h": 3,
+            "color": "blue"
+          },
+          {
+            "type": "rect",
+            "x": 70,
+            "y": 10,
+            "w": 7,
+            "h": 3,
+            "color": "blue"
+          },
+          {
+            "type": "rect",
+            "x": 100,
+            "y": 14,
+            "w": 7,
+            "h": 5,
+            "color": "muted"
+          },
+          {
+            "type": "rect",
+            "x": 92,
+            "y": 14,
+            "w": 7,
+            "h": 3,
+            "color": "blue"
+          },
+          {
+            "type": "rect",
+            "x": 108,
+            "y": 14,
+            "w": 7,
+            "h": 3,
+            "color": "blue"
+          },
+          {
+            "type": "rect",
+            "x": 136,
+            "y": 22,
+            "w": 7,
+            "h": 5,
+            "color": "muted"
+          },
+          {
+            "type": "rect",
+            "x": 128,
+            "y": 22,
+            "w": 7,
+            "h": 3,
+            "color": "blue"
+          },
+          {
+            "type": "rect",
+            "x": 144,
+            "y": 22,
+            "w": 7,
+            "h": 3,
+            "color": "blue"
+          },
+          {
+            "type": "flow",
+            "points": [
+              [
+                26,
+                21
+              ],
+              [
+                80,
+                90
+              ]
+            ],
+            "n": 5,
+            "r": 1.3,
+            "color": "accent",
+            "speed": 1.1
+          },
+          {
+            "type": "flow",
+            "points": [
+              [
+                62,
+                15
+              ],
+              [
+                80,
+                90
+              ]
+            ],
+            "n": 5,
+            "r": 1.3,
+            "color": "accent",
+            "speed": 1.1
+          },
+          {
+            "type": "flow",
+            "points": [
+              [
+                100,
+                19
+              ],
+              [
+                80,
+                90
+              ]
+            ],
+            "n": 5,
+            "r": 1.3,
+            "color": "accent",
+            "speed": 1.1
+          },
+          {
+            "type": "flow",
+            "points": [
+              [
+                136,
+                27
+              ],
+              [
+                80,
+                90
+              ]
+            ],
+            "n": 5,
+            "r": 1.3,
+            "color": "accent",
+            "speed": 1.1
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 52,
+            "text": "Radio signals race down",
+            "size": 5,
+            "color": "text",
+            "appear": 0.3
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 116,
+            "text": "Your phone listens",
+            "size": 5,
+            "color": "text",
+            "appear": 0.5
+          }
+        ]
+      },
+      "problem": {
+        "elements": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                4,
+                118
+              ],
+              [
+                34,
+                106
+              ],
+              [
+                80,
+                100
+              ],
+              [
+                126,
+                106
+              ],
+              [
+                156,
+                118
+              ],
+              [
+                156,
+                128
+              ],
+              [
+                4,
+                128
+              ]
+            ],
+            "color": "blue",
+            "alpha": 0.5
+          },
+          {
+            "type": "ellipse",
+            "x": 62,
+            "y": 58,
+            "w": 112,
+            "h": 112,
+            "color": "warn",
+            "alpha": 0.15
+          },
+          {
+            "type": "rect",
+            "x": 62,
+            "y": 10,
+            "w": 7,
+            "h": 5,
+            "color": "muted"
+          },
+          {
+            "type": "rect",
+            "x": 54,
+            "y": 10,
+            "w": 7,
+            "h": 3,
+            "color": "blue"
+          },
+          {
+            "type": "rect",
+            "x": 70,
+            "y": 10,
+            "w": 7,
+            "h": 3,
+            "color": "blue"
+          },
+          {
+            "type": "rect",
+            "x": 116,
+            "y": 58,
+            "w": 6,
+            "h": 10,
+            "color": "text",
+            "alpha": 0.9
+          },
+          {
+            "type": "rect",
+            "x": 8,
+            "y": 58,
+            "w": 6,
+            "h": 10,
+            "color": "text",
+            "alpha": 0.3
+          },
+          {
+            "type": "rect",
+            "x": 62,
+            "y": 112,
+            "w": 6,
+            "h": 10,
+            "color": "text",
+            "alpha": 0.3
+          },
+          {
+            "type": "rect",
+            "x": 102,
+            "y": 96,
+            "w": 6,
+            "h": 10,
+            "color": "text",
+            "alpha": 0.3
+          },
+          {
+            "type": "flow",
+            "points": [
+              [
+                62,
+                15
+              ],
+              [
+                116,
+                54
+              ]
+            ],
+            "n": 5,
+            "r": 1.3,
+            "color": "accent",
+            "speed": 1.0
+          },
+          {
+            "type": "text",
+            "x": 116,
+            "y": 20,
+            "text": "One satellite:",
+            "size": 4.8,
+            "color": "bad",
+            "appear": 0.3
+          },
+          {
+            "type": "text",
+            "x": 116,
+            "y": 28,
+            "text": "you could be",
+            "size": 4.8,
+            "color": "bad",
+            "appear": 0.3
+          },
+          {
+            "type": "text",
+            "x": 116,
+            "y": 36,
+            "text": "anywhere here",
+            "size": 4.8,
+            "color": "bad",
+            "appear": 0.3
+          }
+        ]
+      },
+      "result": {
+        "elements": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                4,
+                118
+              ],
+              [
+                34,
+                106
+              ],
+              [
+                80,
+                100
+              ],
+              [
+                126,
+                106
+              ],
+              [
+                156,
+                118
+              ],
+              [
+                156,
+                128
+              ],
+              [
+                4,
+                128
+              ]
+            ],
+            "color": "blue",
+            "alpha": 0.5
+          },
+          {
+            "type": "ellipse",
+            "x": 45,
+            "y": 74,
+            "w": 80,
+            "h": 80,
+            "color": "warn",
+            "alpha": 0.15
+          },
+          {
+            "type": "ellipse",
+            "x": 115,
+            "y": 74,
+            "w": 80,
+            "h": 80,
+            "color": "accent",
+            "alpha": 0.15
+          },
+          {
+            "type": "ellipse",
+            "x": 80,
+            "y": 42,
+            "w": 80,
+            "h": 80,
+            "color": "good",
+            "alpha": 0.15
+          },
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 70,
+            "w": 6,
+            "h": 10,
+            "color": "text"
+          },
+          {
+            "type": "rect",
+            "x": 26,
+            "y": 16,
+            "w": 7,
+            "h": 5,
+            "color": "muted"
+          },
+          {
+            "type": "rect",
+            "x": 18,
+            "y": 16,
+            "w": 7,
+            "h": 3,
+            "color": "blue"
+          },
+          {
+            "type": "rect",
+            "x": 34,
+            "y": 16,
+            "w": 7,
+            "h": 3,
+            "color": "blue"
+          },
+          {
+            "type": "rect",
+            "x": 62,
+            "y": 10,
+            "w": 7,
+            "h": 5,
+            "color": "muted"
+          },
+          {
+            "type": "rect",
+            "x": 54,
+            "y": 10,
+            "w": 7,
+            "h": 3,
+            "color": "blue"
+          },
+          {
+            "type": "rect",
+            "x": 70,
+            "y": 10,
+            "w": 7,
+            "h": 3,
+            "color": "blue"
+          },
+          {
+            "type": "rect",
+            "x": 100,
+            "y": 14,
+            "w": 7,
+            "h": 5,
+            "color": "muted"
+          },
+          {
+            "type": "rect",
+            "x": 92,
+            "y": 14,
+            "w": 7,
+            "h": 3,
+            "color": "blue"
+          },
+          {
+            "type": "rect",
+            "x": 108,
+            "y": 14,
+            "w": 7,
+            "h": 3,
+            "color": "blue"
+          },
+          {
+            "type": "flow",
+            "points": [
+              [
+                26,
+                21
+              ],
+              [
+                80,
+                66
+              ]
+            ],
+            "n": 4,
+            "r": 1.2,
+            "color": "accent",
+            "speed": 1.0
+          },
+          {
+            "type": "flow",
+            "points": [
+              [
+                62,
+                15
+              ],
+              [
+                80,
+                66
+              ]
+            ],
+            "n": 4,
+            "r": 1.2,
+            "color": "accent",
+            "speed": 1.0
+          },
+          {
+            "type": "flow",
+            "points": [
+              [
+                136,
+                27
+              ],
+              [
+                80,
+                66
+              ]
+            ],
+            "n": 4,
+            "r": 1.2,
+            "color": "accent",
+            "speed": 1.0
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 118,
+            "text": "Circles meet at you",
+            "size": 5,
+            "color": "good",
+            "appear": 0.5
+          }
+        ]
+      },
+      "explain": {
+        "elements": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                4,
+                118
+              ],
+              [
+                34,
+                106
+              ],
+              [
+                80,
+                100
+              ],
+              [
+                126,
+                106
+              ],
+              [
+                156,
+                118
+              ],
+              [
+                156,
+                128
+              ],
+              [
+                4,
+                128
+              ]
+            ],
+            "color": "blue",
+            "alpha": 0.5
+          },
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 95,
+            "w": 6,
+            "h": 10,
+            "color": "text"
+          },
+          {
+            "type": "rect",
+            "x": 80,
+            "y": 12,
+            "w": 7,
+            "h": 5,
+            "color": "muted"
+          },
+          {
+            "type": "rect",
+            "x": 72,
+            "y": 12,
+            "w": 7,
+            "h": 3,
+            "color": "blue"
+          },
+          {
+            "type": "rect",
+            "x": 88,
+            "y": 12,
+            "w": 7,
+            "h": 3,
+            "color": "blue"
+          },
+          {
+            "type": "flow",
+            "points": [
+              [
+                80,
+                18
+              ],
+              [
+                80,
+                88
+              ]
+            ],
+            "n": 9,
+            "r": 1.5,
+            "color": "accent",
+            "speed": 1.0
+          },
+          {
+            "type": "flow",
+            "points": [
+              [
+                80,
+                18
+              ],
+              [
+                80,
+                88
+              ]
+            ],
+            "n": 2,
+            "r": 3.2,
+            "color": "warn",
+            "speed": 0.5
+          },
+          {
+            "type": "text",
+            "x": 34,
+            "y": 40,
+            "text": "Signal speed:",
+            "size": 4.8,
+            "color": "text",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 34,
+            "y": 48,
+            "text": "300,000 km/s",
+            "size": 4.8,
+            "color": "warn",
+            "appear": 0.2
+          },
+          {
+            "type": "text",
+            "x": 126,
+            "y": 40,
+            "text": "Travel time",
+            "size": 4.8,
+            "color": "text",
+            "appear": 0.4
+          },
+          {
+            "type": "text",
+            "x": 126,
+            "y": 48,
+            "text": "x speed = distance",
+            "size": 4.8,
+            "color": "good",
+            "appear": 0.4
+          },
+          {
+            "type": "text",
+            "x": 80,
+            "y": 116,
+            "text": "Time tells distance",
+            "size": 5,
+            "color": "text",
+            "appear": 0.6
+          }
+        ]
+      }
+    },
+    "stage_h": 130
+  }
+}

@@ -217,6 +217,48 @@
       "category": "physics",
       "template": "principle",
       "status": "published"
+    },
+    {
+      "id": "agri-001",
+      "title": "Why do farmers rotate their crops?",
+      "category": "agriculture",
+      "template": "principle",
+      "status": "published"
+    },
+    {
+      "id": "eng-001",
+      "title": "Why do arches hold up heavy bridges?",
+      "category": "engineering",
+      "template": "principle",
+      "status": "queued"
+    },
+    {
+      "id": "nature-001",
+      "title": "Why do leaves change colour in autumn?",
+      "category": "nature",
+      "template": "principle",
+      "status": "queued"
+    },
+    {
+      "id": "psych-001",
+      "title": "Why do we forget things so quickly?",
+      "category": "psychology",
+      "template": "principle",
+      "status": "queued"
+    },
+    {
+      "id": "sport-001",
+      "title": "Why a curveball curves",
+      "category": "sports",
+      "template": "principle",
+      "status": "queued"
+    },
+    {
+      "id": "tech-001",
+      "title": "How does GPS find you from space?",
+      "category": "technology",
+      "template": "principle",
+      "status": "queued"
     }
   ]
 }

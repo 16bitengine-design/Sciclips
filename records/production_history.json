@@ -324,6 +324,17 @@
       "youtube_buffer_post_id": "6b1d06d7669944ad5fc19bdf",
       "tiktok_url": "Buffer post 6b1d06da669944ad5fc19bf8",
       "schedule_slot": "2026-12-12|0 17 * * *"
+    },
+    {
+      "topic_id": "agri-001",
+      "format": "short",
+      "variant": "explainer",
+      "published_at": "2026-12-14T02:54:25.291Z",
+      "run_kind": "schedule",
+      "youtube_url": "https://www.youtube.com/watch?v=NvyJqVJYYAs",
+      "youtube_buffer_post_id": "6b1f5a5fcc218f1d97e22685",
+      "tiktok_url": "Buffer post 6b1f5a62bee0e9daae1a42fb",
+      "schedule_slot": "2026-12-14|0 12 * * *"
     }
   ]
 }

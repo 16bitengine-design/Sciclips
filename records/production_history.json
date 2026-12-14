@@ -335,6 +335,17 @@
       "youtube_buffer_post_id": "6b1f5a5fcc218f1d97e22685",
       "tiktok_url": "Buffer post 6b1f5a62bee0e9daae1a42fb",
       "schedule_slot": "2026-12-14|0 12 * * *"
+    },
+    {
+      "topic_id": "eng-001",
+      "format": "short",
+      "variant": "explainer",
+      "published_at": "2026-12-14T06:54:20.428Z",
+      "run_kind": "schedule",
+      "youtube_url": "https://www.youtube.com/watch?v=l9CVw8wmIOc",
+      "youtube_buffer_post_id": "6b1f929a5f81751efe534162",
+      "tiktok_url": "Buffer post 6b1f929d5764005428c4b6a6",
+      "schedule_slot": "2026-12-14|0 17 * * *"
     }
   ]
 }

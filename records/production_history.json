@@ -346,6 +346,17 @@
       "youtube_buffer_post_id": "6b1f929a5f81751efe534162",
       "tiktok_url": "Buffer post 6b1f929d5764005428c4b6a6",
       "schedule_slot": "2026-12-14|0 17 * * *"
+    },
+    {
+      "topic_id": "nature-001",
+      "format": "short",
+      "variant": "explainer",
+      "published_at": "2026-12-15T09:07:01.629Z",
+      "run_kind": "schedule",
+      "youtube_url": "https://www.youtube.com/watch?v=pYf1aUZMdIY",
+      "youtube_buffer_post_id": "6b210333afd874d9d058ad32",
+      "tiktok_url": "Buffer post 6b210337e8a49a7f8b85c9da",
+      "schedule_slot": "2026-12-15|0 12 * * *"
     }
   ]
 }

@@ -1,9 +1,10 @@
 {
-  "paused": false,
-  "consecutive_failures": 2,
+  "paused": true,
+  "consecutive_failures": 3,
   "attempts": {
     "bio-002": 2,
-    "psych-001": 2
+    "psych-001": 2,
+    "sport-001": 1
   },
   "last_run": "2026-12-15"
 }

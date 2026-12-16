@@ -1,9 +1,9 @@
 {
   "paused": false,
-  "consecutive_failures": 1,
+  "consecutive_failures": 2,
   "attempts": {
     "bio-002": 2,
-    "psych-001": 1
+    "psych-001": 2
   },
   "last_run": "2026-12-15"
 }

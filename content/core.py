@@ -1172,8 +1172,9 @@ IDEA_RULES = (
     "Suggest ONE new science topic for short explainer videos for a general audience of all ages (a curious beginner can follow it, an adult still learns something) and that can be "
     "SHOWN with a simple demonstration (not just explained). It must be safe at home with everyday materials, and must "
     "not be about anything dangerous, medical or political. It must not repeat any title in `already_used`. "
-    "Give 2 or 3 real web page addresses (https) from trusted sites that explain it (for example nasa.gov, noaa.gov, "
-    "rsc.org, .edu, .gov, nature.com, aps.org). Reply with JSON only: "
+    "Give 2 or 3 real web page addresses (https) from trusted sites that explain it: only .gov or .edu pages, nasa.gov, noaa.gov, "
+    "nist.gov, usgs.gov, nih.gov, usda.gov, rsc.org, nature.com or aps.org. Never use Wikipedia, blogs, news sites, encyclopedias or "
+    "how-it-works sites. If you are not sure that a page exists, leave source_urls empty rather than guess. Reply with JSON only: "
     '{"title": "...", "central_question": "...", "category": "physics|chemistry|biology|earth-science|astronomy", '
     '"template": "principle|chemistry_experiment", "source_urls": ["https://..."]}')
 
@@ -1215,7 +1216,8 @@ def idea_rules(category=None, seed=None):
     return rules
 
 
-def suggest_idea(ask, titles, category=None, seed=None):
+def suggest_idea(ask, titles, category=None, seed=None, lenient=False):
+    """lenient=True (when a web search is available) accepts an idea with fewer than 2 trusted pages; download() then searches for them."""
     reply = ask([{"role": "system", "content": "You plan a science education channel. Reply with JSON only."},
                  {"role": "user", "content": json.dumps({"already_used": titles, "task": idea_rules(category, seed)}, ensure_ascii=False)}])
     idea = _json_from(reply)
@@ -1227,8 +1229,8 @@ def suggest_idea(ask, titles, category=None, seed=None):
         raise ScoutError("only chemistry topics may use the chemistry template")
     urls = [u for u in idea.get("source_urls", []) if isinstance(u, str) and u.startswith("https://")]
     urls = [u for u in urls if domain_tier(u) == "preferred"][:3]
-    if len(urls) < 2:
-        raise ScoutError("fewer than 2 pages from trusted sites")
+    if len(urls) < 2 and not lenient:
+        raise ScoutError(f"fewer than 2 pages from trusted sites for '{idea.get('title', '?')}'")
     if norm(idea.get("title", "")) in {norm(t) for t in titles}:
         raise ScoutError("that topic already exists")
     idea["source_urls"] = urls
@@ -1535,10 +1537,11 @@ def scout(root, ask, fetch, rendering, today=None, tries=2, log=None, search=Non
         example.pop(key, None)
     report = []
     for attempt in range(1, tries + 1):
-        idea_title = "?"
+        idea_title, seed = "?", None
         try:
             wanted = choose_category(root, queue) if ROTATE_CATEGORIES else None
-            idea = suggest_idea(ask, titles, wanted, bank_seed(root, wanted, titles) if wanted else None)
+            seed = bank_seed(root, wanted, titles) if wanted else None
+            idea = suggest_idea(ask, titles, wanted, seed, lenient=search is not None)
             idea_title = idea["title"]
             pages = download(fetch, idea["source_urls"], search=search, query=idea["title"])
             new_id = next_id(root, idea["category"])
@@ -1561,7 +1564,7 @@ def scout(root, ask, fetch, rendering, today=None, tries=2, log=None, search=Non
                 record["scene_plan"] = draft_scene_plan(ask, record)
         except ScoutError as error:
             report.append(f"Try {attempt}: dropped '{idea_title}' - {error}")
-            titles = titles + [idea_title]
+            titles = titles + [idea_title] + ([seed] if seed else [])    # never start the next try from the idea that just failed
             continue
         (root / "topics" / "records" / f"{new_id}.json").write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         data = json.loads((root / "topics" / "topic_queue.json").read_text(encoding="utf-8"))

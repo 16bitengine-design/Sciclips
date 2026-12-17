@@ -187,10 +187,10 @@ def search_trusted_sources(query):
     """Find replacement pages when model-suggested trusted URLs are stale or unavailable."""
     found = []
     lowered = query.casefold()
-    water_terms = ("water", "float", "sink", "buoyancy", "density", "insect", "strider", "surface tension")
+    water_terms = ("float", "sink", "buoyancy", "water strider", "surface tension")   # only the topics these pages really fit
     if any(term in lowered for term in water_terms):
         # Stable, first-party science education pages, ordered by topic relevance.
-        if any(term in lowered for term in ("insect", "strider", "surface tension")):
+        if any(term in lowered for term in ("strider", "surface tension")):
             found.extend([
                 "https://www.usgs.gov/water-science-school/science/surface-tension-and-water",
                 "https://www.nps.gov/articles/pecies-spotlight-water-strider.htm",
@@ -205,9 +205,10 @@ def search_trusted_sources(query):
                 "https://www.nps.gov/articles/pecies-spotlight-water-strider.htm",
             ])
     search_queries = (
-        f"{query} science explanation buoyancy density",
-        f"{query} site:usgs.gov OR site:noaa.gov OR site:nasa.gov",
-        f"{query} site:.edu physics science education",
+        f"{query} site:nasa.gov OR site:noaa.gov OR site:usgs.gov OR site:nist.gov OR site:nih.gov OR site:usda.gov OR site:energy.gov",
+        f"{query} site:edu",
+        f"{query} explained science education site:gov",
+        f"{query} how it works university",
     )
     for search_query in search_queries:
         params = urllib.parse.urlencode({"q": search_query})
@@ -296,7 +297,7 @@ def main():
     if synced and (synced[0] or synced[1]):
         print('Queue synced with the topic records: added ' + (', '.join(synced[0]) or 'nothing') + '; marked published: ' + (', '.join(synced[1]) or 'nothing'))
     try:
-        lines = replenish_topic_bank(root, make_ask(), fetch, rendering, tries=2, search=search_trusted_sources)
+        lines = replenish_topic_bank(root, make_ask(), fetch, rendering, tries=4, search=search_trusted_sources)
     except topic_scout.ScoutError as error:
         lines = [f'Scout skipped: {error}']
     text = '\n'.join(lines)

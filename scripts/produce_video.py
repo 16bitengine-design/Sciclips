@@ -113,7 +113,7 @@ def _make_one(root, record, rendering, science, topic_id, fmt, variant, out_dir,
     return not problems, lines
 
 
-def run(root, topic_id, video_format, out_dir, quality="draft", narration=None):
+def run(root, topic_id, video_format, out_dir, quality="draft", narration=None, variants=None):
     """Returns (ok, report_lines). narration is kokoro or none."""
     try:
         record = load_topic_record(root, topic_id)
@@ -134,7 +134,7 @@ def run(root, topic_id, video_format, out_dir, quality="draft", narration=None):
     formats = ["short", "long"] if video_format == "both" else [video_format]
     with use_theme(theme_name):
         for fmt in formats:
-            for variant in available_variants(record):
+            for variant in (variants or available_variants(record)):
                 try:
                     done, more = _make_one(root, record, rendering, science, topic_id, fmt, variant, out_dir,
                                            quality, narration, theme_name)

@@ -37,7 +37,8 @@ def _write(path, data):
 
 def _default_producer(root, topic_id, fmt, out_dir, quality, narration):
     from scripts.produce_video import run  # imported late so tests do not need the video tools
-    return run(root, topic_id, fmt, out_dir, quality, narration)
+    # Only the explainer is ever published, so only it is made: a problem in an unused variant must not fail the day.
+    return run(root, topic_id, fmt, out_dir, quality, narration, variants=[VARIANT])
 
 
 def _default_publisher(root, env, cfg):

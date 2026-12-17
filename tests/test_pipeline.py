@@ -1140,3 +1140,33 @@ def test_every_subject_has_an_id_prefix_a_hint_and_bank_ideas_are_mapped(tmp_pat
     (tmp_path / "config" / "topic_bank.json").write_text(json.dumps([{"title": "How GPS works", "category": "computing", "format": "short", "experiment": False}]))
     assert core.bank_seed(root, "technology", []) == "How GPS works"
     assert core.bank_seed(root, "technology", ["how gps works"]) is None
+
+
+# ---- the scout falls back to a web search when the AI's own links are not good enough
+def test_an_idea_with_untrusted_links_is_kept_when_a_search_can_find_pages():
+    from content import core
+
+    def ask(messages):
+        return json.dumps({"title": "Why a curveball curves", "central_question": "Why?", "category": "sports", "template": "principle",
+                           "source_urls": ["https://en.wikipedia.org/wiki/Magnus_effect"]})
+    with pytest.raises(core.ScoutError):
+        core.suggest_idea(ask, [], "sports", None)                       # strict: not enough trusted pages
+    assert core.suggest_idea(ask, [], "sports", None, lenient=True)["source_urls"] == []
+
+
+def test_download_uses_the_search_when_the_given_links_are_missing():
+    from content import core
+    text = "x" * (core.MIN_PAGE_CHARS + 10)
+    found = ["https://www.nasa.gov/a", "https://www.noaa.gov/b", "https://www.nist.gov/c"]
+    pages = core.download(lambda url: text, [], search=lambda query: found, query="anything")
+    assert len(pages) == 3 and set(pages) == set(found)
+
+
+def test_a_failed_bank_idea_is_not_started_again_on_the_next_try(tmp_path):
+    from content import core
+    root = _channel(tmp_path, [])
+    (tmp_path / "config" / "topic_bank.json").write_text(json.dumps([
+        {"title": "First idea", "category": "technology", "format": "short", "experiment": False},
+        {"title": "Second idea", "category": "technology", "format": "short", "experiment": False}]))
+    assert core.bank_seed(root, "technology", []) == "First idea"
+    assert core.bank_seed(root, "technology", ["First idea"]) == "Second idea"

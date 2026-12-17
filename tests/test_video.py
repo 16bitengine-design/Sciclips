@@ -1776,3 +1776,12 @@ def test_a_topic_without_its_own_simulation_still_draws_every_scene():
         for scene in storyboard["scenes"]:
             for t in (0.0, 0.5, 1.0):
                 assert renderer.draw_frame(scene, rec, size[0], size[1], t).size == size
+
+
+def test_only_the_requested_variant_is_made(tmp_path):
+    from animation.two_d import renderer
+    renderer.QUALITY["draft"] = {"scale": 0.25, "fps": 4}
+    ok, lines = produce_video.run(str(ROOT), "chem-001", "short", str(tmp_path), "draft", "none", variants=["explainer"])
+    assert ok
+    assert (tmp_path / "chem-001" / "short_explainer" / "final").exists()
+    assert not (tmp_path / "chem-001" / "short_what_if").exists()
